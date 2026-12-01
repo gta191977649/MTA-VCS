@@ -56,7 +56,8 @@ def main():
             p.visible=visible
         end
         function spawnPlayer(p,x,y,z,r,model,int,dim,team)
-            assert(model==p.skin and dim==p.dim and team==p.team)
+            assert(model==p.skin and dim==(p.expectedDimension or p.dim) and team==p.team)
+            p.dim=dim
             p.x,p.y,p.z,p.heading,p.int,p.dead=x,y,z,r,int,false
             p.spawnCount=p.spawnCount+1
             emit("onPlayerSpawn",p)
@@ -158,13 +159,30 @@ def main():
         emit("wasted:answer",resourceRoot,b.token,true)
         assert(b.money==0 and b.ammo[2]==17 and b.ammo[4]==82)
 
+        -- Interior restarts preserve the multiplayer namespace.
+        local indoor=player(500)
+        indoor.x,indoor.y,indoor.z,indoor.int,indoor.dim=230,-1267,20,171,47
+        die(indoor)
+        step(indoor,32920)
+        assert(indoor.spawnCount==1 and indoor.int==0 and indoor.dim==47 and not indoor.dead)
+        step(indoor,33432)
+
+        local isolated=player(500)
+        isolated.dim=60012
+        isolated.expectedDimension=47
+        setPlayerRestartDimension(isolated,47)
+        die(isolated)
+        step(isolated,37528)
+        assert(isolated.dim==47 and isolated.spawnCount==1)
+        step(isolated,38040)
+
         local r=player(2100)
         die(r)
         emit("onResourceStop",resourceRoot)
         assert(r.spawnCount==1 and r.money==2100 and r.ammo[2]==17 and r.ammo[4]==82)
         assert(not isTimer(r.timer))
     """)
-    print("Wasted retains weapons and ammo; hospital pickups rejected; Busted bribe buyback passed")
+    print("Wasted retains weapons and ammo; indoor hospital dimension, pickup rejection and Busted buyback passed")
 
 
 if __name__ == "__main__":

@@ -237,6 +237,9 @@ def verify(root, disc, converter):
                 prop_frames[coordinate_key(item["model"], (x, y, z))].append(frame.ravel())
 
         for path in sorted(root.glob("zones/*/*.map")):
+            # This audit compares against the PS2 disc. The imported rooms use VC PC geometry.
+            if path.stem == "interiors":
+                continue
             defs = {e.get("id"): e for e in ET.parse(path.with_suffix(".definition")).getroot()}
             for row in ET.parse(path).getroot():
                 pos = tuple(float(row.get("pos" + a)) for a in "XYZ")

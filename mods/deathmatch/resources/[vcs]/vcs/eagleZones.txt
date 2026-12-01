@@ -163,3 +163,6 @@ int_66
 mainla
 mall
 props
+interiors
+garage
+standing_vice_point

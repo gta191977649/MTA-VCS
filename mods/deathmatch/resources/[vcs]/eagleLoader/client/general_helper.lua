@@ -7,11 +7,12 @@ local streamTimes   = {}
 local streamTimeObj = setmetatable({}, { __mode = "k" })
 local lodRangeVisibility = setmetatable({}, { __mode = "k" })
 local extendedRangeObjects = setmetatable({}, { __mode = "k" })
+local hiddenPlacements = setmetatable({}, { __mode = "k" })
 
 local function updateExtendedObjectRange(element, entry, x, y, z, interior, dimension, farClip)
     local ex, ey, ez = getElementPosition(element)
     local distance = math.min(entry.distance, farClip) + (entry.resident and 100 or 50)
-    local resident = interior == getElementInterior(element) and dimension == getElementDimension(element)
+    local resident = interior == getElementInterior(element) and (getElementType(element)=="building" or getElementDimension(element)==-1 or dimension == getElementDimension(element))
         and (x-ex)^2 + (y-ey)^2 + (z-ez)^2 <= distance*distance
     if resident ~= entry.resident and setElementStreamable(element, not resident) then
         entry.resident = resident
@@ -31,7 +32,23 @@ end
 
 local function getPlacementAlpha(element)
     local lod = lodRangeVisibility[element]
-    return lod and lod.alpha or getElementAlpha(element)
+    local hidden = hiddenPlacements[element]
+    return lod and lod.alpha or hidden and hidden.alpha or getElementAlpha(element)
+end
+
+-- Hide an existing placement without losing its time-of-day or LOD alpha.
+function setPlacementHidden(element, hidden)
+    if not isElement(element) or type(hidden)~="boolean" then return false end
+    local state = hiddenPlacements[element]
+    if hidden then
+        if not state then hiddenPlacements[element]={alpha=getElementAlpha(element)} end
+        return setElementAlpha(element,0)
+    end
+    if state then
+        hiddenPlacements[element]=nil
+        return setElementAlpha(element,state.alpha)
+    end
+    return true
 end
 
 function setPlacementAlpha(element, alpha)
@@ -40,6 +57,8 @@ function setPlacementAlpha(element, alpha)
         lod.alpha = alpha
         alpha = math.floor(alpha * lod.fade)
     end
+    local hidden = hiddenPlacements[element]
+    if hidden then hidden.alpha,alpha=alpha,0 end
     setElementAlpha(element, alpha)
 end
 
@@ -53,6 +72,8 @@ local function updateRangeLOD(element, lod, x, y)
     local width = lod.distance > 150 and lod.distance / 15 + 10 or 20
     lod.fade = math.max(0, math.min(1, (math.sqrt(dx*dx + dy*dy) - lod.distance - 20 + width) / width))
     local alpha = math.floor(lod.alpha * lod.fade)
+    local hidden = hiddenPlacements[element]
+    if hidden then hidden.alpha,alpha=alpha,0 end
     if getElementAlpha(element) ~= alpha then setElementAlpha(element, alpha) end
 end
 
@@ -96,7 +117,7 @@ local function restoreTimedElement(element)
     local state = streamTimeObj[element]
     if state then
         setPlacementAlpha(element, state.alpha)
-        setElementCollisionsEnabled(element, state.collisions)
+        setPlacementCollisionsEnabled(element, state.collisions)
         if state.dimension ~= nil then setElementDimension(element, state.dimension) end
     end
     streamTimeObj[element] = nil
@@ -135,14 +156,14 @@ local function applyTimedVisibility(element, window, hour, hiddenDimension)
     if not state then
         state = {
             alpha = getPlacementAlpha(element),
-            collisions = getElementCollisionsEnabled(element),
+            collisions = getPlacementCollisionsEnabled(element),
             dimension = getElementType(element) == "object" and getElementDimension(element) or nil
         }
         streamTimeObj[element] = state
         setPlacementAlpha(element, 0)
     end
-    if getElementCollisionsEnabled(element) then
-        setElementCollisionsEnabled(element, false)
+    if getPlacementCollisionsEnabled(element) then
+        setPlacementCollisionsEnabled(element, false)
     end
     -- Building alpha can be lost on a native stream-in. Objects outside
     -- the viewer's dimension have no native render or collision instance.

@@ -155,19 +155,18 @@ local function parkWaterSlots(state, dimension)
     end
     if changed then setElementPosition(changed, getElementPosition(changed)) end
     if dimension then
-        for _, slot in ipairs(state.slots) do setElementDimension(slot.element, 0) end
+        for _, slot in ipairs(state.slots) do setElementDimension(slot.element, getElementDimension(localPlayer)) end
     end
     state.active, state.px = {}, nil
 end
 
 addEventHandler("onClientElementDimensionChange", localPlayer, function(old, new)
-    if old ~= 0 or new == 0 then return end
     -- MTA switches the native water manager and camera together. The player
     -- event comes before that switch for spawnPlayer and after it for a
     -- dimension RPC. Reclaim vertices in the dimension where GTA has them.
     local managerDimension = getElementDimension(getCamera())
     for _, state in pairs(activeWaterMaps) do
-        parkWaterSlots(state, managerDimension ~= 0 and managerDimension or nil)
+        parkWaterSlots(state, managerDimension)
     end
 end, false)
 
@@ -195,6 +194,7 @@ local function startIndexedWater(waterData, resourceName)
             x3=x, y3=y+4, z3=-900, x4=x+4, y4=y+4, z4=-900}
         local element = instantiateWater(parked)
         if not element then break end
+        setElementDimension(element,getElementDimension(localPlayer))
         state.slots[#state.slots + 1] = {element=element, parked=parked}
     end
     for _, w in ipairs(waterData) do
@@ -214,7 +214,6 @@ local function startIndexedWater(waterData, resourceName)
         end
     end
     local function refresh()
-        if getElementDimension(localPlayer) ~= 0 then return end
         local px, py = getElementPosition(localPlayer)
         local cx, cy = getCameraMatrix()
         if state.px and (px-state.px)^2 + (py-state.py)^2 < 32^2

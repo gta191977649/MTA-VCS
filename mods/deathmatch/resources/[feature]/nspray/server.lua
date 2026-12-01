@@ -54,7 +54,7 @@ local function settle(id, player, vehicle)
     local paint = respray(vehicle)
     local garage = exports.garage:getGarage(id)
     triggerClientEvent(root, "nspray:sprayEffect", resourceRoot, player,
-        garage.bay, garage.floor, garage.interior, garage.dimension, paint)
+        garage.bay, garage.floor, garage.interior, getElementDimension(player), paint)
     if wanted > 0 then exports.wanted:suspendPlayerWanted(player) end
     local key
     if cost > 0 then
@@ -96,6 +96,7 @@ addEventHandler("onResourceStart", resourceRoot, function()
     for _, config in pairs(SPRAY_SHOPS) do
         local x, y, z = unpack(config.blip)
         local blip = createBlip(x, y, z, 63, 2, 255, 255, 255, 255, 0, 350)
-        if blip then setElementData(blip, "mradar:shortRange", true, "broadcast", "deny") end
+        if blip then setElementData(blip, "mradar:shortRange", true, "broadcast", "deny")
+        setElementData(blip,"mradar:dimensionIndependent",true,"broadcast","deny") end
     end
 end)

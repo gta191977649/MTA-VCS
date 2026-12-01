@@ -1,10 +1,6 @@
--- IDs 1–9 are the PS2 disc order. Preserve ID 10 for vehicles tuned to Smooth.
-local stations = {
-    "Flash FM", "V-Rock", "Paradise FM", "VCPR", "VCFL", "Wave 103",
-    "Fresh 105 FM", "Radio Espantoso", "Emotion 98.3", "Smooth 95.3",
-}
+local stations = RadioStations
 local onlineId = #stations
-local onlineUrl = "https://23153.live.streamtheworld.com/SMOOTH953_AAC48.aac"
+local onlineUrl = "https://playerservices.streamtheworld.com/api/livestream-redirect/SMOOTH953_AAC48.aac"
 local volume, retuneDelay, prefetchSeconds = 0.7, 1000, 2
 local pack, defaultHudVisible
 local reloadSnapshot = "leeds_engine:radioHud"
@@ -72,11 +68,78 @@ local function playEffect(power)
     end
 end
 
+local receivers = {}
+
+-- Small cabinet speaker: rolled-off bass, limited treble and a short room tail.
+local speakerEffects = {
+    {"compressor", {ratio=1, threshold=0, gain=-13}},
+    {"distortion", {edge=.2, gain=-1, preLowpassCutoff=7000, postEQCenterFrequency=3900, postEQBandwidth=2200}},
+    {"parameq", {center=1450, bandwidth=26, gain=11}},
+    {"reverb", {reverbMix=-15, reverbTime=420}},
+}
+local speakers = {}
+
+local function prepareSpeaker(sound, state)
+    if state.ready or not state.connected or not isElementStreamedIn(sound) then return end
+    for _,effect in ipairs(speakerEffects) do
+        local name, settings = effect[1], effect[2]
+        if not setSoundEffectEnabled(sound,name,true) then return end
+        for key,value in pairs(settings) do
+            if not setSoundEffectParameter(sound,name,key,value) then return end
+        end
+        local actual=getSoundEffectParameters(sound,name)
+        for key,value in pairs(settings) do
+            if not actual or not actual[key] or math.abs(actual[key]-value)>.001 then return end
+        end
+    end
+    state.ready=true
+    setSoundVolume(sound,state.gain)
+end
+
+-- Segment fades and broadcast startup can request gain before BASS has a DSP
+-- handle. Remember the requested gain while the physical channel stays muted.
+local function setPlaybackVolume(sound,gain)
+    local state=speakers[sound]
+    if state then
+        state.gain=gain
+        if not state.ready then return end
+    end
+    setSoundVolume(sound,gain)
+end
+
+addEventHandler("onClientElementStreamOut",resourceRoot,function()
+    local state=speakers[source]
+    if state then
+        setSoundVolume(source,0)
+        state.ready=false
+    end
+end)
+addEventHandler("onClientElementStreamIn",resourceRoot,function()
+    local state=speakers[source]
+    if state then prepareSpeaker(source,state) end
+end)
+addEventHandler("onClientElementDestroy",resourceRoot,function() speakers[source]=nil end)
+
+local function createReceiverSound(channel, data)
+    local sound = playSound3D(data, channel.x, channel.y, channel.z, false)
+    if isElement(sound) then
+        setSoundVolume(sound,0)
+        speakers[sound]={gain=0,ready=false,connected=data~=onlineUrl}
+        setElementInterior(sound,channel.interior)
+        setElementDimension(sound,channel.dimension)
+        setSoundMinDistance(sound,6)
+        setSoundMaxDistance(sound,40)
+        prepareSpeaker(sound,speakers[sound])
+    end
+    return sound
+end
+
 local function loadSegment(channel, station, index)
     local segment = station.segments[index]
     local data = RadioPack.readSegment(pack, segment)
     if not data then return nil end
-    local sound = playSound(data, false)
+    local sound
+    if channel.x then sound=createReceiverSound(channel,data) else sound=playSound(data,false) end
     if not isElement(sound) then return nil end
     setSoundVolume(sound, 0)
     setSoundPaused(sound, true)
@@ -110,7 +173,7 @@ local function advance(channel, elapsed, crossfade, gain)
         channel.fading = previous
     else
         destroy(previous.sound)
-        setSoundVolume(incoming.sound, gain)
+        setPlaybackVolume(incoming.sound, gain)
     end
     setSoundPaused(incoming.sound, false)
 end
@@ -122,13 +185,13 @@ local function updatePlayback(channel,gain)
 
     if channel.fading and not isElement(channel.fading.sound) then
         channel.fading = nil
-        setSoundVolume(channel.active.sound, gain)
+        setPlaybackVolume(channel.active.sound, gain)
     end
-    if channel==cinema and not channel.fading then setSoundVolume(channel.active.sound,gain) end
+    if channel==cinema and not channel.fading then setPlaybackVolume(channel.active.sound,gain) end
     if channel.fading then
         local fade = math.min(1, position / RadioPack.overlap)
-        setSoundVolume(channel.active.sound, fade * gain)
-        setSoundVolume(channel.fading.sound, (1 - fade) * gain)
+        setPlaybackVolume(channel.active.sound, fade * gain)
+        setPlaybackVolume(channel.fading.sound, (1 - fade) * gain)
         if fade == 1 then
             destroy(channel.fading.sound)
             channel.fading = nil
@@ -160,10 +223,95 @@ local function startBroadcast(channel,id,gain)
     end
     local position = (frame % RadioPack.segmentFrames) / RadioPack.rate
     setSoundPosition(channel.active.sound, position)
-    setSoundVolume(channel.active.sound, gain)
+    setPlaybackVolume(channel.active.sound, gain)
     setSoundPaused(channel.active.sound, false)
     return true
 end
+
+function getRadioStations()
+    local list = {}
+    for id=1,#stations do list[#list+1]={id=id,name=stationLabel(id)} end
+    list[#list+1]={id=0,name=stationLabel(0)}
+    return list
+end
+
+local function releaseReceiver(owner)
+    local channel=receivers[owner]
+    if not channel then return end
+    receivers[owner]=nil
+    kill(channel.timeout)
+    kill(channel.tuningTimer)
+    destroy(channel.dial)
+    clearSegments(channel)
+    destroy(channel.stream)
+end
+
+function stopRadioReceiver()
+    releaseReceiver(sourceResource)
+    return true
+end
+
+local function receiverFailed(owner)
+    local channel=receivers[owner]
+    if not channel then return end
+    releaseReceiver(owner)
+    triggerEvent("radio:receiverUnavailable",getResourceRootElement(owner),channel.stationId)
+end
+addEvent("radio:receiverUnavailable",false)
+
+local function startReceiver(owner,channel)
+    local id=channel.stationId
+    if id==0 then
+        releaseReceiver(owner)
+        return true
+    end
+    if id==onlineId then
+        channel.stream=createReceiverSound(channel,onlineUrl)
+        if isElement(channel.stream) then
+            setPlaybackVolume(channel.stream,volume)
+            channel.timeout=setTimer(receiverFailed,12000,1,owner)
+            return true
+        end
+    elseif startBroadcast(channel,id,volume) then
+        return true
+    end
+    return false
+end
+
+function tuneRadioReceiver(id,x,y,z,interior,dimension,retune)
+    local owner=sourceResource
+    if not owner or not isRadioStation(id) or type(x)~="number" or type(y)~="number"
+        or type(z)~="number" or type(interior)~="number" or type(dimension)~="number" then return false end
+    releaseReceiver(owner)
+    if id==0 and not retune then return true end
+    local channel={stationId=id,x=x,y=y,z=z,interior=interior,dimension=dimension}
+    receivers[owner]=channel
+    if retune then
+        local path=":frontend/ps2/sfx_radio_dial"..math.random(3)..".wav"
+        channel.dial=playSound3D(path,x,y,z,false)
+        if isElement(channel.dial) then
+            setElementInterior(channel.dial,interior)
+            setElementDimension(channel.dial,dimension)
+            setSoundMinDistance(channel.dial,6)
+            setSoundMaxDistance(channel.dial,40)
+            setSoundVolume(channel.dial,volume*103/127)
+            channel.tuningTimer=setTimer(function()
+                channel.tuningTimer=nil
+                if not startReceiver(owner,channel) then receiverFailed(owner) end
+            end,retuneDelay,1)
+            return true
+        end
+    end
+    if startReceiver(owner,channel) then return true end
+    releaseReceiver(owner)
+    return false
+end
+
+addEventHandler("onClientResourceStop",root,function(stopped)
+    if stopped==getThisResource() then
+        for owner in pairs(receivers) do releaseReceiver(owner) end
+    else releaseReceiver(stopped) end
+end)
 
 function setCinematicRadio(mode)
     if mode~="playing" and mode~="paused" and mode~="off" then return false end
@@ -301,6 +449,15 @@ end)
 
 addEventHandler("onClientPlayerWasted", localPlayer, leaveVehicle)
 addEventHandler("onClientPreRender", root, function(delta)
+    for sound,state in pairs(speakers) do
+        if not state.ready then prepareSpeaker(sound,state) end
+    end
+    for owner,channel in pairs(receivers) do
+        if not channel.stream and not channel.tuningTimer then
+            updatePlayback(channel,volume)
+            if not channel.active then receiverFailed(owner) end
+        end
+    end
     updatePlayback(driving,volume)
     if not cinema.active then return end
     if cinemaMode=="playing" then envelope=math.min(1,envelope+delta/3000)
@@ -314,6 +471,15 @@ addEventHandler("onClientPreRender", root, function(delta)
 end)
 
 addEventHandler("onClientSoundStopped", root, function(reason)
+    for owner,channel in pairs(receivers) do
+        if source==channel.stream then receiverFailed(owner) return end
+        if reason=="finished" and channel.active and source==channel.active.sound then
+            destroy(channel.fading and channel.fading.sound)
+            channel.fading=nil
+            advance(channel,0,false,volume)
+            return
+        end
+    end
     if reason ~= "finished" then return end
     for _,channel in ipairs({driving,cinema}) do
         if channel.active and source == channel.active.sound then
@@ -329,6 +495,17 @@ addEventHandler("onClientSoundStopped", root, function(reason)
 end)
 
 addEventHandler("onClientSoundStream", root, function(success)
+    for owner,channel in pairs(receivers) do
+        if source==channel.stream then
+            kill(channel.timeout)
+            channel.timeout=nil
+            if success then
+                speakers[source].connected=true
+                prepareSpeaker(source,speakers[source])
+            else receiverFailed(owner) end
+            return
+        end
+    end
     if source ~= online then return end
     kill(streamTimer)
     streamTimer = nil

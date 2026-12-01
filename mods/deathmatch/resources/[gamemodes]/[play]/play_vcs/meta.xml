@@ -1,0 +1,10 @@
+<meta>
+    <info name="Vice City Stories" type="gamemode" description="Player lifecycle and safehouse spawning" />
+    <include resource="personal_vehicle" />
+    <include resource="carshop" />
+    <include resource="house" />
+    <include resource="wasted" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" cache="false" />
+    <export function="spawnPlayerAtSafeHouse" type="server" />
+</meta>

@@ -17,12 +17,17 @@ HEADER = struct.Struct("<10f")
 
 
 def placement_frame(element):
-    x, y, z = (radians(float(element.attrib["rot" + a])) for a in "XYZ")
+    angles = [float(element.attrib["rot" + a]) for a in "XYZ"]
+    return rotation_basis(angles), tuple(float(element.attrib["pos" + axis]) for axis in "XYZ")
+
+
+def rotation_basis(angles):
+    x, y, z = map(radians, angles)
     sx, sy, sz, cx, cy, cz = sin(x), sin(y), sin(z), cos(x), cos(y), cos(z)
     basis = ((cz*cy - sz*sx*sy, sz*cy + cz*sx*sy, -cx*sy),
              (-sz*cx, cz*cx, sx),
              (cz*sy + sz*sx*cy, sz*sy - cz*sx*cy, cx*cy))
-    return basis, tuple(float(element.attrib["pos" + axis]) for axis in "XYZ")
+    return basis
 
 
 def relative_transform(source, target):

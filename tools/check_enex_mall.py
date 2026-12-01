@@ -23,19 +23,23 @@ def check(stage):
         copy2(MOD / name, mod)
     catalog = MAPS / "vcs/portals.xml"
     server_catalog = MAPS / "enex/passage_routes.xml"
+    imported_path = "zones/interiors/portals.xml"
+    imported_catalog = MAPS / "vcs" / imported_path
     assert catalog.read_bytes() == server_catalog.read_bytes(), (
         "Update enex/passage_routes.xml from vcs/portals.xml after changing the portal catalog"
     )
     for resource in ("enex", "vcs"):
         meta = ET.Element("meta")
         for node in ET.parse(MAPS / resource / "meta.xml").getroot():
-            # Keep vcs at its old, client-only manifest while exercising the new enex.
-            if resource == "vcs" and node.get("src") != "portals.xml":
+            src = node.get("src")
+            if resource == "vcs" and src not in {"portals.xml", imported_path, "zones/interiors/passages.lua"} and node.get("function") != "getInteriorPassages":
                 continue
-            if node.get("type") == "server" or node.get("src") in {"portals.xml", server_catalog.name}:
+            if node.get("type") == "server" or src in {"portals.xml", imported_path, server_catalog.name}:
                 meta.append(node)
-                if node.get("src"):
-                    copy2(MAPS / resource / node.get("src"), resources / resource)
+                if src:
+                    target = resources / resource / src
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    copy2(MAPS / resource / src, target)
         ET.ElementTree(meta).write(resources / resource / "meta.xml")
     # Exercise the production handlers using a native ped as the sender.
     # Replace only the client transport and capture the registered callbacks.
@@ -63,9 +67,9 @@ register("onResourceStart",resourceRoot,function()
                      "MARINEX": (1, 66), "MENDEZ_MANSION": (1, 162),
                      "MENDEZ_TOWER_ROOF": (0, 0), "MENDEZ_TOWER_OFFICES": (0, 0)}
     checked_rooms = set()
-    for pair in ET.parse(catalog).getroot():
+    for pair in [*ET.parse(catalog).getroot(), *ET.parse(imported_catalog).getroot()]:
         route = pair.get("id")
-        if not route.startswith("MALL") and route not in mission_rooms:
+        if not route.startswith(("MALL", "VC_")) and route not in mission_rooms:
             continue
         a, b = (node.attrib for node in pair)
         if route in mission_rooms:
@@ -74,11 +78,38 @@ register("onResourceStart",resourceRoot,function()
             checked_rooms.add(route)
         for entering, door, dest in (("true", a, b), ("false", b, a)):
             count += 1
+            day = pair.get("stadiumDay")
+            if day is not None:
+                probe += f"""
+    while stadiumDay ~= {day} do
+        setTime(23,59)
+        updateStadiumDay()
+        setTime(0,0)
+        updateStadiumDay()
+    end
+"""
             probe += f"""
     setElementInterior(client,{door['interior']})
     setElementDimension(client,{door['dimension']})
     setElementPosition(client,{door['x']},{door['y']},{door['z']})
     ready=nil
+"""
+            if day is not None:
+                probe += f"""
+    setTime(23,59)
+    updateStadiumDay()
+    setTime(0,0)
+    updateStadiumDay()
+    handlers["enex:requestPassage"]("{route}",{entering},{count})
+    assert((ready==nil)=={entering},"{route} permissions after midnight")
+    while stadiumDay ~= {day} do
+        setTime(23,59)
+        updateStadiumDay()
+        setTime(0,0)
+        updateStadiumDay()
+    end
+"""
+            probe += f"""
     handlers["enex:requestPassage"]("{route}",{entering},{count})
     assert(ready=={count},"{route} authorization")
     handlers["enex:landed"]({count},{dest['spawnX']},{dest['spawnY']},{dest['floorZ']}+0.85)

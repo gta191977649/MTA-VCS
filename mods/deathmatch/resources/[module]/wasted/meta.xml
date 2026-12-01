@@ -13,4 +13,5 @@
     <export function="ActivateWeaponBuyback" type="server" />
     <export function="ConfiscatePlayerWeapons" type="server" />
     <export function="setPlayerFreeHealthCare" type="server" />
+    <export function="setPlayerRestartDimension" type="server" />
 </meta>

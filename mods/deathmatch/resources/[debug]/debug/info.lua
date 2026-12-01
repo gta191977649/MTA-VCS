@@ -45,7 +45,6 @@ function addDebugMessage(msg)
 end
 
 DGS:dgsSetVisible(debug_memo,false)
-setWaveHeight(1)
 -- Stream debug
 --[[
 addEventHandler( "onClientElementStreamIn", root,

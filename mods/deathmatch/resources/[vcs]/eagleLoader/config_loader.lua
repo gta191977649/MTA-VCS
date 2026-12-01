@@ -75,6 +75,7 @@ local function applyDefaults()
     removeDefaultInteriors    = true
     allocateDefaultIDs        = true
     capAt19999                = true
+    dynamicModelHeadroom      = 0
     highDefLODs               = false
     preferStaticBuildings     = true
     buildingPoolHeadroom      = 2048
@@ -132,6 +133,8 @@ local function loadConfig()
         removeDefaultInteriors    = toBool(attr(s, "removeDefaultInteriors"),  removeDefaultInteriors)
         allocateDefaultIDs        = toBool(attr(s, "allocateDefaultIDs"),      allocateDefaultIDs)
         capAt19999                = toBool(attr(s, "capAt19999"),              capAt19999)
+        dynamicModelHeadroom      = math.max(0, math.min(19999, math.floor(
+            toNum(attr(s, "dynamicModelHeadroom"), dynamicModelHeadroom))))
         highDefLODs               = toBool(attr(s, "highDefLODs"),             highDefLODs)
         preferStaticBuildings     = toBool(attr(s, "preferStaticBuildings"),   preferStaticBuildings)
         buildingPoolHeadroom      = toNum(attr(s, "buildingPoolHeadroom"),      buildingPoolHeadroom)

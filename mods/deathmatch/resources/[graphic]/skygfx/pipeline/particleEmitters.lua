@@ -8,7 +8,7 @@ local bird, ship = {}, {}
 local function range(a,b) return a+(b-a)*math.random() end
 
 local function sameWorld(element)
-    return getElementDimension(element)==getElementDimension(localPlayer)
+    return (getElementType(element)=="building" or getElementDimension(element)==-1 or getElementDimension(element)==getElementDimension(localPlayer))
         and getElementInterior(element)==getCameraInterior()
 end
 

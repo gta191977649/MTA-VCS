@@ -3,7 +3,8 @@ local modelKey, providerKey = "npchlc_traffic:originalModel", "npchlc_traffic:mo
 local animationBlock = TrafficAnimationBanks.street
 local archive, officerArchive, animation
 local officerFiles = {}
-local files, loaded = {}, {}
+local files, loaded, jawPivots = {}, {}, {}
+local lastFailure = {}
 
 local function chunk(filename, image, indices)
     local index = (indices or files)[filename]
@@ -35,18 +36,37 @@ local function loadSkin(model)
     return false
 end
 
+function getPedestrianModel(original)
+    local model = StreetPedModels[original]
+    if not archive or not model then return false end
+    if not loaded[original] then
+        local now = getTickCount()
+        if lastFailure[original] and (now - lastFailure[original]) % 4294967296 < 5000 then return false end
+        local skin = loadSkin(model)
+        if not skin then
+            if not lastFailure[original] then outputDebugString("[npchlc_traffic] Could not load skin " .. model.name, 1) end
+            lastFailure[original] = now
+            return false
+        end
+        loaded[original], lastFailure[original] = skin, nil
+        jawPivots[skin.id] = skin.pivot
+    end
+    return loaded[original].id
+end
+
 local arrestSkins = {[8]=true,[9]=true,[10]=true,[11]=true,[117]=true,[118]=true,[119]=true}
 local function apply(ped)
-    if not archive or getElementType(ped) ~= "ped" or getElementData(ped, providerKey, false) ~= provider then return end
-    local original = getElementData(ped, modelKey, false)
-    local model = StreetPedModels[original]
-    if not model then return end
-    if loaded[original] == nil then
-        loaded[original] = loadSkin(model)
-        if not loaded[original] then outputDebugString("[npchlc_traffic] Could not load skin " .. model.name, 1) end
+    if getElementType(ped) ~= "ped" then return end
+    if getElementData(ped, providerKey, false) ~= provider then
+        -- A local interior actor can be created directly with the shared model.
+        local id = getElementModel(ped)
+        if jawPivots[id] then trackTrafficJaw(ped, id, jawPivots[id]) end
+        return
     end
-    local skin = loaded[original]
-    if not skin or not setElementModel(ped, skin.id) then return end
+    local original = getElementData(ped, modelKey, false)
+    local id = getPedestrianModel(original)
+    if not id or not setElementModel(ped, id) then return end
+    local model, skin = StreetPedModels[original], loaded[original]
     setPedVoice(ped,"PED_TYPE_DISABLED")
     trackTrafficJaw(ped, skin.id, skin.pivot)
     if animation and original == 12 then engineReplaceAnimation(ped,"medic","cpr",animationBlock,"service_cpr") end

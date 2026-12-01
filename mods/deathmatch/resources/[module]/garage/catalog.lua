@@ -14,9 +14,9 @@ local function garage(id, kind, floor, ceiling, bay, door, doorPosition, lift, d
 end
 
 VCS_GARAGES = {
-    garage(913, 1, 10.515, 14.947, {-838.687, -1201.066, -830.975, -1198.333, -840.584, -1195.191}, nil, nil, nil, "slide", 1),
-    garage(914, 1, 10.237, 13.613, {-1100.551, 358.494, -1100.551, 363.665, -1108.454, 358.494}, nil, nil, nil, "swing", 1),
-    garage(915, 1, 10.0, 14.169, {268.883, -140.02, 264.639, -149.152, 258.528, -135.201}, nil, nil, nil, "slide", 3),
+    garage(913, 1, 10.515, 14.947, {-838.687, -1201.066, -830.975, -1198.333, -840.584, -1195.191}, "dks_sh_grg", {-831.781982,-1195.288208,12.093951}, 3.5, "slide", 1),
+    garage(914, 1, 10.237, 13.613, {-1100.551, 358.494, -1100.551, 363.665, -1108.454, 358.494}, "haitin_sh_grg", {-1100.551147,361.079468,12.250264}, 2.4, "swing", 1),
+    garage(915, 1, 10.0, 14.169, {268.883, -140.02, 264.639, -149.152, 258.528, -135.201}, "pm_gardrsafe4", {266.682800,-144.493011,12.358411}, 3.5, "slide", 3),
     garage(916, 5, 10.706, 14.421, {-914.129, -1263.54, -907.137, -1246.626, -906.3, -1266.9},
         "dk_paynspraydoor", {-910.001770, -1264.709595, 12.492321}, 3.5),
     garage(917, 5, 9.992, 15.58, {-886.157, -115.158, -882.699, -108.312, -876.7, -119.83},
@@ -31,6 +31,15 @@ VCS_GARAGES = {
     garage(923, 1, 11.72, 15.534, {-353.7, -539.484, -353.7, -554.62, -360.41, -539.484}, nil, nil, nil, "swing"),
 }
 
+local hideoutNames={[913]="bayshore",[914]="compound",[915]="clymenus"}
+for _,config in ipairs(VCS_GARAGES) do
+    config.house=hideoutNames[config.id]
+    if config.house then
+        config.closedByDefault=true
+        config.doorRotation=config.id==913 and 18.128561 or config.id==914 and 180 or -25
+    end
+end
+
 function garageContainsXY(config, x, y, padding)
     local dx, dy = x - config.ax, y - config.ay
     local u = (dx * config.vy - dy * config.vx) / config.determinant
@@ -40,7 +49,7 @@ function garageContainsXY(config, x, y, padding)
 end
 
 function garageInWorld(config, element)
-    return getElementInterior(element) == config.interior and getElementDimension(element) == config.dimension
+    return getElementInterior(element) == config.interior
 end
 
 function garageTypeKey(kind)

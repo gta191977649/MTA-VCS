@@ -45,7 +45,7 @@ local function help(text)
 end
 
 local function validWorld()
-    return getElementInterior(localPlayer)==0 and getElementDimension(localPlayer)==0 and not isPedDead(localPlayer)
+    return getElementInterior(localPlayer)==0 and not isPedDead(localPlayer)
 end
 
 local function restoreHub()
@@ -92,7 +92,7 @@ local function findHub()
     if isElement(hub) then return true end
     for _,object in ipairs(getElementsByType("object")) do
         if getElementID(object)=="ferris_wheel" and getElementInterior(object)==0
-            and getElementDimension(object)==0 then
+            and (getElementType(object)=="building" or getElementDimension(object)==-1 or getElementDimension(object)==getElementDimension(localPlayer)) then
             local x,y,z=getElementPosition(object)
             if (x-Ferris.x)^2+(y-Ferris.y)^2+(z-Ferris.z)^2<1 then
                 hub,hubMatrix,hubCollisions=object,getElementMatrix(object),getElementCollisionsEnabled(object)

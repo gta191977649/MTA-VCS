@@ -39,7 +39,8 @@ local fullIdListFile = fileOpen("client/files/sa_full_id_list.id")
 local idList = getLines(idListFile)
 local fullIdList = getLines(fullIdListFile)
 
--- Populate saIDList
+-- Only all-hour SA slots belong in this pool. Replacing a timed atomic's
+-- DFF leaves its stock IDE visibility interval active on the replacement.
 for _, line in ipairs(idList) do
     local fields = splitCSV(line)
     if tonumber(fields[1]) then

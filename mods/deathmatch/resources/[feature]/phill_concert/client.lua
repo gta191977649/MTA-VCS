@@ -191,9 +191,9 @@ onEvent("inside", function(id)
             -1574.58, 1337.27, -234, true, false, false, true, false)
         local ready = hit and isElement(floor)
             and getElementInterior(floor) == ConcertStadium.interior
-            and getElementDimension(floor) == ConcertStadium.dimension
+            and (getElementType(floor)=="building" or getElementDimension(floor)==-1 or getElementDimension(floor)==getElementDimension(localPlayer))
             and getElementInterior(localPlayer) == ConcertStadium.interior
-            and getElementDimension(localPlayer) == ConcertStadium.dimension
+            and getElementDimension(localPlayer) == getElementDimension(localPlayer)
         if ready then
             killTimer(scene.stageTimer)
             local loaded, asset = makeConcertCast(session)
@@ -207,7 +207,7 @@ onEvent("inside", function(id)
         elseif attempts >= 100 then
             killTimer(scene.stageTimer)
             outputDebugString("[phill_concert] Stadium collision did not stream in interior "
-                .. ConcertStadium.interior .. ", dimension " .. ConcertStadium.dimension, 2)
+                .. ConcertStadium.interior .. ", dimension " .. getElementDimension(localPlayer), 2)
             exports.frontend:showTextBox("The concert stadium could not load. Please try again.", 3000)
             finish()
         end
@@ -288,6 +288,13 @@ addEventHandler("onClientRender", root, function()
             local status = ("Phil Collins Concert  |  %.1fs  |  Enter: Skip"):format(session.seconds or session.start)
             dxDrawText(status, 0, sy - 25, sx, sy, tocolor(255, 255, 255, 230), 1, "default-bold", "center", "top")
         end
+    end
+end)
+
+addEventHandler("onClientResourceStop", root, function(resource)
+    if session and getResourceName(resource) == "npchlc_traffic" then
+        finish()
+        restore()
     end
 end)
 

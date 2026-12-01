@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='utf-8'?>
+<portals>
+    <pair id="VC_HOTEL" name="VC_HOTEL" label="Ocean View Hotel">
+        <portal x="229.037" y="-1277.746" z="11.038" yaw="257.211" width="1.200" depth=".850" spawnX="230.500" spawnY="-1278.078" floorZ="11.038" heading="257.211" interior="0" dimension="0" />
+        <portal x="227.511" y="-1277.609" z="11.030" yaw="77.178" width="1.200" depth=".850" spawnX="226.048" spawnY="-1277.277" floorZ="11.032" heading="77.178" interior="1" dimension="4001" timecycle="14" />
+    </pair>
+    <pair id="VC_HOTELSUITE" name="VC_HOTELSUITE" label="Ocean View Hotel - Suite 317">
+        <portal x="211.939" y="-1279.957" z="11.053" yaw="256.010" width="1.200" depth=".850" spawnX="213.395" spawnY="-1280.319" floorZ="11.050" heading="256.010" interior="1" dimension="4001" timecycle="14" />
+        <portal x="225.070" y="-1279.696" z="18.229" yaw="346.006" width="1.200" depth=".850" spawnX="225.433" spawnY="-1278.240" floorZ="18.229" heading="346.006" interior="1" dimension="4001" timecycle="14" />
+    </pair>
+    <pair id="VC_MANSION" name="VC_MANSION" label="Starfish Island Mansion">
+        <portal x="-378.372" y="-553.985" z="18.537" yaw="359.812" width="1.200" depth=".850" spawnX="-378.367" spawnY="-552.485" floorZ="18.537" heading="359.812" interior="0" dimension="0" />
+        <portal x="-378.483" y="-556.065" z="18.531" yaw="179.277" width="1.200" depth=".850" spawnX="-378.501" spawnY="-557.565" floorZ="18.531" heading="179.277" interior="1" dimension="4002" timecycle="1" />
+    </pair>
+    <pair id="VC_BANK" name="VC_BANK" label="El Banco Corrupto Grande">
+        <portal x="-896.630" y="-341.084" z="12.344" yaw="268.555" width="1.200" depth=".850" spawnX="-895.130" spawnY="-341.122" floorZ="12.380" heading="268.555" interior="0" dimension="0" />
+        <portal x="-898.039" y="-341.037" z="12.337" yaw="90.000" width="1.200" depth=".850" spawnX="-899.539" spawnY="-341.037" floorZ="12.337" heading="90.000" interior="1" dimension="4003" timecycle="1" />
+    </pair>
+    <pair id="VC_POLE" name="VC_POLE" label="Pole Position Club">
+        <portal x="97.266" y="-1470.145" z="9.392" yaw="223.294" width="1.200" depth=".850" spawnX="98.294" spawnY="-1471.237" floorZ="9.392" heading="223.294" interior="0" dimension="0" />
+        <portal x="95.905" y="-1469.274" z="9.522" yaw="30.190" width="1.200" depth=".850" spawnX="95.151" spawnY="-1467.978" floorZ="9.522" heading="30.190" interior="1" dimension="4005" timecycle="2" />
+    </pair>
+    <pair id="VC_LAW" name="VC_LAW" label="Ken Rosenberg's Office">
+        <portal x="142.683" y="-1372.762" z="9.387" yaw="251.712" width="1.200" depth=".850" spawnX="144.107" spawnY="-1373.232" floorZ="9.387" heading="251.712" interior="0" dimension="0" />
+        <portal x="140.405" y="-1363.011" z="12.143" yaw="209.513" width="1.200" depth=".850" spawnX="141.144" spawnY="-1364.317" floorZ="12.143" heading="209.513" interior="1" dimension="4006" timecycle="1" />
+    </pair>
+    <pair id="VC_CAFE" name="VC_CAFE" label="Cafe Robina">
+        <portal x="-1170.083" y="-607.285" z="10.600" yaw="5.278" width="1.200" depth=".850" spawnX="-1170.221" spawnY="-605.792" floorZ="10.600" heading="5.278" interior="0" dimension="0" />
+        <portal x="-1169.858" y="-608.969" z="10.791" yaw="185.550" width="1.200" depth=".850" spawnX="-1169.713" spawnY="-610.462" floorZ="10.791" heading="185.550" interior="1" dimension="4007" timecycle="1" />
+    </pair>
+    <pair id="VC_CONCERT" name="VC_CONCERT" label="Downtown Concert Hall">
+        <portal x="-876.641" y="1160.532" z="16.777" yaw="90.653" width="1.200" depth=".850" spawnX="-878.141" spawnY="1160.515" floorZ="16.773" heading="90.653" interior="1" dimension="4009" timecycle="1" />
+        <portal x="-948.887" y="1069.425" z="10.051" yaw="270.000" width="1.200" depth=".850" spawnX="-947.387" spawnY="1069.425" floorZ="10.051" heading="270.000" interior="1" dimension="4008" timecycle="2" />
+    </pair>
+    <pair id="VC_STUDIO" name="VC_STUDIO" label="V-Rock Recording Studio">
+        <portal x="-875.987" y="1159.402" z="10.184" yaw="270.000" width="1.200" depth=".850" spawnX="-874.487" spawnY="1159.402" floorZ="10.130" heading="270.000" interior="0" dimension="0" />
+        <portal x="-882.275" y="1160.965" z="16.775" yaw="180.000" width="1.200" depth=".850" spawnX="-882.275" spawnY="1159.465" floorZ="16.777" heading="180.000" interior="1" dimension="4009" timecycle="1" doorX="-882.275" doorY="1161.570" />
+    </pair>
+    <pair id="VC_RANGE" name="VC_RANGE" label="Downtown Rifle Range">
+        <portal x="-674.823" y="1208.715" z="10.031" yaw="180.000" width="1.200" depth=".850" spawnX="-674.823" spawnY="1207.215" floorZ="10.031" heading="180.000" interior="1" dimension="1234" timecycle="0" doorX="-674.823" doorY="1209.320" />
+        <portal x="-659.531" y="1239.790" z="9.778" yaw="359.884" width="1.200" depth=".850" spawnX="-659.528" spawnY="1241.290" floorZ="9.778" heading="359.884" interior="1" dimension="4010" timecycle="1" />
+    </pair>
+    <pair id="VC_SCAR" name="VC_SCAR" label="Apartment 3C">
+        <portal x="13.661" y="-1328.411" z="9.427" yaw="174.980" width="1.200" depth=".850" spawnX="13.530" spawnY="-1329.905" floorZ="9.427" heading="174.980" interior="0" dimension="0" doorX="13.714" doorY="-1327.808" />
+        <portal x="27.766" y="-1327.909" z="11.961" yaw="19.922" width="1.200" depth=".850" spawnX="27.255" spawnY="-1326.499" floorZ="11.961" heading="19.922" interior="1" dimension="4011" timecycle="1" />
+    </pair>
+    <pair id="VC_BIKER" name="VC_BIKER" label="Greasy Chopper">
+        <portal x="-597.296" y="651.849" z="10.267" yaw="6.495" width="1.200" depth=".850" spawnX="-597.466" spawnY="653.339" floorZ="10.026" heading="6.495" interior="0" dimension="0" />
+        <portal x="-597.099" y="650.349" z="10.634" yaw="186.481" width="1.200" depth=".850" spawnX="-596.930" spawnY="648.858" floorZ="10.634" heading="186.481" interior="1" dimension="4011" timecycle="1" />
+    </pair>
+    <pair id="VC_POLICE" name="VC_POLICE" label="Washington Beach Police Department">
+        <portal x="396.640" y="-472.928" z="11.294" yaw="320.191" width="1.200" depth=".850" spawnX="397.600" spawnY="-471.776" floorZ="10.719" heading="320.191" interior="0" dimension="0" />
+        <portal x="395.780" y="-473.960" z="11.304" yaw="140.206" width="1.200" depth=".850" spawnX="394.820" spawnY="-475.112" floorZ="11.304" heading="140.206" interior="1" dimension="4012" timecycle="1" />
+    </pair>
+    <pair id="VC_VOODOO" name="VC_VOODOO" label="Auntie Poulet's Hut">
+        <portal x="-962.715" y="145.832" z="8.360" yaw="180.497" width="1.200" depth=".850" spawnX="-962.701" spawnY="144.332" floorZ="8.360" heading="180.497" interior="0" dimension="0" />
+        <portal x="-962.690" y="147.239" z="8.352" yaw="0.508" width="1.200" depth=".850" spawnX="-962.703" spawnY="148.739" floorZ="8.352" heading="0.508" interior="1" dimension="4012" timecycle="1" />
+    </pair>
+    <pair id="VC_KICK" name="VC_KICK" label="Hyman Memorial Stadium - Dirtring" stadiumDay="2">
+        <portal x="-1108.942" y="1331.024" z="19.075" yaw="270.000" width="1.200" depth=".850" spawnX="-1107.442" spawnY="1331.024" floorZ="19.075" heading="270.000" interior="0" dimension="0" />
+        <portal x="-1282.399" y="1489.087" z="298.171" yaw="97.670" width="1.200" depth=".850" spawnX="-1283.885" spawnY="1488.887" floorZ="298.171" heading="97.670" interior="1" dimension="4014" timecycle="1" doorX="-1281.799" doorY="1489.168" />
+    </pair>
+    <pair id="VC_BLOOD" name="VC_BLOOD" label="Hyman Memorial Stadium - Bloodring" stadiumDay="1">
+        <portal x="-1108.942" y="1331.024" z="19.075" yaw="270.000" width="1.200" depth=".850" spawnX="-1107.442" spawnY="1331.024" floorZ="19.075" heading="270.000" interior="0" dimension="0" />
+        <portal x="-1367.533" y="931.066" z="261.178" yaw="269.775" width="1.200" depth=".850" spawnX="-1366.033" spawnY="931.060" floorZ="261.180" heading="269.775" interior="1" dimension="4015" timecycle="1" doorX="-1368.138" doorY="931.068" />
+    </pair>
+    <pair id="VC_HOTRING" name="VC_HOTRING" label="Hyman Memorial Stadium - Hotring" stadiumDay="0">
+        <portal x="-1108.942" y="1331.024" z="19.075" yaw="270.000" width="1.200" depth=".850" spawnX="-1107.442" spawnY="1331.024" floorZ="19.075" heading="270.000" interior="0" dimension="0" />
+        <portal x="-1375.845" y="1156.189" z="266.265" yaw="0.419" width="1.200" depth=".850" spawnX="-1375.856" spawnY="1157.688" floorZ="265.975" heading="0.419" interior="1" dimension="4016" timecycle="1" doorX="-1375.841" doorY="1155.584" />
+    </pair>
+    <pair id="VC_MALIBU" name="VC_MALIBU" label="Malibu Club">
+        <portal x="491.443" y="-76.873" z="10.446" yaw="225.007" width="1.200" depth=".850" spawnX="492.503" spawnY="-77.934" floorZ="10.446" heading="225.007" interior="0" dimension="0" />
+        <portal x="489.363" y="-76.040" z="10.446" yaw="44.992" width="1.200" depth=".850" spawnX="488.302" spawnY="-74.979" floorZ="10.446" heading="44.992" interior="1" dimension="4017" timecycle="2" />
+    </pair>
+    <pair id="VC_PRINT" name="VC_PRINT" label="Print Works">
+        <portal x="-1060.484" y="-282.180" z="10.226" yaw="270.000" width="1.200" depth=".850" spawnX="-1058.984" spawnY="-282.180" floorZ="10.232" heading="270.000" interior="0" dimension="0" />
+        <portal x="-1064.763" y="-278.153" z="11.048" yaw="75.244" width="1.200" depth=".850" spawnX="-1066.213" spawnY="-277.771" floorZ="11.048" heading="75.244" interior="1" dimension="4018" timecycle="1" />
+    </pair>
+    <pair id="VC_CORNER" name="VC_CORNER" label="Vice Point Corner Store">
+        <portal x="446.879" y="773.133" z="11.916" yaw="135.053" width="1.200" depth=".850" spawnX="445.819" spawnY="772.071" floorZ="11.916" heading="135.053" interior="0" dimension="0" />
+        <portal x="447.730" y="781.286" z="11.911" yaw="0.000" width="1.200" depth=".850" spawnX="447.730" spawnY="782.786" floorZ="11.911" heading="0.000" interior="1" dimension="4021" timecycle="1" streetView="true" doorX="447.730" doorY="780.681" />
+    </pair>
+    <pair id="VC_JEWEL" name="VC_JEWEL" label="Vice Point Jewelers">
+        <portal x="408.735" y="212.498" z="10.026" yaw="84.027" width="1.200" depth=".850" spawnX="407.243" spawnY="212.654" floorZ="10.050" heading="84.027" interior="0" dimension="0" doorX="409.337" doorY="212.435" />
+        <portal x="378.377" y="203.505" z="10.345" yaw="266.506" width="1.200" depth=".850" spawnX="379.874" spawnY="203.414" floorZ="10.345" heading="266.506" interior="1" dimension="4023" timecycle="1" streetView="true" />
+    </pair>
+    <pair id="VC_RYTON" name="VC_RYTON" label="Ryton Aide">
+        <portal x="-852.025" y="-85.965" z="10.067" yaw="166.206" width="1.200" depth=".850" spawnX="-852.383" spawnY="-87.422" floorZ="10.067" heading="166.206" interior="0" dimension="0" />
+        <portal x="-852.549" y="-85.070" z="10.519" yaw="26.744" width="1.200" depth=".850" spawnX="-853.224" spawnY="-83.731" floorZ="10.514" heading="26.744" interior="1" dimension="4024" timecycle="1" streetView="true" />
+    </pair>
+    <pair id="VC_DISP" name="VC_DISP" label="The Dispensary">
+        <portal x="-820.935" y="748.239" z="10.038" yaw="356.595" width="1.200" depth=".850" spawnX="-820.846" spawnY="749.737" floorZ="10.038" heading="356.595" interior="0" dimension="0" />
+        <portal x="-829.881" y="737.982" z="10.247" yaw="356.056" width="1.200" depth=".850" spawnX="-829.778" spawnY="739.478" floorZ="10.247" heading="356.056" interior="1" dimension="4025" timecycle="1" streetView="true" />
+    </pair>
+    <pair id="VC_JEWELDT" name="VC_JEWELDT" label="Downtown Jewelers">
+        <portal x="-859.753" y="859.147" z="10.149" yaw="88.490" width="1.200" depth=".850" spawnX="-861.252" spawnY="859.186" floorZ="10.149" heading="88.490" interior="0" dimension="0" />
+        <portal x="-852.907" y="858.398" z="10.345" yaw="88.519" width="1.200" depth=".850" spawnX="-854.407" spawnY="858.437" floorZ="10.345" heading="88.519" interior="1" dimension="4026" timecycle="1" streetView="true" />
+    </pair>
+    <pair id="VC_LAUNDRY" name="VC_LAUNDRY" label="Little Havana Laundromat">
+        <portal x="-1200.587" y="-308.948" z="9.997" yaw="2.410" width="1.200" depth=".850" spawnX="-1200.650" spawnY="-307.450" floorZ="10.021" heading="2.410" interior="0" dimension="0" />
+        <portal x="-1192.578" y="-324.980" z="9.902" yaw="15.233" width="1.200" depth=".850" spawnX="-1192.972" spawnY="-323.533" floorZ="9.902" heading="15.233" interior="1" dimension="4028" timecycle="1" streetView="true" />
+    </pair>
+    <pair id="VC_HARDWARE" name="VC_HARDWARE" label="Bunch of Tools">
+        <portal x="198.064" y="-479.662" z="10.030" yaw="180.630" width="1.200" depth=".850" spawnX="198.081" spawnY="-481.162" floorZ="10.034" heading="180.630" interior="0" dimension="0" />
+        <portal x="197.969" y="-479.688" z="10.030" yaw="0.367" width="1.200" depth=".850" spawnX="197.959" spawnY="-478.188" floorZ="10.030" heading="0.367" interior="1" dimension="4029" timecycle="1" streetView="true" />
+    </pair>
+    <pair id="VC_SCREW" name="VC_SCREW" label="Screw This">
+        <portal x="-969.063" y="-688.292" z="10.308" yaw="7.801" width="1.200" depth=".850" spawnX="-969.266" spawnY="-686.806" floorZ="10.387" heading="7.801" interior="0" dimension="0" />
+        <portal x="-968.411" y="-688.251" z="10.411" yaw="187.556" width="1.200" depth=".850" spawnX="-968.213" spawnY="-689.738" floorZ="10.426" heading="187.556" interior="1" dimension="4030" timecycle="1" streetView="true" />
+    </pair>
+    <pair id="VC_PIZZAVP" name="VC_PIZZAVP" label="Vice Point Pizza Restaurant">
+        <portal x="429.849" y="72.239" z="10.083" yaw="218.787" width="1.200" depth=".850" spawnX="430.789" spawnY="71.069" floorZ="10.065" heading="218.787" interior="0" dimension="0" />
+        <portal x="429.191" y="73.532" z="10.076" yaw="43.358" width="1.200" depth=".850" spawnX="428.161" spawnY="74.623" floorZ="10.059" heading="43.358" interior="1" dimension="4036" timecycle="1" streetView="true" />
+    </pair>
+    <pair id="VC_TOWER" name="VC_TOWER" label="Downtown Office">
+        <portal x="-557.25" y="782.18" z="21.81" yaw="90" width="2.8" depth="2.0" spawnX="-561.15" spawnY="782.18" floorZ="21.81" heading="90" interior="0" dimension="0" />
+        <portal x="-551.6" y="788.02" z="96.47" yaw="90" width="2.8" depth="2.0" spawnX="-555.35" spawnY="788.02" floorZ="96.47" heading="90" interior="0" dimension="0" />
+    </pair>
+    <pair id="VC_SET" name="VC_SET" label="InterGlobal Studio - Mansion Set">
+        <portal x="73.995" y="1085.054" z="16.248" yaw="180.000" width="1.200" depth=".850" spawnX="73.995" spawnY="1083.554" floorZ="15.607" heading="180.000" interior="0" dimension="0" />
+        <portal x="78.226" y="1085.964" z="17.716" yaw="0.000" width="1.200" depth=".850" spawnX="78.226" spawnY="1087.464" floorZ="17.716" heading="0.000" interior="1" dimension="4045" timecycle="1" />
+    </pair>
+    <pair id="VC_TAXI" name="VC_TAXI" label="Kaufman Cabs">
+        <portal x="-1011.324" y="199.310" z="10.231" yaw="82.530" width="1.200" depth=".850" spawnX="-1012.812" spawnY="199.505" floorZ="10.223" heading="82.530" interior="0" dimension="0" doorX="-1010.724" doorY="199.231" />
+        <portal x="-1009.781" y="198.981" z="10.227" yaw="263.192" width="1.200" depth=".850" spawnX="-1008.291" spawnY="198.803" floorZ="10.238" heading="263.192" interior="1" dimension="4047" timecycle="1" streetView="true" />
+    </pair>
+    <pair id="VC_DEPOT" name="VC_DEPOT" label="Ice Cream Depot">
+        <portal x="-865.944" y="-571.179" z="10.072" yaw="277.223" width="1.200" depth=".850" spawnX="-864.456" spawnY="-570.990" floorZ="10.071" heading="277.223" interior="0" dimension="0" />
+        <portal x="-879.924" y="-575.651" z="10.231" yaw="277.958" width="1.200" depth=".850" spawnX="-878.438" spawnY="-575.443" floorZ="10.212" heading="277.958" interior="1" dimension="4048" timecycle="1" streetView="true" />
+    </pair>
+    <pair id="VC_SUITE" name="VC_SUITE" label="Vice Point Rooftop Suite">
+        <portal x="564.019" y="19.183" z="51.711" yaw="179.995" width="1.200" depth=".850" spawnX="564.019" spawnY="17.683" floorZ="51.711" heading="179.995" interior="1" dimension="4050" timecycle="14" />
+        <portal x="454.610" y="31.440" z="33.830" yaw="270.000" width="1.200" depth=".850" spawnX="456.110" spawnY="31.440" floorZ="33.830" heading="270.000" interior="1" dimension="4049" timecycle="14" />
+    </pair>
+    <pair id="VC_CHARIOT" name="VC_CHARIOT" label="Chariot Hotel Stairwell">
+        <portal x="569.952" y="52.492" z="13.264" yaw="0.000" width="1.200" depth=".850" spawnX="569.952" spawnY="53.992" floorZ="13.264" heading="0.000" interior="0" dimension="0" />
+        <portal x="570.004" y="51.190" z="13.267" yaw="180.000" width="1.200" depth=".850" spawnX="570.004" spawnY="49.690" floorZ="13.274" heading="180.000" interior="1" dimension="4050" timecycle="14" />
+    </pair>
+    <pair id="VC_MANSIONROOF" name="VC_MANSIONROOF" label="Starfish Island Mansion - Roof Access">
+        <portal x="-336.470" y="-576.396" z="31.798" yaw="90.000" width="1.200" depth=".850" spawnX="-337.970" spawnY="-576.396" floorZ="31.798" heading="90.000" interior="0" dimension="0" doorX="-335.620" doorY="-576.396" doorStyle="hatch" doorZ="31.798" />
+        <portal x="-329.593" y="-576.355" z="34.524" yaw="90.000" width="1.200" depth=".850" spawnX="-331.093" spawnY="-576.355" floorZ="34.524" heading="90.000" interior="1" dimension="4002" timecycle="1" doorX="-328.988" doorY="-576.355" />
+    </pair>
+    <pair id="VC_MANSIONBASE" name="VC_MANSIONBASE" label="Starfish Island Mansion - Basement">
+        <portal x="-347.833" y="-617.464" z="9.357" yaw="0.000" width="1.200" depth=".850" spawnX="-347.833" spawnY="-615.964" floorZ="9.357" heading="0.000" interior="0" dimension="0" doorX="-347.833" doorY="-618.069" />
+        <portal x="-336.706" y="-580.915" z="10.562" yaw="179.845" width="1.200" depth=".850" spawnX="-336.710" spawnY="-582.415" floorZ="10.562" heading="179.845" interior="1" dimension="4002" timecycle="1" doorX="-336.704" doorY="-580.310" />
+    </pair>
+    <pair id="VC_STANDING_VICE_POINT" name="VC_STANDING_VICE_POINT" label="Standing Vice Point">
+        <portal x="542" y="-198.2" z="12.787" yaw="0" width="1.2" depth=".85" spawnX="542" spawnY="-195.8" floorZ="12.787" heading="0" interior="0" dimension="0" />
+        <portal x="570" y="-358.6" z="40.8375" yaw="270" width="1.2" depth=".85" spawnX="571.5" spawnY="-358.6" floorZ="40.8375" heading="270" interior="1" dimension="4051" timecycle="14" streetView="true" />
+    </pair>
+</portals>

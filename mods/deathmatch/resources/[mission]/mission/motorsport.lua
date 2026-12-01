@@ -15,7 +15,7 @@ local function near(e,p,xy,zTolerance)
 end
 
 local function hubFor(player)
-    if getElementDimension(player)~=0 or getElementInterior(player)~=0 or getPedOccupiedVehicle(player) then return end
+    if getElementInterior(player)~=0 or getPedOccupiedVehicle(player) then return end
     for _,hub in ipairs(hubs) do
         if near(player,hub,2,2) then return hub end
     end
@@ -570,7 +570,7 @@ end
 Mission.register("turismo",{course=true,title="Turismo",models={},onFoot=true,canStart=hubFor,start=startRace,tick=raceTick,stop=stopRace})
 
 local function atQuadOrganizer(player)
-    return getElementDimension(player)==0 and getElementInterior(player)==0 and not getPedOccupiedVehicle(player)
+    return getElementInterior(player)==0 and not getPedOccupiedVehicle(player)
         and near(player,LouiseQuadRace.entry,2,2)
 end
 
@@ -754,6 +754,6 @@ for id,config in pairs(crashStarts) do
     local spec=config
     Mission.register(id,{course=true,title=spec.title,models={spec.model},start=startCrash,tick=crashTick,expire=endCrash,stop=stopCrash,
         canStart=function(player,vehicle)
-            return getElementDimension(player)==0 and getElementInterior(player)==0 and getElementHealth(vehicle)>250 and near(vehicle,spec.point,8,8)
+            return getElementInterior(player)==0 and getElementHealth(vehicle)>250 and near(vehicle,spec.point,8,8)
         end})
 end

@@ -10,6 +10,7 @@
          removeDefaultInteriors : also remove stock interiors (false = keep them)
          allocateDefaultIDs     : fall back to SA model IDs when the custom pool is exhausted
          capAt19999            : reject extended custom IDs and use the SA fallback pool instead
+         dynamicModelHeadroom   : keep the upper custom IDs available for pedestrians and vehicles
          highDefLODs            : use each model as its own LOD; disables separate default LODs
          preferStaticBuildings  : put safe, static dimension-0 map objects in GTA's faster building pool
                                   Stock models tagged `physics` in sa_full_id_list.id remain objects.
@@ -26,6 +27,7 @@
         removeDefaultInteriors="true"
         allocateDefaultIDs="true"
         capAt19999="true"
+        dynamicModelHeadroom="160"
         highDefLODs="false"
         preferStaticBuildings="true"
         buildingPoolHeadroom="2048"

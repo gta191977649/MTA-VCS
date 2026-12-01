@@ -72,8 +72,6 @@ g_OptionDefaults = {
 	repair = true,
 	setskin = true,
 	setstyle = true,
-	spawnmaponstart = true,
-	spawnmapondeath = true,
 	stats = true,
 	upgrades = true,
 	warp = true,
@@ -146,7 +144,6 @@ local settingsToSend = {
 	"command_spam_ban_duration",
 	"command_exception_commands",
 	"removeHex",
-	"spawnmapondeath",
 	"weapons/kniferestrictions",
 	"kill",
 	"warp",
@@ -183,9 +180,6 @@ end
 addEvent('onLoadedAtClient', true)
 addEventHandler('onLoadedAtClient', resourceRoot,
 	function()
-		if getOption('spawnmaponstart') and isPedDead(client) then
-			clientCall(client, 'showWelcomeMap')
-		end
 		local settings = updateSettings()
 		clientCall(client, 'freeroamSettings', settings)
 		for player,data in pairs(g_PlayerData) do
@@ -275,35 +269,8 @@ addEventHandler('onPlayerGravInit', root,
 function setMySkin(skinid)
 	if not isElement(source) then return end
 	if getElementModel(source) == skinid then return end
-	if isPedDead(source) then
-		local x, y, z = getElementPosition(source)
-		if isPedTerminated(source) then
-			x = 0
-			y = 0
-			z = 3
-		end
-		local r = getPedRotation(source)
-		local interior = getElementInterior(source)
-		spawnPlayer(source, x, y, z, r, skinid)
-		setElementInterior(source, interior)
-		setCameraInterior(source, interior)
-	else
-		setElementModel(source, skinid)
-	end
-	setCameraTarget(source, source)
-	setCameraInterior(source, getElementInterior(source))
-end
-
-function spawnMe(x, y, z)
-	if not x then
-		x, y, z = getElementPosition(source)
-	end
-	if isPedTerminated(source) then
-		repeat until spawnPlayer(source, x, y, z, 0, math.random(9, 288))
-	else
-		spawnPlayer(source, x, y, z, 0, getPedSkin(source))
-	end
-
+	if isPedDead(source) then return end
+	setElementModel(source, skinid)
 	setCameraTarget(source, source)
 	setCameraInterior(source, getElementInterior(source))
 end
@@ -312,9 +279,7 @@ function warpMeIntoVehicle(vehicle)
 
 	if not isElement(vehicle) then return end
 
-	if isPedDead(source) then
-		spawnMe()
-	end
+	if isPedDead(source) then return end
 
 	if getPedOccupiedVehicle(source) then
 		outputChatBox('Get out of your vehicle first.', source, 255,0,0)
@@ -325,10 +290,6 @@ function warpMeIntoVehicle(vehicle)
 	local driver = getVehicleController(vehicle)
 	for i=0,numseats do
 		if not getVehicleOccupant(vehicle, i) then
-			if isPedDead(source) then
-				local x, y, z = getElementPosition(vehicle)
-				spawnMe(x + 4, y, z + 1)
-			end
 			setElementInterior(source, interior)
 			setCameraInterior(source, interior)
 			warpPedIntoVehicle(source, vehicle, i)

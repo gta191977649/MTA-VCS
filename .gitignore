@@ -16,6 +16,10 @@ AGENTS.md
 mods/deathmatch/resources/\[vcs\]/radio/audio/radio.bin
 /screens
 /.deploy-cache.json
+mods/deathmatch/resources/\[module\]/account/accounts.db*
+mods/deathmatch/resources/\[module\]/account/auto-login.key
+/docs
+/tools
 /dumps/
 /mods/deathmatch/server-id.keys
 *.log

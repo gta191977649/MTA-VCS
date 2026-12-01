@@ -72,6 +72,23 @@ function CFont:width(text, size, name)
     return width * size / face.cellHeight
 end
 
+-- Visible ink bounds keep script capitals and descenders centered on menu edges.
+function CFont:inkBounds(text, name)
+    local face=self:face(name)
+    if not face then return 0,0 end
+    local top,bottom=face.cellHeight,0
+    for char in text:gmatch("[%z\1-\127\194-\244][\128-\191]*") do
+        local code=utf8.byte(char)
+        local bounds=face.inkBounds and face.inkBounds[tostring(code)]
+        if not bounds and code>=97 and code<=122 and not face.glyphs[tostring(code)] then
+            bounds=face.inkBounds and face.inkBounds[tostring(code-32)]
+        end
+        if bounds and char~=" " then top=math.min(top,bounds[1]) bottom=math.max(bottom,bounds[2]) end
+    end
+    if bottom==0 then return 0,face.cellHeight end
+    return top,bottom
+end
+
 -- SLUS 00261600 centres fixed-pitch glyphs in cells. Both modes advance
 -- by the ceiling of the scaled width before projecting to screen pixels.
 function CFont:scriptCounterRun(text, fixed)
@@ -131,6 +148,14 @@ function CAudioEngine:playMissionPassedMusic()
     return missionMusic
 end
 
+function CAudioEngine:getMissionPassedMusic() return missionMusic end
+function CAudioEngine:stopMissionPassedMusic(sound)
+    if sound~=missionMusic then return false end
+    if isElement(missionMusic) then stopSound(missionMusic) end
+    missionMusic=nil
+    return true
+end
+
 function playVcsFrontendSound(name)
     return type(name) == "string" and CAudioEngine:reportFrontendAudioEvent(name) or false
 end
@@ -140,3 +165,12 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
         outputDebugString("frontend: import the SLUS-21590 HUD assets with tools/import_vcs_frontend.py", 2)
     end
 end, false)
+
+-- SA property/save sprites for resources explicitly requesting SA presentation.
+local saHudNames={radar_propertyG=true,radar_propertyR=true,radar_saveGame=true,radar_impound=true}
+function getSaHudTexture(name)
+    if not saHudNames[name] then return false end
+    local key="sa/"..name
+    if CFont.textures[key]==nil then CFont.textures[key]=dxCreateTexture("res/"..name..".png","argb",false,"clamp") or false end
+    return CFont.textures[key]
+end

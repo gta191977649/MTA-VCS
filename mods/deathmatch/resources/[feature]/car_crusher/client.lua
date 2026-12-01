@@ -79,7 +79,7 @@ local function processMachineAudio(now)
     local x,y,z = getCameraMatrix()
     local cab, lid = Crusher.parts.doc_crane_cab, Crusher.parts.crushertop
     -- Both emitters lie within 40 units of the lid.
-    if getElementDimension(localPlayer) ~= 0 or getElementInterior(localPlayer) ~= 0
+    if getElementInterior(localPlayer) ~= 0
         or getDistanceBetweenPoints3D(x,y,z,lid[1],lid[2],lid[3]) > 120 then
         for name,sound in pairs(sounds) do
             if isElement(sound) then destroyElement(sound) end

@@ -2003,7 +2003,8 @@ def check_assets(disc, vcs_pc):
     if ped_archive.is_file():
         check_pedestrian_jaw(read_archive(ped_archive), 75)
     street_assets = read_archive(RUNTIME / "ped_models/street.img")
-    check_pedestrian_jaw(street_assets, 95)
+    assert {"ped_123.dff", "ped_152.dff"} <= street_assets.keys()
+    check_pedestrian_jaw(street_assets, 100)
     police_assets = read_archive(RUNTIME / "ped_models/police.img")
     assert set(police_assets) == {f"ped_{model}.dff" for model in (9, 10, 11, 117, 118, 119)}
     check_pedestrian_jaw(police_assets, 6)

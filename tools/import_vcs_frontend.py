@@ -311,7 +311,20 @@ def main():
     print(f"Imported {len(textures)} textures, {len(fonts)} font tables and {len(sounds)} sounds into {output}")
 
 
+def add_font_ink_bounds(face, image):
+    """Retain visible glyph extents for centering titles, including descenders."""
+    alpha = image.convert("RGBA").getchannel("A")
+    face["inkBounds"] = {}
+    for key, (left, advance, right, height, u, v) in face["glyphs"].items():
+        bounds = alpha.crop((u, v, u + left + advance + right, v + height)).getbbox()
+        if bounds:
+            face["inkBounds"][key] = [bounds[1], bounds[3]]
+
+
 def write_files(output, files, manifest):
+    if "fancytext.png" in files:
+        from PIL import Image
+        add_font_ink_bounds(manifest["fonts"]["fancytext"], Image.open(io.BytesIO(files["fancytext.png"])))
     files["manifest.json"] = (json.dumps(manifest, sort_keys=True, separators=(",", ":")) + "\n").encode()
     output.mkdir(parents=True, exist_ok=True)
     for name, content in files.items():

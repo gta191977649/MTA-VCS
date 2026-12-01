@@ -15,7 +15,7 @@ local function publicState(element,player)
     local state=MarkerRecords[element]
     if not state then return false end
     return {style=state.style,color=state.color,animation=state.animation,target=state.target,
-        blipVisible=state.blipVisible==true,blip=state.blip,visible=visibleTo(state,player)}
+        dimensionIndependent=state.dimensionIndependent==true,blipVisible=state.blipVisible==true,blip=state.blip,visible=visibleTo(state,player)}
 end
 
 function MarkerChanged(element)
@@ -27,6 +27,7 @@ function MarkerChanged(element)
         end
         if isElement(state.blip) then
             setBlipColor(state.blip,MarkerBlipColor(state))
+            setElementData(state.blip,"mradar:dimensionIndependent",state.dimensionIndependent==true,"broadcast","deny")
             setElementVisibleTo(state.blip,root,false)
             for _,player in ipairs(getElementsByType("player")) do
                 setElementVisibleTo(state.blip,player,visibleTo(state,player))
@@ -77,3 +78,53 @@ addEventHandler("onResourceStop",root,function(stopped)
         if state.owner==stopped and isElement(element) then destroyElement(element) end
     end
 end)
+
+-- Transparent per-dimension triggers forward to the caller's original marker.
+local proxies,proxyOwners={},{}
+local function removeProxies(element)
+    for _,proxy in pairs(proxies[element] or {}) do
+        proxyOwners[proxy]=nil
+        if isElement(proxy) then destroyElement(proxy) end
+    end
+    proxies[element]=nil
+end
+setTimer(function()
+    local occupied={}
+    for _,player in ipairs(getElementsByType("player")) do occupied[getElementDimension(player)]=true end
+    for element in pairs(proxies) do if not MarkerRecords[element] or not MarkerRecords[element].dimensionIndependent then removeProxies(element) end end
+    for element,state in pairs(MarkerRecords) do
+        if state.dimensionIndependent and isElement(element) then
+            local rows=proxies[element] or {} proxies[element]=rows
+            for dim,proxy in pairs(rows) do
+                if not occupied[dim] or dim==getElementDimension(element) then
+                    proxyOwners[proxy]=nil if isElement(proxy) then destroyElement(proxy) end rows[dim]=nil
+                end
+            end
+            for dim in pairs(occupied) do
+                if dim~=getElementDimension(element) then
+                    local proxy=rows[dim]
+                    if not isElement(proxy) then
+                        local x,y,z=getElementPosition(element)
+                        proxy=MarkerNativeCreate(x,y,z,MarkerStyles[state.style].collision,getMarkerSize(element),0,0,0,0,root,true)
+                        if proxy then rows[dim]=proxy proxyOwners[proxy]=element setElementDimension(proxy,dim) end
+                    end
+                    if isElement(proxy) then
+                        setElementPosition(proxy,getElementPosition(element))
+                        setElementInterior(proxy,getElementInterior(element))
+                        setMarkerSize(proxy,getMarkerSize(element))
+                    end
+                end
+            end
+        end
+    end
+end,200,0)
+for _,event in ipairs({"onMarkerHit","onMarkerLeave"}) do
+    addEventHandler(event,root,function(element,matching)
+        local original=proxyOwners[source]
+        local state=original and MarkerRecords[original]
+        if not state or not matching or not isElement(element) then return end
+        local player=getElementType(element)=="vehicle" and getVehicleOccupant(element,0) or element
+        if isElement(player) and getElementType(player)=="player" and visibleTo(state,player)
+            and getElementInterior(element)==getElementInterior(original) then triggerEvent(event,original,element,true) end
+    end)
+end

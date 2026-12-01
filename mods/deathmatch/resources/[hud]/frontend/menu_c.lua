@@ -1,185 +1,163 @@
-DGS = exports.dgs
-
-local Menu = {}
-local MenuWidth = 433
-local MenuMaxHeight = 450
-local isMenuShown = false
-local selectedItem = 1
-local shownedMenu = nil
-
-function appyColStyles(col,gridlist) 
-	local font = dxCreateFont('ahronbd.ttf', 25, false, 'proof') or 'default'
-	DGS:dgsGridListSetColumnFont(gridlist, col ,font)
-	DGS:dgsSetProperty(gridlist,"font",font)
-	DGS:dgsSetProperty(gridlist,"columnColor",tocolor(0,0,0,200))
-	DGS:dgsSetProperty(gridlist,"bgColor",tocolor(0,0,0,200))
-	DGS:dgsSetProperty(gridlist,"leading",5)
-	--DGS:dgsSetProperty(gridlist,"rowTextColor",tocolor(67,80,95,255))
-	DGS:dgsSetProperty(gridlist,"rowShadow",{3,3,tocolor(0,0,0,255)})
-	DGS:dgsSetProperty(gridlist,"columnShadow",{3,3,tocolor(0,0,0,255)})
-	DGS:dgsSetProperty(gridlist,"shadow",{2,2})
-	DGS:dgsSetProperty(gridlist,"columnHeight",65)
-	DGS:dgsSetProperty(gridlist,"columnTextPosOffset",{10,12})
-	
-	DGS:dgsSetProperty(gridlist,"rowTextColor",{tocolor(67,81,95,255),tocolor(150,176,209,255),tocolor(150,176,209,255)})
-	DGS:dgsSetProperty(gridlist,"rowHeight",30)
-	DGS:dgsSetProperty(gridlist,"clip",false)
+-- Shared list menus retain the original panel and overlapping title layout.
+local menus, visible, selected, disabled = {}, nil, 1, {}
+local controls = {"forwards","backwards","left","right","sprint","jump","crouch","fire","aim_weapon",
+    "enter_exit","accelerate","brake_reverse","vehicle_fire","action","walk","next_weapon","previous_weapon",
+    "zoom_in","zoom_out","change_camera","look_behind","conversation_yes","conversation_no",
+    "group_control_forwards","group_control_back","vehicle_secondary_fire","vehicle_left","vehicle_right",
+    "steer_forward","steer_back","radio_next","radio_previous","radio_user_track_skip","horn","sub_mission",
+    "handbrake","vehicle_look_left","vehicle_look_right","vehicle_look_behind","vehicle_mouse_look",
+    "special_control_left","special_control_right","special_control_down","special_control_up","enter_passenger"}
+local interrupted = false
+local function text(value)
+    return tostring(value or ""):gsub("~[%a]~", ""):gsub("#%x%x%x%x%x%x", "")
 end
 function createMenu(header)
-	
-	-- Initialize the meta table
-	local idx = #Menu + 1
-	Menu[idx] = {}
-	Menu[idx]["rows"] = {}
-	Menu[idx]["header"] = nil
-	Menu[idx]["gridList"] = DGS:dgsCreateGridList (100, 250, MenuWidth, 70 + (33 * #Menu[idx]["rows"]), false )  
-	DGS:dgsSetProperty(Menu[idx]["gridList"],"colorcoded",true)
-
-	Menu[idx]["colum_1"] = DGS:dgsGridListAddColumn( Menu[idx]["gridList"], "", 0.5)  
-	Menu[idx]["colum_2"] = DGS:dgsGridListAddColumn( Menu[idx]["gridList"], "", 0.5)  
-
-	-- Apply styles
-	appyColStyles(Menu[idx]["colum_1"],Menu[idx]["gridList"]) 
-	appyColStyles(Menu[idx]["colum_2"],Menu[idx]["gridList"]) 
-
-	-- create title label
-	Menu[idx]["title"] = DGS:dgsCreateLabel(0.05, -0.5, 1, 1,header, true)
-	DGS:dgsSetProperty(Menu[idx]["title"],"font","beckett")
-	DGS:dgsSetProperty(Menu[idx]["title"],"textSize",{2.5,2.5})
-	DGS:dgsSetProperty(Menu[idx]["title"],"shadow",{2.5,2.5,tocolor(0,0,0,255),true})
-	DGS:dgsSetProperty(Menu[idx]["title"],"alignment",{"left","center"})	-- default invisable window
-	DGS:dgsSetVisible ( Menu[idx]["gridList"],false )
-	--DGS:dgsSetVisible ( Menu[idx]["title"],false )
-
-	-- atttach to custom element
-	--dgsAttachToAutoDestroy (Menu[idx]["gridList"],menu) 
-	--setElementParent (Menu[idx]["colum"], menu )  number is 1 anyways
-	DGS:dgsSetParent (Menu[idx]["title"], Menu[idx]["gridList"] ) 
-	
-	DGS:dgsSetProperty(Menu[idx]["gridList"],"scrollBarState",{false,false})
-	return Menu[idx]["gridList"] 
+    local menu = createElement("frontend-menu")
+    menus[menu] = {owner=sourceResource or getThisResource(), title=text(header), rows={}, columns={}}
+    return menu
 end
-function getMenuHeight(menu)
-	local row_count = DGS:dgsGridListGetRowCount(menu)
-	local height = 90 + (33 * row_count) 
-	return height > MenuMaxHeight and MenuMaxHeight or height
+function addMenuItem(menu, first, second)
+    local entry=menus[menu]
+    if not entry then return false end
+    entry.rows[#entry.rows+1]={text(first),text(second)}
+    return #entry.rows
 end
-
-function processColorCode(str) 
-	str = string.gsub(str,"~r~", "#d40000")
-    str = string.gsub(str,"~y~", "#7F550B")
-    str = string.gsub(str,"~l~", "#c8d7ee")
-    str = string.gsub(str,"~b~", "#303a66")
-    str = string.gsub(str,"~g~", "#2e6124")
-    str = string.gsub(str,"~w~", "#BFC2C2")
-	return str
+function setMenuSelectedItem(menu,row,notify)
+    local entry=menus[menu]
+    if visible~=menu or not entry or not entry.rows[row] or entry.rows[row].enabled==false then return false end
+    local previous=selected selected=row
+    if notify then triggerEvent("onPlayerMenuItemChange",menu,menu,previous,row) end
+    return true
 end
-function addMenuItem(menu,title_1,title_2) 
-	-- for the god snake backwards compatibility support
-	title_1 = title_1 and processColorCode(title_1) or processColorCode("")
-	title_2 = title_2 and processColorCode(title_2) or processColorCode("")
-
-	--local dgs_colum = 1
-	--table.insert(Menu[menu_id]["rows"],title)
-	local newItem = DGS:dgsGridListAddRow(menu)
-	DGS:dgsGridListSetItemText(menu,newItem,1," "..title_1)
-	DGS:dgsGridListSetItemText(menu,newItem,2," "..title_2)
-	DGS:dgsGridListSetRowBackGroundColor(menu,newItem,tocolor(0,0,0,0),tocolor(0,0,0,0),tocolor(0,0,0,0))
-	-- Update the menu height seems bugged
-
-	DGS:dgsSetSize(menu,MenuWidth,getMenuHeight(menu))
+function setMenuItemEnabled(menu,row,enabled)
+    if not menus[menu] or not menus[menu].rows[row] then return false end
+    menus[menu].rows[row].enabled=enabled~=false
+    return true
 end
-function setMenuColumnHeader(menu,colum,text) 
-	DGS:dgsGridListSetColumnTitle(menu,colum,text)
-	DGS:dgsGridListAutoSizeColumn(menu,colum,0.6,true,true)
-
+function setMenuColumnHeader(menu, column, value)
+    if not menus[menu] or (column~=1 and column~=2) then return false end
+    menus[menu].columns[column]=text(value)
+    return true
+end
+function setMenuHeader(menu, header)
+    if not menus[menu] then return false end
+    menus[menu].title=text(header)
+    return true
+end
+function clearMenu(menu)
+    if not menus[menu] then return false end
+    menus[menu].rows={}
+    if visible==menu then selected=1 end
+    return true
+end
+function isMenuVisible() return visible~=nil end
+function getVisibleMenu() return visible or false end
+function hideMenuForPlayer(menu)
+    if visible~=menu then return false end
+    visible=nil
+    for control in pairs(disabled) do toggleControl(control,true) end
+    disabled={}
+    return true
+end
+function cancelMenus(reason)
+    local menu=visible
+    if not menu then return false end
+    hideMenuForPlayer(menu)
+    -- Owners must discard pending world transitions as well as their UI.
+    triggerEvent("onPlayerMenuCancel",menu,menu,reason or "cancel")
+    triggerEvent("onPlayerMenuExit",menu,menu,reason or "cancel")
+    return true
 end
 function showMenuForPlayer(menu)
-	local label = nil 
-	for _,c in ipairs( DGS:dgsGetChildren ( menu ) ) do 
-		if getElementType(c) == "dgs-dxlabel" then 
-			label = c
-			break
-		end
-	end
-	DGS:dgsSetVisible (menu,true )
-	DGS:dgsSetVisible (label,true )
-	DGS:dgsGridListSetSelectedItem (menu, 1)
-	--DGS:dgsGridListAutoSizeColumn(menu,1)
-	--DGS:dgsGridListAutoSizeColumn(menu,2)
-	selectedItem = 1
-	shownedMenu = menu
-	toggleAllControls (false,true,false)  
+    if not menus[menu] or interrupted or isPedDead(localPlayer) then return false end
+    if visible then cancelMenus("replaced") end
+    visible,selected=menu,1
+    for index,row in ipairs(menus[menu].rows) do if row.enabled~=false then selected=index break end end
+    for _,control in ipairs(controls) do
+        if isControlEnabled(control) then disabled[control]=true toggleControl(control,false) end
+    end
+    return true
 end
-function hideMenuForPlayer(menu)
-	if DGS:dgsGetVisible(menu) == true then
-		DGS:dgsSetVisible (menu,false)
-	end
-	--DGS:dgsSetVisible (menu,false )
-	shownedMenu = nil
-	toggleAllControls (true,true,false)  
+function destroyMenu(menu)
+    if not menus[menu] then return false end
+    if visible==menu then cancelMenus("destroyed") end
+    menus[menu]=nil
+    if isElement(menu) then destroyElement(menu) end
+    return true
 end
-
-function clearMenu(menu)
-	DGS:dgsGridListClear (menu)
-	local rowCount = DGS:dgsGridListGetRowCount(menu)
-	DGS:dgsSetSize(menu,MenuWidth,getMenuHeight(menu))
+for _,event in ipairs({"onPlayerSelectedMenuRow","onPlayerMenuItemChange","onPlayerMenuExit","onPlayerMenuCancel"}) do
+    addEvent(event,false)
 end
-
-function setMenuHeader(menu,newHeader)
-	local label = nil 
-	for _,c in ipairs( DGS:dgsGetChildren ( menu ) ) do 
-		if getElementType(c) == "dgs-dxlabel" then 
-			label = c
-			break
-		end
-	end
-	DGS:dgsSetProperty(label,"text",newHeader)
-end
-addEventHandler( "onClientKey", root, function(button,press) 
-	if shownedMenu == nil then return end
-	--dgsSetProperty(gridlist,"selectedColumn",selectedColumn)
-	local menuItemCount = DGS:dgsGridListGetRowCount(shownedMenu)
-	if button == "arrow_u" and press then
-		local previousItem = selectedItem
-		if selectedItem > 1 then 
-			selectedItem = selectedItem - 1 
-		else
-			selectedItem = menuItemCount
-		end
-		DGS:dgsGridListSetSelectedItem (shownedMenu, selectedItem)
-		DGS:dgsGridListScrollTo(shownedMenu,selectedItem,1)
-		CAudioEngine:reportFrontendAudioEvent("highlight")
-		triggerEvent( "onPlayerMenuItemChange", shownedMenu,shownedMenu, previousItem,selectedItem)
-		return
-	end
-	if button == "arrow_d" and press then
-		local previousItem = selectedItem
-		if selectedItem >= 1 and selectedItem < menuItemCount then 
-			selectedItem = selectedItem + 1 
-		else
-			selectedItem = 1
-		end
-		DGS:dgsGridListSetSelectedItem (shownedMenu, selectedItem)
-		DGS:dgsGridListScrollTo(shownedMenu,selectedItem,1)
-		CAudioEngine:reportFrontendAudioEvent("highlight")
-		triggerEvent( "onPlayerMenuItemChange", shownedMenu,shownedMenu, previousItem,selectedItem)
-		return
-	end
-	
-	if button == "space" and press then
-		triggerEvent ( "onPlayerSelectedMenuRow", shownedMenu,shownedMenu, selectedItem)
-		CAudioEngine:reportFrontendAudioEvent("select")
-		return
-	end
-	if button == "f" and press then
-		triggerEvent ( "onPlayerMenuExit", shownedMenu,shownedMenu)
-		--hideMenuForPlayer(shownedMenu)
-		CAudioEngine:reportFrontendAudioEvent("back")
-		return
-	end
-end )
-
-addEvent ( "onPlayerSelectedMenuRow", true  )
-addEvent ( "onPlayerMenuItemChange", true  )
-addEvent ( "onPlayerMenuExit", true  )
+addEventHandler("onClientKey",root,function(button,press)
+    if not visible or not press then return end
+    if isPedDead(localPlayer) then cancelMenus("wasted") return end
+    local count=#menus[visible].rows
+    if button=="arrow_u" or button=="arrow_d" then
+        cancelEvent()
+        if count==0 then return end
+        local previous=selected
+        for _=1,count do
+            selected=(selected-1+(button=="arrow_u" and -1 or 1))%count+1
+            if menus[visible].rows[selected].enabled~=false then break end
+        end
+        CAudioEngine:reportFrontendAudioEvent("highlight")
+        triggerEvent("onPlayerMenuItemChange",visible,visible,previous,selected)
+    elseif button=="space" and count>0 and menus[visible].rows[selected].enabled~=false then
+        cancelEvent()
+        CAudioEngine:reportFrontendAudioEvent("select")
+        triggerEvent("onPlayerSelectedMenuRow",visible,visible,selected)
+    elseif button=="f" then
+        cancelEvent()
+        CAudioEngine:reportFrontendAudioEvent("back")
+        cancelMenus("cancel")
+    end
+end)
+addEventHandler("onClientRender",root,function()
+    if not visible then return end
+    if isPedDead(localPlayer) then cancelMenus("wasted") return end
+    local entry=menus[visible]
+    local height=math.min(450,48+35*#entry.rows)
+    Hud.drawHelpPanel(100,250,433,height)
+    local style=Hud.nameStyle
+    local face=CFont:face(style.face)
+    if face then
+        local top,bottom=CFont:inkBounds(entry.title,style.face)
+        local size=math.min(108,64*face.cellHeight/math.max(1,bottom-top))
+        local aspect=math.min(.75,389/math.max(1,CFont:width(entry.title,size,style.face)))
+        local y=238-(top+bottom)*.5*size/face.cellHeight
+        CFont:draw(entry.title,style.face,121.65,y,size,Hud.color(style.color,255),
+            Hud.color(getHudTheme().shadow,255),aspect)
+    end
+    for column=1,2 do
+        CFont:draw(entry.columns[column] or "","gametext",112+(column-1)*216.5,268,25,tocolor(255,255,255))
+    end
+    local first=math.max(1,selected-9)
+    for index=first,math.min(#entry.rows,first+9) do
+        local color=entry.rows[index].enabled==false and tocolor(140,140,140) or (index==selected and tocolor(30,255,255) or tocolor(255,255,255))
+        for column=1,2 do
+            local value=entry.rows[index][column]
+            local width=column==1 and (entry.rows[index][2]~="" and 207 or 409) or 192
+            local aspect=math.min(1,width/math.max(1,CFont:width(value,36,"gametext")))
+            CFont:draw(value,"gametext",112+(column-1)*216.5,290+(index-first)*35,36,color,nil,aspect)
+        end
+    end
+end)
+addEventHandler("onClientPlayerWasted",localPlayer,function()
+    interrupted=true
+    cancelMenus("wasted")
+    Hud.clear("help")
+end,true,"high+10")
+addEventHandler("onClientPlayerSpawn",localPlayer,function() interrupted=false end)
+-- Custody invokes this before taking ownership of input and camera.
+addEvent("frontend:playerState",true)
+addEventHandler("frontend:playerState",resourceRoot,function(state)
+    interrupted=state=="busted"
+    if interrupted then cancelMenus("busted") Hud.clear("help") end
+end,false)
+addEventHandler("onClientResourceStop",root,function(resource)
+    local remove={}
+    for menu,entry in pairs(menus) do
+        if resource==getThisResource() or entry.owner==resource then remove[#remove+1]=menu end
+    end
+    for _,menu in ipairs(remove) do destroyMenu(menu) end
+end)

@@ -100,7 +100,9 @@ StreetPedModels = {
     [117] = {base=126, name="ped_117"},
     [118] = {base=127, name="ped_118"},
     [119] = {base=284, name="ped_119"},
+    [123] = {base=7, name="ped_123"},
     [127] = {base=7, name="ped_127"},
     [130] = {base=7, name="ped_130"},
     [138] = {base=7, name="ped_138"},
+    [152] = {base=7, name="ped_152"},
 }

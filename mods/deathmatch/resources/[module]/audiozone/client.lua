@@ -4,7 +4,7 @@ local activeZone, activeScope, trackIndex, entry
 local sound, soundPath, soundVolume
 
 local function scope(interior, dimension)
-    return interior * 65536 + dimension
+    return interior
 end
 
 local function stopSound()
@@ -61,7 +61,7 @@ local function loadZones(mapStopping)
                 local interior = tonumber(xmlNodeGetAttribute(portal, "interior"))
                 local dimension = tonumber(xmlNodeGetAttribute(portal, "dimension"))
                 if id and interior and dimension and (interior ~= 0 or dimension ~= 0) then
-                    endpoints[#endpoints + 1] = { id = id, scope = scope(interior, dimension) }
+                    endpoints[#endpoints + 1] = { id = id, scope = scope(assert(exports.vcs:resolveInteriorScope(interior,dimension)), dimension) }
                 end
             end
         end
@@ -87,7 +87,7 @@ local function loadZones(mapStopping)
                         local interior = tonumber(xmlNodeGetAttribute(child, "interior"))
                         local dimension = tonumber(xmlNodeGetAttribute(child, "dimension"))
                         if interior and dimension then
-                            scopes[scope(interior, dimension)] = true
+                            scopes[scope(assert(exports.vcs:resolveInteriorScope(interior,dimension)), dimension)] = true
                         end
                     elseif kind == "portal" then
                         local id = xmlNodeGetAttribute(child, "id")

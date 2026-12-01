@@ -2,7 +2,7 @@ local range=DrivingRange
 local invitations={}
 local function eligible(player)
     if not isElement(player) or getElementType(player)~="player" or isPedDead(player)
-        or isPedInVehicle(player) or getElementDimension(player)~=0 or getElementInterior(player)~=0 then return false end
+        or isPedInVehicle(player) or getElementInterior(player)~=0 then return false end
     local x,y,z=getElementPosition(player)
     return getDistanceBetweenPoints3D(x,y,z,unpack(range.entry))<=4
 end

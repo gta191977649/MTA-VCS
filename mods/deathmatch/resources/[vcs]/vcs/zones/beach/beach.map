@@ -3428,7 +3428,6 @@
     <building posX="-752.240051" posY="494.467926" posZ="13.925892" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="me_scaf" lodParent="lodscaf" uniqueID="11479" />
     <building posX="-800.096863" posY="492.724762" posZ="17.733273" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="me_smallscaf" lodParent="lodsmallscaf" uniqueID="11480" />
     <building posX="-472.964905" posY="802.536987" posZ="9.699387" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="road_downtown05" lodParent="lodd_downtown05" uniqueID="11481" />
-    <building posX="-526.436768" posY="805.757385" posZ="101.985352" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="doontoon23" lodParent="lodntoon23" uniqueID="11482" />
     <building posX="-444.859100" posY="771.699280" posZ="-6.739365" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="doontoon73b" lodParent="lodntoon73b" uniqueID="11483" />
     <building posX="-557.249146" posY="695.399170" posZ="21.880306" rotX="-0.000000" rotY="-0.000000" rotZ="89.999997" interior="0" dimension="0" id="vcs_model_2618" />
     <object posX="-513.135925" posY="683.597351" posZ="9.905567" rotX="-0.000010" rotY="0.000000" rotZ="158.969074" interior="0" dimension="0" physicsRoot="1290" breakable="true" respawn="true" simulated="false" frozen="false" mass="1250" turnMass="12500" airResistance="0.99" elasticity="0.05" buoyancy="20" id="telgrphpole02_0a5ce" />

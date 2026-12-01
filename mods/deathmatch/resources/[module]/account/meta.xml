@@ -1,0 +1,12 @@
+<meta>
+    <info name="Player accounts" type="script" />
+    <min_mta_version server="1.6.0-9.22408" />
+    <include resource="frontend" />
+    <include resource="samp" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" />
+    <aclrequest>
+        <right name="function.addAccount" access="true" />
+        <right name="function.setAccountPassword" access="true" />
+    </aclrequest>
+</meta>

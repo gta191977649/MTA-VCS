@@ -1,5 +1,6 @@
 <meta>
     <include resource="frontend"/>
+    <include resource="vcs"/>
     <include resource="marker"/>
     <include resource="eagleLoader"/>
     <script src="server.lua" type="server"/>
@@ -13,4 +14,5 @@
     <file src="audio/glass_shard_3.wav" />
     <file src="audio/glass_shard_4.wav" />
     <file src="audio/wooden_box_smash.wav" />
+    <export function="completeHouseExit" type="client" />
 </meta>

@@ -1,5 +1,6 @@
 <meta>
     <info name="Interior state" type="script" />
+    <include resource="vcs" />
     <script src="client.lua" type="client" />
     <export function="getInteriorState" type="client" />
     <export function="getOutdoorWeather" type="client" />

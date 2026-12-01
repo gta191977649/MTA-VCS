@@ -1,8 +1,9 @@
 addEvent("traffic:bustedText", true)
 addEventHandler("traffic:bustedText", resourceRoot, function(visible, officer)
-    if visible then TrafficCustodyCamera.begin(officer) else TrafficCustodyCamera.finish() end
     local frontend = getResourceFromName("frontend")
     if not frontend or getResourceState(frontend) ~= "running" then return end
+    triggerEvent("frontend:playerState",getResourceRootElement(frontend),visible and "busted" or "released")
+    if visible then TrafficCustodyCamera.begin(officer) else TrafficCustodyCamera.finish() end
     if visible then
         local text = exports.frontend:getVcsText("BUSTED") or "Busted"
         exports.frontend:showGameTextForPlayer(text, 2, 5000)
@@ -11,7 +12,13 @@ addEventHandler("traffic:bustedText", resourceRoot, function(visible, officer)
     end
 end, false)
 addEvent("traffic:bustedCameraEnd", true)
-addEventHandler("traffic:bustedCameraEnd", resourceRoot, function() TrafficCustodyCamera.finish() end, false)
+addEventHandler("traffic:bustedCameraEnd", resourceRoot, function()
+    TrafficCustodyCamera.finish()
+    local frontend=getResourceFromName("frontend")
+    if frontend and getResourceState(frontend)=="running" then
+        triggerEvent("frontend:playerState",getResourceRootElement(frontend),"released")
+    end
+end, false)
 
 -- The seated driver can be well to one side of the server's chassis origin.
 -- Aim the pistol at the actual streamed skeleton on each observer's client.

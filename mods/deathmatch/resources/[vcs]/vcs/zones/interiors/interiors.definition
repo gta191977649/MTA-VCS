@@ -1,0 +1,402 @@
+<?xml version='1.0' encoding='utf-8'?>
+<zoneDefinitions>
+    <definition id="vi475" dff="vi475" sourceModelId="475" sourceModelName="veg_palmkb14" lodDistance="150.00" drawDistanceUnits="world" txd="vi_generic" flags="draw_last,dont_receive_shadows" col="vi475" />
+    <definition id="vi475_1" dff="vi475_1" sourceModelId="475" sourceModelName="veg_palmkb14" lodDistance="150.00" drawDistanceUnits="world" txd="vi_generic" flags="draw_last,dont_receive_shadows" col="vi475" />
+    <definition id="vi475_2" dff="vi475_2" sourceModelId="475" sourceModelName="veg_palmkb14" lodDistance="150.00" drawDistanceUnits="world" txd="vi_generic" flags="draw_last,dont_receive_shadows" col="vi475" />
+    <definition id="vi475_3" dff="vi475_3" sourceModelId="475" sourceModelName="veg_palmkb14" lodDistance="150.00" drawDistanceUnits="world" txd="vi_generic" flags="draw_last,dont_receive_shadows" col="vi475" />
+    <definition id="vi585" dff="vi585" sourceModelId="585" sourceModelName="htl_fan_rotate_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_fanani" col="vi585" />
+    <definition id="vi585_1" dff="vi585_1" sourceModelId="585" sourceModelName="htl_fan_rotate_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_fanani" col="vi585" />
+    <definition id="vi585_2" dff="vi585_2" sourceModelId="585" sourceModelName="htl_fan_rotate_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_fanani" col="vi585" />
+    <definition id="vi585_3" dff="vi585_3" sourceModelId="585" sourceModelName="htl_fan_rotate_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_fanani" col="vi585" />
+    <definition id="vi585_4" dff="vi585_4" sourceModelId="585" sourceModelName="htl_fan_rotate_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_fanani" col="vi585" />
+    <definition id="vi585_5" dff="vi585_5" sourceModelId="585" sourceModelName="htl_fan_rotate_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_fanani" col="vi585" />
+    <definition id="vi586" dff="vi586" sourceModelId="586" sourceModelName="htl_fan_static_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_fanani" col="vi586" />
+    <definition id="vi586_1" dff="vi586_1" sourceModelId="586" sourceModelName="htl_fan_static_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_fanani" col="vi586" />
+    <definition id="vi586_2" dff="vi586_2" sourceModelId="586" sourceModelName="htl_fan_static_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_fanani" col="vi586" />
+    <definition id="vi586_3" dff="vi586_3" sourceModelId="586" sourceModelName="htl_fan_static_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_fanani" col="vi586" />
+    <definition id="vi586_4" dff="vi586_4" sourceModelId="586" sourceModelName="htl_fan_static_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_fanani" col="vi586" />
+    <definition id="vi586_5" dff="vi586_5" sourceModelId="586" sourceModelName="htl_fan_static_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_fanani" col="vi586" />
+    <definition id="vi591" dff="vi591" sourceModelId="591" sourceModelName="swivelchair_b" lodDistance="150.00" drawDistanceUnits="world" txd="vi_policechair" col="vi591" />
+    <definition id="vi593" dff="vi593" sourceModelId="593" sourceModelName="propashtray1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_propbarstuff" col="vi593" />
+    <definition id="vi594" dff="vi594" sourceModelId="594" sourceModelName="propbeerglass1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_propbarstuff" col="vi594" />
+    <definition id="vi598" dff="vi598" sourceModelId="598" sourceModelName="propcollecttable" lodDistance="150.00" drawDistanceUnits="world" txd="vi_propbarstuff" col="vi598" />
+    <definition id="vi1257" dff="vi1257" sourceModelId="1257" sourceModelName="drycleaners" lodDistance="150.00" drawDistanceUnits="world" txd="vi_drycleaners" flags="dont_receive_shadows" col="vi1257" />
+    <definition id="vi1259" dff="vi1259" sourceModelId="1259" sourceModelName="lh_icedoor" lodDistance="150.00" drawDistanceUnits="world" txd="vi_lh_taxi" flags="draw_last,dont_receive_shadows" col="vi1259" />
+    <definition id="vi1260" dff="vi1260" sourceModelId="1260" sourceModelName="lh_icecream02" lodDistance="150.00" drawDistanceUnits="world" txd="vi_lh_taxi" flags="dont_receive_shadows" col="vi1260" />
+    <definition id="vi1261" dff="vi1261" sourceModelId="1261" sourceModelName="lh_icecream01" lodDistance="150.00" drawDistanceUnits="world" txd="vi_lh_taxi" flags="dont_receive_shadows" col="vi1261" />
+    <definition id="vi1263" dff="vi1263" sourceModelId="1263" sourceModelName="littleha_hardware" lodDistance="150.00" drawDistanceUnits="world" txd="vi_wa_tool2" flags="dont_receive_shadows" col="vi1263" />
+    <definition id="vi1280" dff="vi1280" sourceModelId="1280" sourceModelName="cof_intfloor" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cofshopint" flags="dont_receive_shadows" col="vi1280" />
+    <definition id="vi1282" dff="vi1282" sourceModelId="1282" sourceModelName="cof_seat" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cofshopintdet" flags="dont_receive_shadows" col="vi1282" />
+    <definition id="vi1283" dff="vi1283" sourceModelId="1283" sourceModelName="cof_extwindw" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cofshopwind" flags="draw_last,dont_receive_shadows" col="vi1283" />
+    <definition id="vi1284" dff="vi1284" sourceModelId="1284" sourceModelName="cof_shpdetail1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cofshopintdet" flags="dont_receive_shadows" col="vi1284" />
+    <definition id="vi1285" dff="vi1285" sourceModelId="1285" sourceModelName="cof_bardetail" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cofshopintdet" flags="dont_receive_shadows" col="vi1285" />
+    <definition id="vi1286" dff="vi1286" sourceModelId="1286" sourceModelName="cof_xtremedet" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cofshopintdet" flags="dont_receive_shadows" col="vi1286" />
+    <definition id="vi1287" dff="vi1287" sourceModelId="1287" sourceModelName="cof_shad1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cofshad" flags="draw_last,dont_receive_shadows" col="vi1287" />
+    <definition id="vi1288" dff="vi1288" sourceModelId="1288" sourceModelName="cof_shad2" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cofshad" flags="draw_last,no_zbuffer_write,dont_receive_shadows" col="vi1288" />
+    <definition id="vi1289" dff="vi1289" sourceModelId="1289" sourceModelName="cof_shad4" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cofshad" flags="draw_last,dont_receive_shadows" col="vi1289" />
+    <definition id="vi1461" dff="vi1461" sourceModelId="1461" sourceModelName="littleha_hardwareb" lodDistance="150.00" drawDistanceUnits="world" txd="vi_wa_tool2" flags="draw_last,dont_receive_shadows" col="vi1461" />
+    <definition id="vi1474" dff="vi1474" sourceModelId="1474" sourceModelName="drugstoreint" lodDistance="200.00" drawDistanceUnits="world" txd="vi_chem2" flags="dont_receive_shadows" col="vi1474" />
+    <definition id="vi1475" dff="vi1475" sourceModelId="1475" sourceModelName="drugstoreext" lodDistance="200.00" drawDistanceUnits="world" txd="vi_chem" flags="draw_last,dont_receive_shadows" col="vi1475" />
+    <definition id="vi1585" dff="vi1585" sourceModelId="1585" sourceModelName="pw_priint" lodDistance="150.00" drawDistanceUnits="world" txd="vi_lh_pwinterior" col="vi1585" />
+    <definition id="vi1586" dff="vi1586" sourceModelId="1586" sourceModelName="pw_press1_03" lodDistance="150.00" drawDistanceUnits="world" txd="vi_lh_pwinterior" col="vi1586" />
+    <definition id="vi1587" dff="vi1587" sourceModelId="1587" sourceModelName="pw_presrommshad" lodDistance="150.00" drawDistanceUnits="world" txd="vi_lh_pwinterior2" flags="draw_last" col="vi1587" />
+    <definition id="vi1620" dff="vi1620" sourceModelId="1620" sourceModelName="lh_taxifirm02" lodDistance="155.00" drawDistanceUnits="world" txd="vi_lhcabbyext" flags="dont_receive_shadows" col="vi1620" />
+    <definition id="vi1621" dff="vi1621" sourceModelId="1621" sourceModelName="lh_taxifirm01" lodDistance="150.00" drawDistanceUnits="world" txd="vi_lhcabby" flags="dont_receive_shadows" col="vi1621" />
+    <definition id="vi1625" dff="vi1625" sourceModelId="1625" sourceModelName="haitihut3" lodDistance="150.00" drawDistanceUnits="world" txd="vi_lhaithutn" flags="dont_receive_shadows" col="vi1625" />
+    <definition id="vi1631" dff="vi1631" sourceModelId="1631" sourceModelName="haitihut1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_lhaithutn" flags="dont_receive_shadows" col="vi1631" />
+    <definition id="vi1632" dff="vi1632" sourceModelId="1632" sourceModelName="haitihut2" lodDistance="150.00" drawDistanceUnits="world" txd="vi_lhaithutn" flags="dont_receive_shadows" col="vi1632" />
+    <definition id="vi1716" dff="vi1716" sourceModelId="1716" sourceModelName="hvood" lodDistance="150.00" drawDistanceUnits="world" txd="vi_haitcont" flags="draw_last,dont_receive_shadows" col="vi1716" />
+    <definition id="vi1717" dff="vi1717" sourceModelId="1717" sourceModelName="haitaxidr" lodDistance="155.00" drawDistanceUnits="world" txd="vi_lhcabbyext" flags="dont_receive_shadows" col="vi1717" />
+    <definition id="vi1786" dff="vi1786" sourceModelId="1786" sourceModelName="dwn_bikerbarfrnt" lodDistance="200.00" drawDistanceUnits="world" txd="vi_dts_grassbits" flags="draw_last" col="vi1786" />
+    <definition id="vi1789" dff="vi1789" sourceModelId="1789" sourceModelName="new_inside" lodDistance="150.00" drawDistanceUnits="world" txd="vi_dts_office" col="vi1789" />
+    <definition id="vi1790" dff="vi1790" sourceModelId="1790" sourceModelName="dts_offglassa" lodDistance="150.00" drawDistanceUnits="world" txd="vi_dts_office" flags="draw_last" col="vi1790" />
+    <definition id="vi1798" dff="vi1798" sourceModelId="1798" sourceModelName="dts_offglassb" lodDistance="150.00" drawDistanceUnits="world" txd="vi_dts_office" flags="draw_last" col="vi1798" />
+    <definition id="vi1799" dff="vi1799" sourceModelId="1799" sourceModelName="dts_office2" lodDistance="150.00" drawDistanceUnits="world" txd="vi_dts_office" col="vi1799" />
+    <definition id="vi1804" dff="vi1804" sourceModelId="1804" sourceModelName="new_insideb" lodDistance="150.00" drawDistanceUnits="world" txd="vi_dts_office" flags="draw_last" col="vi1804" />
+    <definition id="vi1818" dff="vi1818" sourceModelId="1818" sourceModelName="biker_bar_exterior" lodDistance="150.00" drawDistanceUnits="world" txd="vi_bb_exterior" col="vi1818" />
+    <definition id="vi1819" dff="vi1819" sourceModelId="1819" sourceModelName="doontoon23" lodDistance="250.00" drawDistanceUnits="world" txd="vi_dt_tall_build01" col="vi1819" />
+    <definition id="vi1820" dff="vi1820" sourceModelId="1820" sourceModelName="dtns_kbshop1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_dt_shops" col="vi1820" />
+    <definition id="vi1821" dff="vi1821" sourceModelId="1821" sourceModelName="dtns_kbshop1b" lodDistance="150.00" drawDistanceUnits="world" txd="vi_dt_shops" flags="draw_last" col="vi1821" />
+    <definition id="vi1822" dff="vi1822" sourceModelId="1822" sourceModelName="pharmacy_kb2" lodDistance="150.00" drawDistanceUnits="world" txd="vi_dt_newtest1" col="vi1822" />
+    <definition id="vi1823" dff="vi1823" sourceModelId="1823" sourceModelName="dispensary_gls" lodDistance="150.00" drawDistanceUnits="world" txd="vi_dt_newtest1" flags="draw_last" col="vi1823" />
+    <definition id="vi1824" dff="vi1824" sourceModelId="1824" sourceModelName="bb_roof1_01" lodDistance="150.00" drawDistanceUnits="world" txd="vi_bb_barroom" col="vi1824" />
+    <definition id="vi1825" dff="vi1825" sourceModelId="1825" sourceModelName="bb_walljunk1_01" lodDistance="150.00" drawDistanceUnits="world" txd="vi_bb_barroomtrans" flags="draw_last" col="vi1825" />
+    <definition id="vi1826" dff="vi1826" sourceModelId="1826" sourceModelName="bb_fence1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_bb_barroomtrans" flags="draw_last" col="vi1826" />
+    <definition id="vi1827" dff="vi1827" sourceModelId="1827" sourceModelName="bb_pooltable1_01" lodDistance="150.00" drawDistanceUnits="world" txd="vi_bb_barroom" col="vi1827" />
+    <definition id="vi1900" dff="vi1900" sourceModelId="1900" sourceModelName="hogans_alley" lodDistance="150.00" drawDistanceUnits="world" txd="vi_dt_ammu3" col="vi1900" />
+    <definition id="vi1901" dff="vi1901" sourceModelId="1901" sourceModelName="recordingstudio" lodDistance="150.00" drawDistanceUnits="world" txd="vi_recstudio" flags="draw_last" col="vi1901" />
+    <definition id="vi1902" dff="vi1902" sourceModelId="1902" sourceModelName="instruments" lodDistance="150.00" drawDistanceUnits="world" txd="vi_recstudio2" flags="draw_last" col="vi1902" />
+    <definition id="vi2052" dff="vi2052" sourceModelId="2052" sourceModelName="hogans_alley_b" lodDistance="150.00" drawDistanceUnits="world" txd="vi_dt_ammu3" col="vi2052" />
+    <definition id="vi2083" dff="vi2083" sourceModelId="2083" sourceModelName="ammu_trannies" lodDistance="150.00" drawDistanceUnits="world" txd="vi_dt_ammu3" flags="draw_last" col="vi2083" />
+    <definition id="vi2244" dff="vi2244" sourceModelId="2244" sourceModelName="ci_mans1rail" lodDistance="150.00" drawDistanceUnits="world" txd="vi_ci_mansrails" flags="draw_last,dont_receive_shadows" col="vi2244" />
+    <definition id="vi2262" dff="vi2262" sourceModelId="2262" sourceModelName="ci_mans1grafint" lodDistance="150.00" drawDistanceUnits="world" txd="vi_ci_mansionint1" flags="draw_last,dont_receive_shadows" col="vi2262" />
+    <definition id="vi2263" dff="vi2263" sourceModelId="2263" sourceModelName="ci_mans1int" lodDistance="150.00" drawDistanceUnits="world" txd="vi_ci_mansionint1" flags="dont_receive_shadows" col="vi2263" />
+    <definition id="vi2264" dff="vi2264" sourceModelId="2264" sourceModelName="ci_mans1stair1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_ci_mansionint1" flags="dont_receive_shadows" col="vi2264" />
+    <definition id="vi2265" dff="vi2265" sourceModelId="2265" sourceModelName="ci_mans1grndfl" lodDistance="150.00" drawDistanceUnits="world" txd="vi_ci_mansionint1" flags="dont_receive_shadows" col="vi2265" />
+    <definition id="vi2266" dff="vi2266" sourceModelId="2266" sourceModelName="ci_mans1istfl" lodDistance="150.00" drawDistanceUnits="world" txd="vi_ci_mansionint1" flags="dont_receive_shadows" col="vi2266" />
+    <definition id="vi2267" dff="vi2267" sourceModelId="2267" sourceModelName="ci_mans1stair2" lodDistance="150.00" drawDistanceUnits="world" txd="vi_ci_mansionint1" flags="dont_receive_shadows" col="vi2267" />
+    <definition id="vi2268" dff="vi2268" sourceModelId="2268" sourceModelName="ci_mans1rail1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_ci_mansionint1" flags="draw_last,dont_receive_shadows" col="vi2268" />
+    <definition id="vi2269" dff="vi2269" sourceModelId="2269" sourceModelName="ci_mans1roof" lodDistance="150.00" drawDistanceUnits="world" txd="vi_ci_mansionint1" flags="dont_receive_shadows" col="vi2269" />
+    <definition id="vi2318" dff="vi2318" sourceModelId="2318" sourceModelName="ci_manintstuff" lodDistance="150.00" drawDistanceUnits="world" txd="vi_ci_mansion1" flags="draw_last,dont_receive_shadows" col="vi2318" />
+    <definition id="vi2323" dff="vi2323" sourceModelId="2323" sourceModelName="ci_mansion1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_ci_mansion1" flags="dont_receive_shadows" col="vi2323" />
+    <definition id="vi2462" dff="vi2462" sourceModelId="2462" sourceModelName="mna_table_scrfce" lodDistance="150.00" drawDistanceUnits="world" txd="vi_starmansionst" col="vi2462" />
+    <definition id="vi2465" dff="vi2465" sourceModelId="2465" sourceModelName="man_couch02" lodDistance="150.00" drawDistanceUnits="world" txd="vi_starmansionst" col="vi2465" />
+    <definition id="vi2466" dff="vi2466" sourceModelId="2466" sourceModelName="man_chandeliers" lodDistance="150.00" drawDistanceUnits="world" txd="vi_starmansionst" flags="draw_last" col="vi2466" />
+    <definition id="vi2467" dff="vi2467" sourceModelId="2467" sourceModelName="man_hall_floor" lodDistance="200.00" drawDistanceUnits="world" txd="vi_man_hall" col="vi2467" />
+    <definition id="vi2468" dff="vi2468" sourceModelId="2468" sourceModelName="man_hall_pillars" lodDistance="200.00" drawDistanceUnits="world" txd="vi_man_hall" col="vi2468" />
+    <definition id="vi2469" dff="vi2469" sourceModelId="2469" sourceModelName="man_hall_ref" lodDistance="200.00" drawDistanceUnits="world" txd="vi_man_hall" flags="draw_last" col="vi2469" />
+    <definition id="vi2470" dff="vi2470" sourceModelId="2470" sourceModelName="man_hall_wall1" lodDistance="200.00" drawDistanceUnits="world" txd="vi_man_hall" col="vi2470" />
+    <definition id="vi2471" dff="vi2471" sourceModelId="2471" sourceModelName="man_hallway1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_man_hall_2" col="vi2471" />
+    <definition id="vi2472" dff="vi2472" sourceModelId="2472" sourceModelName="man_hallway2" lodDistance="150.00" drawDistanceUnits="world" txd="vi_man_hall_2" col="vi2472" />
+    <definition id="vi2474" dff="vi2474" sourceModelId="2474" sourceModelName="man_monitor_base" lodDistance="150.00" drawDistanceUnits="world" txd="vi_man_props" col="vi2474" />
+    <definition id="vi2478" dff="vi2478" sourceModelId="2478" sourceModelName="man_xchandeliers" lodDistance="150.00" drawDistanceUnits="world" txd="vi_starmansionst" col="vi2478" />
+    <definition id="vi2479" dff="vi2479" sourceModelId="2479" sourceModelName="man_scar_curtains" lodDistance="150.00" drawDistanceUnits="world" txd="vi_starmansionst" col="vi2479" />
+    <definition id="vi2480" dff="vi2480" sourceModelId="2480" sourceModelName="man_scar_propv" lodDistance="150.00" drawDistanceUnits="world" txd="vi_starmansionst" col="vi2480" />
+    <definition id="vi2481" dff="vi2481" sourceModelId="2481" sourceModelName="man_scar_props206" lodDistance="150.00" drawDistanceUnits="world" txd="vi_starmansionst" col="vi2481" />
+    <definition id="vi2482" dff="vi2482" sourceModelId="2482" sourceModelName="man_scrface_walls" lodDistance="150.00" drawDistanceUnits="world" txd="vi_man_scarface" col="vi2482" />
+    <definition id="vi2483" dff="vi2483" sourceModelId="2483" sourceModelName="man_f_chandelier" lodDistance="150.00" drawDistanceUnits="world" txd="vi_starmansionst" col="vi2483" />
+    <definition id="vi2484" dff="vi2484" sourceModelId="2484" sourceModelName="man_scrfce_floor1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_man_scarface" col="vi2484" />
+    <definition id="vi2485" dff="vi2485" sourceModelId="2485" sourceModelName="man_tablkb1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_starmansionst" col="vi2485" />
+    <definition id="vi2486" dff="vi2486" sourceModelId="2486" sourceModelName="man_scrfce_chstrset" lodDistance="150.00" drawDistanceUnits="world" txd="vi_starmansionst" col="vi2486" />
+    <definition id="vi2524" dff="vi2524" sourceModelId="2524" sourceModelName="man_twr_stairs" lodDistance="150.00" drawDistanceUnits="world" txd="vi_man_twr" col="vi2524" />
+    <definition id="vi2525" dff="vi2525" sourceModelId="2525" sourceModelName="man_sdr_seating" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutsdrm_3" col="vi2525" />
+    <definition id="vi2526" dff="vi2526" sourceModelId="2526" sourceModelName="man_sdr_tvstf" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutsdrm_2" col="vi2526" />
+    <definition id="vi2527" dff="vi2527" sourceModelId="2527" sourceModelName="man_sdr_strctur" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutsdrm_1" col="vi2527" />
+    <definition id="vi2528" dff="vi2528" sourceModelId="2528" sourceModelName="man_sdr_paintin" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutsdrm_2" col="vi2528" />
+    <definition id="vi2529" dff="vi2529" sourceModelId="2529" sourceModelName="man_sdr_tables" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutsdrm_2" flags="draw_last" col="vi2529" />
+    <definition id="vi2530" dff="vi2530" sourceModelId="2530" sourceModelName="man_sdr_lamps" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutsdrm_2" flags="draw_last" col="vi2530" />
+    <definition id="vi2531" dff="vi2531" sourceModelId="2531" sourceModelName="man_sdr_tabls" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutsdrm_2" col="vi2531" />
+    <definition id="vi2532" dff="vi2532" sourceModelId="2532" sourceModelName="man_sdr_folge" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutsdrm_3" flags="draw_last" col="vi2532" />
+    <definition id="vi2533" dff="vi2533" sourceModelId="2533" sourceModelName="man_sdr_props" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutsdrm_1" col="vi2533" />
+    <definition id="vi2534" dff="vi2534" sourceModelId="2534" sourceModelName="man_sdr_rug" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutsdrm_3" col="vi2534" />
+    <definition id="vi2535" dff="vi2535" sourceModelId="2535" sourceModelName="man_sidrm_shad" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutrshad" flags="draw_last" col="vi2535" />
+    <definition id="vi2537" dff="vi2537" sourceModelId="2537" sourceModelName="scar_winglass" lodDistance="150.00" drawDistanceUnits="world" txd="vi_man_scarface" flags="draw_last" col="vi2537" />
+    <definition id="vi2538" dff="vi2538" sourceModelId="2538" sourceModelName="man_backside_int" lodDistance="200.00" drawDistanceUnits="world" txd="vi_man_grnds_kb" flags="draw_last,dont_receive_shadows" col="vi2538" />
+    <definition id="vi2539" dff="vi2539" sourceModelId="2539" sourceModelName="man_build_int" lodDistance="150.00" drawDistanceUnits="world" txd="vi_mansion_new" col="vi2539" />
+    <definition id="vi2540" dff="vi2540" sourceModelId="2540" sourceModelName="mn_treesis_int" lodDistance="150.00" drawDistanceUnits="world" txd="vi_generic" flags="draw_last" col="vi2540" />
+    <definition id="vi2541" dff="vi2541" sourceModelId="2541" sourceModelName="man_safenew" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutsafe" col="vi2541" />
+    <definition id="vi2542" dff="vi2542" sourceModelId="2542" sourceModelName="man_safenewmny" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutsafe" flags="draw_last" col="vi2542" />
+    <definition id="vi2543" dff="vi2543" sourceModelId="2543" sourceModelName="man_safenewdr" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutsafe" col="vi2543" />
+    <definition id="vi2544" dff="vi2544" sourceModelId="2544" sourceModelName="islandlod1" lodDistance="1000.00" drawDistanceUnits="world" txd="vi_islandmanext1" col="vi2544" />
+    <definition id="vi2545" dff="vi2545" sourceModelId="2545" sourceModelName="islandlod2" lodDistance="1000.00" drawDistanceUnits="world" txd="vi_islandmanext1" col="vi2545" />
+    <definition id="vi2573" dff="vi2573" sourceModelId="2573" sourceModelName="man_scrfashado" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutmanshad" flags="draw_last" col="vi2573" />
+    <definition id="vi2580" dff="vi2580" sourceModelId="2580" sourceModelName="man_twr_stairsb" lodDistance="150.00" drawDistanceUnits="world" txd="vi_man_twr" flags="draw_last" col="vi2580" />
+    <definition id="vi2954" dff="vi2954" sourceModelId="2954" sourceModelName="scarinterior1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_scarinterior" flags="dont_receive_shadows" col="vi2954" />
+    <definition id="vi3021" dff="vi3021" sourceModelId="3021" sourceModelName="scarinterblood1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_scarinterior" flags="draw_last" col="vi3021" />
+    <definition id="vi3583" dff="vi3583" sourceModelId="3583" sourceModelName="od_celldoor3" lodDistance="150.00" drawDistanceUnits="world" txd="vi_od_cop_interior" flags="dont_receive_shadows" col="vi3583" />
+    <definition id="vi3584" dff="vi3584" sourceModelId="3584" sourceModelName="od_celldoor4" lodDistance="150.00" drawDistanceUnits="world" txd="vi_od_cop_interior" flags="dont_receive_shadows" col="vi3584" />
+    <definition id="vi3672" dff="vi3672" sourceModelId="3672" sourceModelName="cop_mainroom" lodDistance="150.00" drawDistanceUnits="world" txd="vi_od_cop_interior" col="vi3672" />
+    <definition id="vi3673" dff="vi3673" sourceModelId="3673" sourceModelName="cop_entrance" lodDistance="150.00" drawDistanceUnits="world" txd="vi_od_cop_interior" col="vi3673" />
+    <definition id="vi3674" dff="vi3674" sourceModelId="3674" sourceModelName="cop_processing" lodDistance="150.00" drawDistanceUnits="world" txd="vi_od_cop_interior" col="vi3674" />
+    <definition id="vi3676" dff="vi3676" sourceModelId="3676" sourceModelName="cop_hallway" lodDistance="150.00" drawDistanceUnits="world" txd="vi_od_cop_interior" col="vi3676" />
+    <definition id="vi3679" dff="vi3679" sourceModelId="3679" sourceModelName="cop_blackpoly" lodDistance="150.00" drawDistanceUnits="world" txd="vi_od_cop_interior" col="vi3679" />
+    <definition id="vi3680" dff="vi3680" sourceModelId="3680" sourceModelName="cop_cells" lodDistance="150.00" drawDistanceUnits="world" txd="vi_od_cop_interior" col="vi3680" />
+    <definition id="vi3686" dff="vi3686" sourceModelId="3686" sourceModelName="cop_waterref" lodDistance="150.00" drawDistanceUnits="world" txd="vi_od_cop_interior" flags="draw_last" col="vi3686" />
+    <definition id="vi3699" dff="vi3699" sourceModelId="3699" sourceModelName="ph_build_stairs" lodDistance="150.00" drawDistanceUnits="world" txd="vi_intstairod" flags="dont_receive_shadows" col="vi3699" />
+    <definition id="vi3700" dff="vi3700" sourceModelId="3700" sourceModelName="od_chariot" lodDistance="200.00" drawDistanceUnits="world" txd="vi_od_chariot" flags="dont_receive_shadows" col="vi3700" />
+    <definition id="vi3701" dff="vi3701" sourceModelId="3701" sourceModelName="od_char_signs_dy" lodDistance="150.00" drawDistanceUnits="world" txd="vi_od_chariot" timeIn="5" timeOut="20" flags="draw_last,dont_receive_shadows" col="vi3701" />
+    <definition id="vi3702" dff="vi3702" sourceModelId="3702" sourceModelName="od_char_signs_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_od_chariot" timeIn="20" timeOut="5" flags="draw_last,dont_receive_shadows" col="vi3702" />
+    <definition id="vi3704" dff="vi3704" sourceModelId="3704" sourceModelName="ph_build_dr_open" lodDistance="150.00" drawDistanceUnits="world" txd="vi_intstairod" col="vi3704" />
+    <definition id="vi3705" dff="vi3705" sourceModelId="3705" sourceModelName="spad_dr_open2" lodDistance="150.00" drawDistanceUnits="world" txd="vi_spad_main" flags="dont_receive_shadows" col="vi3705" />
+    <definition id="vi3706" dff="vi3706" sourceModelId="3706" sourceModelName="sexpad_grdn_2" lodDistance="150.00" drawDistanceUnits="world" txd="vi_spad_main" col="vi3706" />
+    <definition id="vi3708" dff="vi3708" sourceModelId="3708" sourceModelName="spad_dr_open3" lodDistance="150.00" drawDistanceUnits="world" txd="vi_newspadbuild" flags="dont_receive_shadows" col="vi3708" />
+    <definition id="vi3710" dff="vi3710" sourceModelId="3710" sourceModelName="spad_dr_open1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_spad_main" flags="dont_receive_shadows" col="vi3710" />
+    <definition id="vi3711" dff="vi3711" sourceModelId="3711" sourceModelName="spad_build2" lodDistance="150.00" drawDistanceUnits="world" txd="vi_newspadbuild" flags="dont_receive_shadows" col="vi3711" />
+    <definition id="vi3712" dff="vi3712" sourceModelId="3712" sourceModelName="spad_water" lodDistance="150.00" drawDistanceUnits="world" txd="vi_spad_opac" flags="draw_last,dont_receive_shadows" col="vi3712" />
+    <definition id="vi3744" dff="vi3744" sourceModelId="3744" sourceModelName="cop_fake_ext01" lodDistance="1000.00" drawDistanceUnits="world" txd="vi_cop_fake_ext03" flags="dont_receive_shadows" col="vi3744" />
+    <definition id="vi3745" dff="vi3745" sourceModelId="3745" sourceModelName="cop_fake_ext02" lodDistance="1000.00" drawDistanceUnits="world" txd="vi_cop_fake_ext04" flags="dont_receive_shadows" col="vi3745" />
+    <definition id="vi3755" dff="vi3755" sourceModelId="3755" sourceModelName="cop_fake_ext03" lodDistance="300.00" drawDistanceUnits="world" txd="vi_cop_fake_ext02" flags="dont_receive_shadows" col="vi3755" />
+    <definition id="vi3756" dff="vi3756" sourceModelId="3756" sourceModelName="cop_pillar_shad" lodDistance="150.00" drawDistanceUnits="world" txd="vi_od_cop_interior" flags="draw_last,dont_receive_shadows" col="vi3756" />
+    <definition id="vi3958" dff="vi3958" sourceModelId="3958" sourceModelName="wash_hardwares" lodDistance="150.00" drawDistanceUnits="world" txd="vi_nbwtoolshp5" flags="dont_receive_shadows" col="vi3958" />
+    <definition id="vi3974" dff="vi3974" sourceModelId="3974" sourceModelName="wash_hardwindow" lodDistance="150.00" drawDistanceUnits="world" txd="vi_nbwtoolshp5" flags="draw_last,dont_receive_shadows" col="vi3974" />
+    <definition id="vi4020" dff="vi4020" sourceModelId="4020" sourceModelName="nbt_pizzaplace" lodDistance="150.00" drawDistanceUnits="world" txd="vi_nbt_pizzaplace" flags="dont_receive_shadows" col="vi4020" />
+    <definition id="vi4084" dff="vi4084" sourceModelId="4084" sourceModelName="jewler_shop" lodDistance="150.00" drawDistanceUnits="world" txd="vi_jwlr" col="vi4084" />
+    <definition id="vi4085" dff="vi4085" sourceModelId="4085" sourceModelName="jewler_opac_stf" lodDistance="150.00" drawDistanceUnits="world" txd="vi_jwlr" flags="draw_last,no_zbuffer_write" col="vi4085" />
+    <definition id="vi4238" dff="vi4238" sourceModelId="4238" sourceModelName="seveneleven" lodDistance="150.00" drawDistanceUnits="world" txd="vi_seveneleven" col="vi4238" />
+    <definition id="vi4455" dff="vi4455" sourceModelId="4455" sourceModelName="kickstart" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4455" />
+    <definition id="vi4456" dff="vi4456" sourceModelId="4456" sourceModelName="kickobs1" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4456" />
+    <definition id="vi4457" dff="vi4457" sourceModelId="4457" sourceModelName="plank1" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4457" />
+    <definition id="vi4458" dff="vi4458" sourceModelId="4458" sourceModelName="kickdrums2" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4458" />
+    <definition id="vi4459" dff="vi4459" sourceModelId="4459" sourceModelName="kickdrums1" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4459" />
+    <definition id="vi4460" dff="vi4460" sourceModelId="4460" sourceModelName="kickramp1" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4460" />
+    <definition id="vi4461" dff="vi4461" sourceModelId="4461" sourceModelName="kickbannerside4" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4461" />
+    <definition id="vi4462" dff="vi4462" sourceModelId="4462" sourceModelName="dirtdetail2" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" flags="draw_last" col="vi4462" />
+    <definition id="vi4463" dff="vi4463" sourceModelId="4463" sourceModelName="kickhay2" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4463" />
+    <definition id="vi4464" dff="vi4464" sourceModelId="4464" sourceModelName="kickhay1" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4464" />
+    <definition id="vi4465" dff="vi4465" sourceModelId="4465" sourceModelName="kickdrums05" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4465" />
+    <definition id="vi4466" dff="vi4466" sourceModelId="4466" sourceModelName="kickdrums07" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4466" />
+    <definition id="vi4467" dff="vi4467" sourceModelId="4467" sourceModelName="kickdrums16" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4467" />
+    <definition id="vi4468" dff="vi4468" sourceModelId="4468" sourceModelName="kickhay3" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4468" />
+    <definition id="vi4469" dff="vi4469" sourceModelId="4469" sourceModelName="kickbannerstart01" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4469" />
+    <definition id="vi4470" dff="vi4470" sourceModelId="4470" sourceModelName="kickfence" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4470" />
+    <definition id="vi4471" dff="vi4471" sourceModelId="4471" sourceModelName="kicktyres" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4471" />
+    <definition id="vi4472" dff="vi4472" sourceModelId="4472" sourceModelName="kicktyres2" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4472" />
+    <definition id="vi4473" dff="vi4473" sourceModelId="4473" sourceModelName="kickdetail2" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4473" />
+    <definition id="vi4474" dff="vi4474" sourceModelId="4474" sourceModelName="kickdetail" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4474" />
+    <definition id="vi4475" dff="vi4475" sourceModelId="4475" sourceModelName="runup" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" flags="draw_last" col="vi4475" />
+    <definition id="vi4476" dff="vi4476" sourceModelId="4476" sourceModelName="kicktyres03" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4476" />
+    <definition id="vi4477" dff="vi4477" sourceModelId="4477" sourceModelName="kickcar3" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4477" />
+    <definition id="vi4478" dff="vi4478" sourceModelId="4478" sourceModelName="stand" lodDistance="440.00" drawDistanceUnits="world" txd="vi_destructo" flags="draw_last" col="vi4478" />
+    <definition id="vi4479" dff="vi4479" sourceModelId="4479" sourceModelName="stuntman2" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" flags="draw_last" col="vi4479" />
+    <definition id="vi4480" dff="vi4480" sourceModelId="4480" sourceModelName="destruct1" lodDistance="440.00" drawDistanceUnits="world" txd="vi_destructo" col="vi4480" />
+    <definition id="vi4481" dff="vi4481" sourceModelId="4481" sourceModelName="destruct2" lodDistance="440.00" drawDistanceUnits="world" txd="vi_destructo" col="vi4481" />
+    <definition id="vi4482" dff="vi4482" sourceModelId="4482" sourceModelName="standblack01" lodDistance="440.00" drawDistanceUnits="world" txd="vi_standext" col="vi4482" />
+    <definition id="vi4483" dff="vi4483" sourceModelId="4483" sourceModelName="destruct03" lodDistance="440.00" drawDistanceUnits="world" txd="vi_destructo" col="vi4483" />
+    <definition id="vi4484" dff="vi4484" sourceModelId="4484" sourceModelName="stand01" lodDistance="440.00" drawDistanceUnits="world" txd="vi_destructo" col="vi4484" />
+    <definition id="vi4485" dff="vi4485" sourceModelId="4485" sourceModelName="kickbus03" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4485" />
+    <definition id="vi4486" dff="vi4486" sourceModelId="4486" sourceModelName="standblack02" lodDistance="440.00" drawDistanceUnits="world" txd="vi_standext" col="vi4486" />
+    <definition id="vi4487" dff="vi4487" sourceModelId="4487" sourceModelName="kickramp02" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4487" />
+    <definition id="vi4488" dff="vi4488" sourceModelId="4488" sourceModelName="kickbus04" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4488" />
+    <definition id="vi4489" dff="vi4489" sourceModelId="4489" sourceModelName="kickbus05" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4489" />
+    <definition id="vi4490" dff="vi4490" sourceModelId="4490" sourceModelName="plankk2" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4490" />
+    <definition id="vi4491" dff="vi4491" sourceModelId="4491" sourceModelName="kickobs02" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4491" />
+    <definition id="vi4492" dff="vi4492" sourceModelId="4492" sourceModelName="runup01" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" flags="draw_last" col="vi4492" />
+    <definition id="vi4493" dff="vi4493" sourceModelId="4493" sourceModelName="kickcar06" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4493" />
+    <definition id="vi4494" dff="vi4494" sourceModelId="4494" sourceModelName="kickcar17" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4494" />
+    <definition id="vi4495" dff="vi4495" sourceModelId="4495" sourceModelName="kickcar23" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4495" />
+    <definition id="vi4496" dff="vi4496" sourceModelId="4496" sourceModelName="kickcar28" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4496" />
+    <definition id="vi4497" dff="vi4497" sourceModelId="4497" sourceModelName="kickcar36" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4497" />
+    <definition id="vi4498" dff="vi4498" sourceModelId="4498" sourceModelName="looplop2" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4498" />
+    <definition id="vi4499" dff="vi4499" sourceModelId="4499" sourceModelName="loopbig" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4499" />
+    <definition id="vi4500" dff="vi4500" sourceModelId="4500" sourceModelName="carsontrack" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4500" />
+    <definition id="vi4501" dff="vi4501" sourceModelId="4501" sourceModelName="kickramp03" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4501" />
+    <definition id="vi4502" dff="vi4502" sourceModelId="4502" sourceModelName="fireyfire" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4502" />
+    <definition id="vi4503" dff="vi4503" sourceModelId="4503" sourceModelName="fireyfire01" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4503" />
+    <definition id="vi4504" dff="vi4504" sourceModelId="4504" sourceModelName="kickramp04" lodDistance="440.00" drawDistanceUnits="world" txd="vi_kickstart" col="vi4504" />
+    <definition id="vi4505" dff="vi4505" sourceModelId="4505" sourceModelName="thebowl01" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" flags="draw_last" col="vi4505" />
+    <definition id="vi4506" dff="vi4506" sourceModelId="4506" sourceModelName="thebowl03" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" flags="draw_last" col="vi4506" />
+    <definition id="vi4507" dff="vi4507" sourceModelId="4507" sourceModelName="thebowl04" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" flags="draw_last" col="vi4507" />
+    <definition id="vi4508" dff="vi4508" sourceModelId="4508" sourceModelName="thebowl05" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" flags="draw_last" col="vi4508" />
+    <definition id="vi4509" dff="vi4509" sourceModelId="4509" sourceModelName="thebowl06" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" flags="draw_last" col="vi4509" />
+    <definition id="vi4510" dff="vi4510" sourceModelId="4510" sourceModelName="thebowl07" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" flags="draw_last" col="vi4510" />
+    <definition id="vi4511" dff="vi4511" sourceModelId="4511" sourceModelName="thebowl08" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" flags="draw_last" col="vi4511" />
+    <definition id="vi4512" dff="vi4512" sourceModelId="4512" sourceModelName="thebowl09" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" flags="draw_last" col="vi4512" />
+    <definition id="vi4513" dff="vi4513" sourceModelId="4513" sourceModelName="thebolla1" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" flags="draw_last" col="vi4513" />
+    <definition id="vi4514" dff="vi4514" sourceModelId="4514" sourceModelName="thebolla2" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" flags="draw_last" col="vi4514" />
+    <definition id="vi4515" dff="vi4515" sourceModelId="4515" sourceModelName="thebowl10" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" col="vi4515" />
+    <definition id="vi4516" dff="vi4516" sourceModelId="4516" sourceModelName="stuntman03" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" flags="draw_last" col="vi4516" />
+    <definition id="vi4517" dff="vi4517" sourceModelId="4517" sourceModelName="thebowl11" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" col="vi4517" />
+    <definition id="vi4518" dff="vi4518" sourceModelId="4518" sourceModelName="stand02" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" flags="draw_last" col="vi4518" />
+    <definition id="vi4519" dff="vi4519" sourceModelId="4519" sourceModelName="thebolla03" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" col="vi4519" />
+    <definition id="vi4520" dff="vi4520" sourceModelId="4520" sourceModelName="thebowl12" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" col="vi4520" />
+    <definition id="vi4521" dff="vi4521" sourceModelId="4521" sourceModelName="thebowl13" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" flags="draw_last" col="vi4521" />
+    <definition id="vi4522" dff="vi4522" sourceModelId="4522" sourceModelName="thebolla04" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" col="vi4522" />
+    <definition id="vi4523" dff="vi4523" sourceModelId="4523" sourceModelName="thebowl14" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" col="vi4523" />
+    <definition id="vi4524" dff="vi4524" sourceModelId="4524" sourceModelName="thebowl15" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" col="vi4524" />
+    <definition id="vi4525" dff="vi4525" sourceModelId="4525" sourceModelName="thebowl16" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" col="vi4525" />
+    <definition id="vi4526" dff="vi4526" sourceModelId="4526" sourceModelName="standblack03" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" flags="draw_last" col="vi4526" />
+    <definition id="vi4527" dff="vi4527" sourceModelId="4527" sourceModelName="thebowl17" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" col="vi4527" />
+    <definition id="vi4528" dff="vi4528" sourceModelId="4528" sourceModelName="destruct04" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" flags="draw_last" col="vi4528" />
+    <definition id="vi4529" dff="vi4529" sourceModelId="4529" sourceModelName="destruct05" lodDistance="440.00" drawDistanceUnits="world" txd="vi_stunt" flags="draw_last" col="vi4529" />
+    <definition id="vi4535" dff="vi4535" sourceModelId="4535" sourceModelName="bank_table1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkcoch" col="vi4535" />
+    <definition id="vi4536" dff="vi4536" sourceModelId="4536" sourceModelName="bank_palms02" lodDistance="150.00" drawDistanceUnits="world" txd="vi_vegetation" flags="draw_last" col="vi4536" />
+    <definition id="vi4537" dff="vi4537" sourceModelId="4537" sourceModelName="bank_table4" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkcoch" flags="draw_last" col="vi4537" />
+    <definition id="vi4538" dff="vi4538" sourceModelId="4538" sourceModelName="chairthings" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkcoch" col="vi4538" />
+    <definition id="vi4539" dff="vi4539" sourceModelId="4539" sourceModelName="bank_vault" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkvault" col="vi4539" />
+    <definition id="vi4540" dff="vi4540" sourceModelId="4540" sourceModelName="bank_palms09" lodDistance="150.00" drawDistanceUnits="world" txd="vi_vegetation" flags="draw_last" col="vi4540" />
+    <definition id="vi4541" dff="vi4541" sourceModelId="4541" sourceModelName="bank_other_strctr" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkmainnw" col="vi4541" />
+    <definition id="vi4542" dff="vi4542" sourceModelId="4542" sourceModelName="bank_table05" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkcoch" flags="draw_last" col="vi4542" />
+    <definition id="vi4543" dff="vi4543" sourceModelId="4543" sourceModelName="kb_couch06" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkcoch" flags="draw_last" col="vi4543" />
+    <definition id="vi4544" dff="vi4544" sourceModelId="4544" sourceModelName="kb_couch09" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkcoch" flags="draw_last" col="vi4544" />
+    <definition id="vi4545" dff="vi4545" sourceModelId="4545" sourceModelName="bankstructure4" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkmain3" col="vi4545" />
+    <definition id="vi4546" dff="vi4546" sourceModelId="4546" sourceModelName="bank_palms21" lodDistance="150.00" drawDistanceUnits="world" txd="vi_vegetation" flags="draw_last" col="vi4546" />
+    <definition id="vi4547" dff="vi4547" sourceModelId="4547" sourceModelName="bank_palms23" lodDistance="150.00" drawDistanceUnits="world" txd="vi_vegetation" flags="draw_last" col="vi4547" />
+    <definition id="vi4548" dff="vi4548" sourceModelId="4548" sourceModelName="bankrecept" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkrecpt" col="vi4548" />
+    <definition id="vi4549" dff="vi4549" sourceModelId="4549" sourceModelName="bnk_main_rework" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkmainnw" col="vi4549" />
+    <definition id="vi4550" dff="vi4550" sourceModelId="4550" sourceModelName="bnk_mainnewref" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkmainnw" col="vi4550" />
+    <definition id="vi4551" dff="vi4551" sourceModelId="4551" sourceModelName="bankrecept01" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkrecpt" col="vi4551" />
+    <definition id="vi4552" dff="vi4552" sourceModelId="4552" sourceModelName="bank_table10" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkcoch" flags="draw_last" col="vi4552" />
+    <definition id="vi4553" dff="vi4553" sourceModelId="4553" sourceModelName="bank_palms28" lodDistance="150.00" drawDistanceUnits="world" txd="vi_vegetation" flags="draw_last" col="vi4553" />
+    <definition id="vi4554" dff="vi4554" sourceModelId="4554" sourceModelName="kb_couch15" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkcoch" flags="draw_last" col="vi4554" />
+    <definition id="vi4555" dff="vi4555" sourceModelId="4555" sourceModelName="bnk_man_ofc" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutmngof" col="vi4555" />
+    <definition id="vi4556" dff="vi4556" sourceModelId="4556" sourceModelName="bank_palms32" lodDistance="150.00" drawDistanceUnits="world" txd="vi_vegetation" flags="draw_last" col="vi4556" />
+    <definition id="vi4557" dff="vi4557" sourceModelId="4557" sourceModelName="bnk_maindr1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkrecpt" col="vi4557" />
+    <definition id="vi4560" dff="vi4560" sourceModelId="4560" sourceModelName="bnk_maindr2" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkrecpt" col="vi4560" />
+    <definition id="vi4562" dff="vi4562" sourceModelId="4562" sourceModelName="chairthings2" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkcoch" flags="draw_last" col="vi4562" />
+    <definition id="vi4563" dff="vi4563" sourceModelId="4563" sourceModelName="bank_officedesks1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkcoch" col="vi4563" />
+    <definition id="vi4564" dff="vi4564" sourceModelId="4564" sourceModelName="elevator" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkrecpt" col="vi4564" />
+    <definition id="vi4565" dff="vi4565" sourceModelId="4565" sourceModelName="bnk_main_rooflights" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnk_alp" flags="draw_last" col="vi4565" />
+    <definition id="vi4566" dff="vi4566" sourceModelId="4566" sourceModelName="bnk_lightsmain" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnk_alp" flags="draw_last" col="vi4566" />
+    <definition id="vi4568" dff="vi4568" sourceModelId="4568" sourceModelName="bnk_recp_lites" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnk_alp" flags="draw_last" col="vi4568" />
+    <definition id="vi4570" dff="vi4570" sourceModelId="4570" sourceModelName="man_monitors02" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkcoch" flags="draw_last" col="vi4570" />
+    <definition id="vi4571" dff="vi4571" sourceModelId="4571" sourceModelName="bnk_scrty_tbl" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkcoch" flags="draw_last" col="vi4571" />
+    <definition id="vi4572" dff="vi4572" sourceModelId="4572" sourceModelName="bnk_mngr_rf_lights" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnk_alp" flags="draw_last" col="vi4572" />
+    <definition id="vi4573" dff="vi4573" sourceModelId="4573" sourceModelName="bnk_main_glass" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnk_alp" flags="draw_last" col="vi4573" />
+    <definition id="vi4574" dff="vi4574" sourceModelId="4574" sourceModelName="bnk_mngr_chr" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkchr" col="vi4574" />
+    <definition id="vi4575" dff="vi4575" sourceModelId="4575" sourceModelName="bnk_man_ofc01" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutmngof" col="vi4575" />
+    <definition id="vi4576" dff="vi4576" sourceModelId="4576" sourceModelName="bank_palms33" lodDistance="150.00" drawDistanceUnits="world" txd="vi_vegetation" flags="draw_last" col="vi4576" />
+    <definition id="vi4578" dff="vi4578" sourceModelId="4578" sourceModelName="bnk_valt_door" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutbnkvault" col="vi4578" />
+    <definition id="vi4579" dff="vi4579" sourceModelId="4579" sourceModelName="bnk_ext_int" lodDistance="150.00" drawDistanceUnits="world" txd="vi_bank_ext_int" col="vi4579" />
+    <definition id="vi4580" dff="vi4580" sourceModelId="4580" sourceModelName="bank_props2" lodDistance="150.00" drawDistanceUnits="world" txd="vi_bnk_propy" col="vi4580" />
+    <definition id="vi4583" dff="vi4583" sourceModelId="4583" sourceModelName="bnk_shado_2" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutpropy" flags="draw_last" col="vi4583" />
+    <definition id="vi4584" dff="vi4584" sourceModelId="4584" sourceModelName="bnk_dsk_acses" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutpropy" flags="draw_last" col="vi4584" />
+    <definition id="vi4585" dff="vi4585" sourceModelId="4585" sourceModelName="plnt_ref_bnk01" lodDistance="150.00" drawDistanceUnits="world" txd="vi_vegetation" col="vi4585" />
+    <definition id="vi4586" dff="vi4586" sourceModelId="4586" sourceModelName="plnt_ref_bnk02" lodDistance="150.00" drawDistanceUnits="world" txd="vi_vegetation" col="vi4586" />
+    <definition id="vi4587" dff="vi4587" sourceModelId="4587" sourceModelName="bnk_dsk_acsesno2" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutpropy" flags="draw_last" col="vi4587" />
+    <definition id="vi4590" dff="vi4590" sourceModelId="4590" sourceModelName="hot_room317" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hotelroomint" col="vi4590" />
+    <definition id="vi4591" dff="vi4591" sourceModelId="4591" sourceModelName="hot_drawers1_01" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hotelroomint" col="vi4591" />
+    <definition id="vi4592" dff="vi4592" sourceModelId="4592" sourceModelName="hot_bar1_01" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hotelroomint" col="vi4592" />
+    <definition id="vi4593" dff="vi4593" sourceModelId="4593" sourceModelName="nt_wassily1_02" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hotelroomint" col="vi4593" />
+    <definition id="vi4594" dff="vi4594" sourceModelId="4594" sourceModelName="nt_couch_1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hotelroomint" col="vi4594" />
+    <definition id="vi4595" dff="vi4595" sourceModelId="4595" sourceModelName="nt_bed1_01" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hotelroomint" col="vi4595" />
+    <definition id="vi4596" dff="vi4596" sourceModelId="4596" sourceModelName="hot_trans1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hot_roomtrans" flags="draw_last" col="vi4596" />
+    <definition id="vi4597" dff="vi4597" sourceModelId="4597" sourceModelName="hot_mags1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hotelroomint" col="vi4597" />
+    <definition id="vi4598" dff="vi4598" sourceModelId="4598" sourceModelName="mob_door2" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hot_roomtrans" flags="draw_last" col="vi4598" />
+    <definition id="vi4599" dff="vi4599" sourceModelId="4599" sourceModelName="mob_mobroom2" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hot_mobint" col="vi4599" />
+    <definition id="vi4600" dff="vi4600" sourceModelId="4600" sourceModelName="mob_door3" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hot_mobint" col="vi4600" />
+    <definition id="vi4601" dff="vi4601" sourceModelId="4601" sourceModelName="mob_detailsb" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hot_mobint" col="vi4601" />
+    <definition id="vi4602" dff="vi4602" sourceModelId="4602" sourceModelName="ht_veg04_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_generic" flags="draw_last" col="vi4602" />
+    <definition id="vi4603" dff="vi4603" sourceModelId="4603" sourceModelName="ht_veg02_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_generic" flags="draw_last" col="vi4603" />
+    <definition id="vi4604" dff="vi4604" sourceModelId="4604" sourceModelName="ht_veg01_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_generic" flags="draw_last" col="vi4604" />
+    <definition id="vi4605" dff="vi4605" sourceModelId="4605" sourceModelName="ht_fans_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutintprops" col="vi4605" />
+    <definition id="vi4606" dff="vi4606" sourceModelId="4606" sourceModelName="ht_kb_couch1_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutcouch" col="vi4606" />
+    <definition id="vi4607" dff="vi4607" sourceModelId="4607" sourceModelName="htl_maintiles_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuthtlalp" col="vi4607" />
+    <definition id="vi4608" dff="vi4608" sourceModelId="4608" sourceModelName="htl_lftdoor1_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuthtl4" col="vi4608" />
+    <definition id="vi4609" dff="vi4609" sourceModelId="4609" sourceModelName="htl_exterior03_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_htl_ext03" col="vi4609" />
+    <definition id="vi4611" dff="vi4611" sourceModelId="4611" sourceModelName="htl_gls_3_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuthtlalp" flags="draw_last" col="vi4611" />
+    <definition id="vi4612" dff="vi4612" sourceModelId="4612" sourceModelName="htl_gls_1_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuthtlalp" flags="draw_last" col="vi4612" />
+    <definition id="vi4613" dff="vi4613" sourceModelId="4613" sourceModelName="htl_gls_2_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuthtlalp" flags="draw_last" col="vi4613" />
+    <definition id="vi4620" dff="vi4620" sourceModelId="4620" sourceModelName="ht_upstairs" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutint1" col="vi4620" />
+    <definition id="vi4629" dff="vi4629" sourceModelId="4629" sourceModelName="htl_dco_chair03_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuthotel1" col="vi4629" />
+    <definition id="vi4629_1" dff="vi4629_1" sourceModelId="4629" sourceModelName="htl_dco_chair03_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuthotel1" col="vi4629" />
+    <definition id="vi4629_2" dff="vi4629_2" sourceModelId="4629" sourceModelName="htl_dco_chair03_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuthotel1" col="vi4629" />
+    <definition id="vi4629_3" dff="vi4629_3" sourceModelId="4629" sourceModelName="htl_dco_chair03_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuthotel1" col="vi4629" />
+    <definition id="vi4629_4" dff="vi4629_4" sourceModelId="4629" sourceModelName="htl_dco_chair03_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuthotel1" col="vi4629" />
+    <definition id="vi4629_5" dff="vi4629_5" sourceModelId="4629" sourceModelName="htl_dco_chair03_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuthotel1" col="vi4629" />
+    <definition id="vi4629_6" dff="vi4629_6" sourceModelId="4629" sourceModelName="htl_dco_chair03_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuthotel1" col="vi4629" />
+    <definition id="vi4630" dff="vi4630" sourceModelId="4630" sourceModelName="hotshad1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuthoomintshad" flags="draw_last,no_zbuffer_write" col="vi4630" />
+    <definition id="vi4631" dff="vi4631" sourceModelId="4631" sourceModelName="hotroomfan" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuthoomintshad" flags="draw_last,no_zbuffer_write" col="vi4631" />
+    <definition id="vi4631_1" dff="vi4631_1" sourceModelId="4631" sourceModelName="hotroomfan" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuthoomintshad" flags="draw_last,no_zbuffer_write" col="vi4631" />
+    <definition id="vi4639" dff="vi4639" sourceModelId="4639" sourceModelName="ht_doors" lodDistance="150.00" drawDistanceUnits="world" txd="vi_htdoorhtlalp" flags="draw_last" col="vi4639" />
+    <definition id="vi4640" dff="vi4640" sourceModelId="4640" sourceModelName="ht_mainfloor_nt" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuthtl2" flags="dont_receive_shadows" col="vi4640" />
+    <definition id="vi4641" dff="vi4641" sourceModelId="4641" sourceModelName="htl_gls_lobby" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuthtlalp" flags="draw_last" col="vi4641" />
+    <definition id="vi4665" dff="vi4665" sourceModelId="4665" sourceModelName="concerth29" lodDistance="200.00" drawDistanceUnits="world" txd="vi_stagestuff" flags="draw_last" col="vi4665" />
+    <definition id="vi4666" dff="vi4666" sourceModelId="4666" sourceModelName="concerth02" lodDistance="200.00" drawDistanceUnits="world" txd="vi_bakstgstuff" flags="draw_last" col="vi4666" />
+    <definition id="vi4667" dff="vi4667" sourceModelId="4667" sourceModelName="concerth03" lodDistance="200.00" drawDistanceUnits="world" txd="vi_bakstgstuff" flags="draw_last" col="vi4667" />
+    <definition id="vi4668" dff="vi4668" sourceModelId="4668" sourceModelName="concerth04" lodDistance="200.00" drawDistanceUnits="world" txd="vi_bakstgstuff" flags="draw_last" col="vi4668" />
+    <definition id="vi4669" dff="vi4669" sourceModelId="4669" sourceModelName="concerth05" lodDistance="200.00" drawDistanceUnits="world" txd="vi_stagestuff" col="vi4669" />
+    <definition id="vi4670" dff="vi4670" sourceModelId="4670" sourceModelName="concerth06" lodDistance="200.00" drawDistanceUnits="world" txd="vi_stagestuff" col="vi4670" />
+    <definition id="vi4671" dff="vi4671" sourceModelId="4671" sourceModelName="concerth07" lodDistance="200.00" drawDistanceUnits="world" txd="vi_stagestuff" flags="draw_last" col="vi4671" />
+    <definition id="vi4672" dff="vi4672" sourceModelId="4672" sourceModelName="concerth08" lodDistance="200.00" drawDistanceUnits="world" txd="vi_stagestuff" flags="draw_last" col="vi4672" />
+    <definition id="vi4673" dff="vi4673" sourceModelId="4673" sourceModelName="concerth09" lodDistance="200.00" drawDistanceUnits="world" txd="vi_stagestuff" col="vi4673" />
+    <definition id="vi4674" dff="vi4674" sourceModelId="4674" sourceModelName="concerth10" lodDistance="200.00" drawDistanceUnits="world" txd="vi_stagestuff" flags="draw_last" col="vi4674" />
+    <definition id="vi4675" dff="vi4675" sourceModelId="4675" sourceModelName="concerth11" lodDistance="200.00" drawDistanceUnits="world" txd="vi_stagestuff" col="vi4675" />
+    <definition id="vi4676" dff="vi4676" sourceModelId="4676" sourceModelName="concerth12" lodDistance="200.00" drawDistanceUnits="world" txd="vi_stagebar" flags="draw_last" col="vi4676" />
+    <definition id="vi4677" dff="vi4677" sourceModelId="4677" sourceModelName="concerth27" lodDistance="200.00" drawDistanceUnits="world" txd="vi_bakstgstuff" col="vi4677" />
+    <definition id="vi4678" dff="vi4678" sourceModelId="4678" sourceModelName="concerth48" lodDistance="200.00" drawDistanceUnits="world" txd="vi_bakstgstuff" flags="draw_last" col="vi4678" />
+    <definition id="vi4679" dff="vi4679" sourceModelId="4679" sourceModelName="concerth49" lodDistance="200.00" drawDistanceUnits="world" txd="vi_bakstgstuff" flags="draw_last" col="vi4679" />
+    <definition id="vi4680" dff="vi4680" sourceModelId="4680" sourceModelName="concerth50" lodDistance="200.00" drawDistanceUnits="world" txd="vi_bakstgstuff" flags="draw_last" col="vi4680" />
+    <definition id="vi4681" dff="vi4681" sourceModelId="4681" sourceModelName="concerth51" lodDistance="200.00" drawDistanceUnits="world" txd="vi_bakstgstuff" flags="draw_last" col="vi4681" />
+    <definition id="vi4682" dff="vi4682" sourceModelId="4682" sourceModelName="concerth52" lodDistance="200.00" drawDistanceUnits="world" txd="vi_bakstgstuff" flags="draw_last" col="vi4682" />
+    <definition id="vi4683" dff="vi4683" sourceModelId="4683" sourceModelName="concerth54" lodDistance="200.00" drawDistanceUnits="world" txd="vi_bakstgstuff" flags="draw_last" col="vi4683" />
+    <definition id="vi4684" dff="vi4684" sourceModelId="4684" sourceModelName="concerth56" lodDistance="200.00" drawDistanceUnits="world" txd="vi_stagestuff" col="vi4684" />
+    <definition id="vi4710" dff="vi4710" sourceModelId="4710" sourceModelName="striplights" lodDistance="200.00" drawDistanceUnits="world" txd="vi_striplights" col="vi4710" />
+    <definition id="vi4711" dff="vi4711" sourceModelId="4711" sourceModelName="stripinter" lodDistance="200.00" drawDistanceUnits="world" txd="vi_wshstripint" col="vi4711" />
+    <definition id="vi4712" dff="vi4712" sourceModelId="4712" sourceModelName="stripinterupside" lodDistance="200.00" drawDistanceUnits="world" txd="vi_stripinter" col="vi4712" />
+    <definition id="vi4713" dff="vi4713" sourceModelId="4713" sourceModelName="stripback" lodDistance="200.00" drawDistanceUnits="world" txd="vi_stripback" col="vi4713" />
+    <definition id="vi4714" dff="vi4714" sourceModelId="4714" sourceModelName="stripinterfloor" lodDistance="200.00" drawDistanceUnits="world" txd="vi_wshstripint" flags="draw_last" col="vi4714" />
+    <definition id="vi4720" dff="vi4720" sourceModelId="4720" sourceModelName="clubceilingdome" lodDistance="150.00" drawDistanceUnits="world" txd="vi_mainclub2" flags="dont_receive_shadows" col="vi4720" />
+    <definition id="vi4721" dff="vi4721" sourceModelId="4721" sourceModelName="cl_main_room" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutmaincl" flags="dont_receive_shadows" col="vi4721" />
+    <definition id="vi4722" dff="vi4722" sourceModelId="4722" sourceModelName="cl_recessedlights1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_mainclub2" flags="draw_last,dont_receive_shadows" col="vi4722" />
+    <definition id="vi4723" dff="vi4723" sourceModelId="4723" sourceModelName="cl_curtains" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutmaincl" flags="draw_last,dont_receive_shadows" col="vi4723" />
+    <definition id="vi4724" dff="vi4724" sourceModelId="4724" sourceModelName="cl_stage" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutmaincl" flags="dont_receive_shadows" col="vi4724" />
+    <definition id="vi4725" dff="vi4725" sourceModelId="4725" sourceModelName="cl_recessed_flr" lodDistance="150.00" drawDistanceUnits="world" txd="vi_mainclub2" flags="draw_last,dont_receive_shadows" col="vi4725" />
+    <definition id="vi4726" dff="vi4726" sourceModelId="4726" sourceModelName="cl_spots" lodDistance="150.00" drawDistanceUnits="world" txd="vi_mainclub2" flags="dont_receive_shadows" col="vi4726" />
+    <definition id="vi4727" dff="vi4727" sourceModelId="4727" sourceModelName="cl_tbl_chait_tmp" lodDistance="150.00" drawDistanceUnits="world" txd="vi_mainclub2" flags="dont_receive_shadows" col="vi4727" />
+    <definition id="vi4728" dff="vi4728" sourceModelId="4728" sourceModelName="cl_railing" lodDistance="150.00" drawDistanceUnits="world" txd="vi_mainclub2" flags="dont_receive_shadows" col="vi4728" />
+    <definition id="vi4729" dff="vi4729" sourceModelId="4729" sourceModelName="cl_stage_roof" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutmaincl" flags="dont_receive_shadows" col="vi4729" />
+    <definition id="vi4730" dff="vi4730" sourceModelId="4730" sourceModelName="cl_mainwalls" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutclwaltst" flags="dont_receive_shadows" col="vi4730" />
+    <definition id="vi4731" dff="vi4731" sourceModelId="4731" sourceModelName="club_exterior01" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cl_ext1" flags="dont_receive_shadows" col="vi4731" />
+    <definition id="vi4732" dff="vi4732" sourceModelId="4732" sourceModelName="club_exterior02" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cl_ext2" flags="dont_receive_shadows" col="vi4732" />
+    <definition id="vi4733" dff="vi4733" sourceModelId="4733" sourceModelName="club_exterior03" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cl_ext2" flags="draw_last,dont_receive_shadows" col="vi4733" />
+    <definition id="vi4734" dff="vi4734" sourceModelId="4734" sourceModelName="club_exterior04" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cl_ext2" flags="draw_last,dont_receive_shadows" col="vi4734" />
+    <definition id="vi4735" dff="vi4735" sourceModelId="4735" sourceModelName="club_exterior05" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cl_ext2" flags="draw_last,dont_receive_shadows" col="vi4735" />
+    <definition id="vi4736" dff="vi4736" sourceModelId="4736" sourceModelName="club_exterior06" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cl_ext2" flags="dont_receive_shadows" col="vi4736" />
+    <definition id="vi4738" dff="vi4738" sourceModelId="4738" sourceModelName="club_exterior08" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cl_vegbits" flags="draw_last,dont_receive_shadows" col="vi4738" />
+    <definition id="vi4739" dff="vi4739" sourceModelId="4739" sourceModelName="club_exterior09" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cl_vegbits" flags="draw_last,dont_receive_shadows" col="vi4739" />
+    <definition id="vi4740" dff="vi4740" sourceModelId="4740" sourceModelName="club_exterior10" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cl_ext2" flags="dont_receive_shadows" col="vi4740" />
+    <definition id="vi4741" dff="vi4741" sourceModelId="4741" sourceModelName="club_exterior11" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cl_vegbits" flags="draw_last,dont_receive_shadows" col="vi4741" />
+    <definition id="vi4742" dff="vi4742" sourceModelId="4742" sourceModelName="club_exterior12" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cl_vegbits" flags="draw_last,dont_receive_shadows" col="vi4742" />
+    <definition id="vi4743" dff="vi4743" sourceModelId="4743" sourceModelName="cb_clubstairs" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutclubbar" flags="dont_receive_shadows" col="vi4743" />
+    <definition id="vi4744" dff="vi4744" sourceModelId="4744" sourceModelName="cl_bckrm_tablewee" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutcluboffice" flags="dont_receive_shadows" col="vi4744" />
+    <definition id="vi4745" dff="vi4745" sourceModelId="4745" sourceModelName="cl_bckrm_couchs" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutcluboffice" flags="dont_receive_shadows" col="vi4745" />
+    <definition id="vi4746" dff="vi4746" sourceModelId="4746" sourceModelName="clubbackroom" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutcluboffice" flags="dont_receive_shadows" col="vi4746" />
+    <definition id="vi4747" dff="vi4747" sourceModelId="4747" sourceModelName="cl_of_opac" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutclof_opa" flags="draw_last,dont_receive_shadows" col="vi4747" />
+    <definition id="vi4748" dff="vi4748" sourceModelId="4748" sourceModelName="cl_coolers" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutclubbar" flags="draw_last,dont_receive_shadows" col="vi4748" />
+    <definition id="vi4749" dff="vi4749" sourceModelId="4749" sourceModelName="cl_bar_temp1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutclubbar" flags="dont_receive_shadows" col="vi4749" />
+    <definition id="vi4750" dff="vi4750" sourceModelId="4750" sourceModelName="cl_ofs_props" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuttblprop" flags="draw_last,dont_receive_shadows" col="vi4750" />
+    <definition id="vi4751" dff="vi4751" sourceModelId="4751" sourceModelName="cl_yachtmdl" lodDistance="150.00" drawDistanceUnits="world" txd="vi_cl_yacht" flags="dont_receive_shadows" col="vi4751" />
+    <definition id="vi4752" dff="vi4752" sourceModelId="4752" sourceModelName="cl_lightsuprts" lodDistance="150.00" drawDistanceUnits="world" txd="vi_mainclub2" flags="draw_last,dont_receive_shadows" col="vi4752" />
+    <definition id="vi4753" dff="vi4753" sourceModelId="4753" sourceModelName="cl_light_st" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutmaincl" flags="dont_receive_shadows" col="vi4753" />
+    <definition id="vi4754" dff="vi4754" sourceModelId="4754" sourceModelName="cl_main_roomb" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutmaincl" flags="dont_receive_shadows" col="vi4754" />
+    <definition id="vi4755" dff="vi4755" sourceModelId="4755" sourceModelName="cl_mainwallsb" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutclwaltst" flags="dont_receive_shadows" col="vi4755" />
+    <definition id="vi4756" dff="vi4756" sourceModelId="4756" sourceModelName="cl_railingb" lodDistance="150.00" drawDistanceUnits="world" txd="vi_mainclub2" flags="dont_receive_shadows" col="vi4756" />
+    <definition id="vi4757" dff="vi4757" sourceModelId="4757" sourceModelName="cl_tbl_chait_tmpb" lodDistance="150.00" drawDistanceUnits="world" txd="vi_mainclub2" flags="dont_receive_shadows" col="vi4757" />
+    <definition id="vi4758" dff="vi4758" sourceModelId="4758" sourceModelName="cl_main_room12" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutmaincl" flags="dont_receive_shadows" col="vi4758" />
+    <definition id="vi4759" dff="vi4759" sourceModelId="4759" sourceModelName="cl_main_roomb2" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutmaincl" flags="dont_receive_shadows" col="vi4759" />
+    <definition id="vi4760" dff="vi4760" sourceModelId="4760" sourceModelName="cl_dancefloor" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutmaincl" flags="dont_receive_shadows" col="vi4760" />
+    <definition id="vi4761" dff="vi4761" sourceModelId="4761" sourceModelName="cl_tablesetlrg" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuttblprop" flags="draw_last,dont_receive_shadows" col="vi4761" />
+    <definition id="vi4761_hotel" dff="vi4761_hotel" sourceModelId="4761" sourceModelName="cl_tablesetlrg" lodDistance="150.00" drawDistanceUnits="world" txd="vi_ocean_dining" flags="draw_last,dont_receive_shadows" col="vi4761" />
+    <definition id="vi4761_hotel_1" dff="vi4761_hotel_1" sourceModelId="4761" sourceModelName="cl_tablesetlrg" lodDistance="150.00" drawDistanceUnits="world" txd="vi_ocean_dining" flags="draw_last,dont_receive_shadows" col="vi4761" />
+    <definition id="vi4761_hotel_2" dff="vi4761_hotel_2" sourceModelId="4761" sourceModelName="cl_tablesetlrg" lodDistance="150.00" drawDistanceUnits="world" txd="vi_ocean_dining" flags="draw_last,dont_receive_shadows" col="vi4761" />
+    <definition id="vi4761_hotel_3" dff="vi4761_hotel_3" sourceModelId="4761" sourceModelName="cl_tablesetlrg" lodDistance="150.00" drawDistanceUnits="world" txd="vi_ocean_dining" flags="draw_last,dont_receive_shadows" col="vi4761" />
+    <definition id="vi4761_hotel_4" dff="vi4761_hotel_4" sourceModelId="4761" sourceModelName="cl_tablesetlrg" lodDistance="150.00" drawDistanceUnits="world" txd="vi_ocean_dining" flags="draw_last,dont_receive_shadows" col="vi4761" />
+    <definition id="vi4761_hotel_5" dff="vi4761_hotel_5" sourceModelId="4761" sourceModelName="cl_tablesetlrg" lodDistance="150.00" drawDistanceUnits="world" txd="vi_ocean_dining" flags="draw_last,dont_receive_shadows" col="vi4761" />
+    <definition id="vi4761_hotel_6" dff="vi4761_hotel_6" sourceModelId="4761" sourceModelName="cl_tablesetlrg" lodDistance="150.00" drawDistanceUnits="world" txd="vi_ocean_dining" flags="draw_last,dont_receive_shadows" col="vi4761" />
+    <definition id="vi4762" dff="vi4762" sourceModelId="4762" sourceModelName="cl_tblesetsml" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cuttblprop" flags="draw_last,dont_receive_shadows" col="vi4762" />
+    <definition id="vi4763" dff="vi4763" sourceModelId="4763" sourceModelName="cl_bckrm_tble" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutcluboffice" flags="dont_receive_shadows" col="vi4763" />
+    <definition id="vi4780" dff="vi4780" sourceModelId="4780" sourceModelName="lw_room_main" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutlaw2" col="vi4780" />
+    <definition id="vi4781" dff="vi4781" sourceModelId="4781" sourceModelName="lw_lights" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutlaw1" flags="draw_last" col="vi4781" />
+    <definition id="vi4782" dff="vi4782" sourceModelId="4782" sourceModelName="lw_palm1" lodDistance="150.00" drawDistanceUnits="world" txd="vi_generic" flags="draw_last" col="vi4782" />
+    <definition id="vi4783" dff="vi4783" sourceModelId="4783" sourceModelName="lw_floor_opac" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutlaw1" flags="draw_last" col="vi4783" />
+    <definition id="vi4784" dff="vi4784" sourceModelId="4784" sourceModelName="lw_rug" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutlaw1" col="vi4784" />
+    <definition id="vi4785" dff="vi4785" sourceModelId="4785" sourceModelName="lw_shado" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutlawshad" flags="draw_last" col="vi4785" />
+    <definition id="vi4786" dff="vi4786" sourceModelId="4786" sourceModelName="lw_officedesk01" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutlaw1" col="vi4786" />
+    <definition id="vi4787" dff="vi4787" sourceModelId="4787" sourceModelName="lawcutmapb" lodDistance="150.00" drawDistanceUnits="world" txd="vi_lawcutext" col="vi4787" />
+    <definition id="vi4788" dff="vi4788" sourceModelId="4788" sourceModelName="lawcutmapc" lodDistance="150.00" drawDistanceUnits="world" txd="vi_lawcutext" col="vi4788" />
+    <definition id="vi4789" dff="vi4789" sourceModelId="4789" sourceModelName="lawcutmapa" lodDistance="150.00" drawDistanceUnits="world" txd="vi_lawcutext" col="vi4789" />
+    <definition id="vi4790" dff="vi4790" sourceModelId="4790" sourceModelName="lw_roombitsb" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutlaw3" flags="draw_last" col="vi4790" />
+    <definition id="vi4791" dff="vi4791" sourceModelId="4791" sourceModelName="fixedbects06" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutlaw1" col="vi4791" />
+    <definition id="vi4792" dff="vi4792" sourceModelId="4792" sourceModelName="lw_roombitsc" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutlaw3b" flags="draw_last" col="vi4792" />
+    <definition id="vi4793" dff="vi4793" sourceModelId="4793" sourceModelName="lw_roombitsbb" lodDistance="150.00" drawDistanceUnits="world" txd="vi_hi_cutlaw3c" flags="draw_last" col="vi4793" />
+</zoneDefinitions>

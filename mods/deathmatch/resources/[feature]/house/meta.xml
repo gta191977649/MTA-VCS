@@ -1,0 +1,18 @@
+<meta>
+    <info name="Safehouses" type="script" />
+    <include resource="frontend" />
+    <include resource="radio" />
+    <include resource="garage" />
+    <include resource="enex" />
+    <script src="catalog.lua" type="shared" cache="false" />
+    <script src="server.lua" type="server" />
+    <script src="purchase_c.lua" type="client" cache="false" />
+    <script src="client.lua" type="client" cache="false" />
+    <script src="radio_c.lua" type="client" cache="false" />
+    <export function="loadPlayerSafeHouse" type="server" />
+    <export function="getPlayerSafeHouse" type="server" />
+    <export function="setPlayerSafeHouse" type="server" />
+    <export function="checkAndSpawnPlayerInsideHouse" type="server" />
+    <export function="isPlayerSafeHouseOwner" type="server" />
+    <export function="showHouseExitMenu" type="client" />
+</meta>
