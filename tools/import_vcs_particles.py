@@ -127,6 +127,8 @@ def extract(disc, output):
     effects = {}
     zones = RESOURCE.parents[1] / "[vcs]/vcs/zones"
     for definition in sorted(zones.rglob("*.definition")):
+        if definition.stem == "interiors":  # These model indices belong to VC PC.
+            continue
         for item in ElementTree.parse(definition).getroot():
             model = item.get("sourceModelId")
             if model is None:
@@ -147,6 +149,8 @@ def extract(disc, output):
     shop_models = set()
     ordinary_models = set()
     for placement_file in sorted(zones.rglob("*.map")):
+        if placement_file.stem == "interiors":
+            continue
         for item in ElementTree.parse(placement_file).getroot():
             name = item.get("id")
             if name in effects:

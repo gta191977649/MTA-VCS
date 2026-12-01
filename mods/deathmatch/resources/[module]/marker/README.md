@@ -66,6 +66,7 @@ Use these exports for visual properties:
 | `setMarkerBlipVisible(marker, boolean [, alpha])` | Creates/removes an attached minimap blip (hidden by default). Optional alpha (0–255) overrides world marker alpha and persists across visibility changes. |
 | `isMarkerBlipVisible(marker)` | Whether a blip is requested |
 | `getMarkerBlip(marker)` | Blip element, or `false` |
+| `setMarkerDimensionIndependent(marker, enabled)` | Shares a fixed world marker across player dimensions while preserving its interior and viewer rules. Disabled by default. |
 | `setMarkerVisibleTo(marker, element, boolean)` | Server-only viewer visibility rule |
 | `isMarkerVisibleTo(marker, player)` | Server-only effective viewer visibility |
 
@@ -74,6 +75,8 @@ Animation options are `period` (a power of two from 1 to 32768 milliseconds), `p
 Server-created markers must be changed on the server. Client setters operate on client-created markers. Blips follow the marker's position, color, dimension, interior, and viewer rules, and are destroyed when disabled or when their marker is destroyed. Creating a world marker never creates a minimap blip implicitly.
 
 Visibility accepts a player, root, or an ancestor element; the nearest rule in the player's element ancestry wins. Use the exported visibility setter/query. Native visibility/color queries describe the transparent MTA trigger, whose alpha is deliberately zero. Calling native color or type setters can expose the backing SA visual; use the corresponding exports instead.
+
+Dimension-independent server markers use transparent trigger proxies in occupied player dimensions. Hit/leave events are forwarded to the original marker. Client-owned markers follow the local player's dimension. Attached blips receive `mradar:dimensionIndependent`; the radar still applies their interior and range. Use this mode for permanent stores and garage entrances. Session objectives and player vehicles retain normal dimension isolation.
 
 Markers are parented to the caller's dynamic element root and cleaned up when the caller stops. Late client starts receive a snapshot. Frontend restarts reload assets and active presentation state. Up to 32 nearest mesh markers and 32 nearest coronas are drawn per frame, with original mesh distance limits.
 

@@ -42,6 +42,34 @@ local itemIDListIndex = setmetatable({}, { __mode = "k" })
 local placementStreamHandlerInstalled = false
 local retainSimulatedObjectModelGroup
 local objectDamageStates = setmetatable({}, { __mode = "k" })
+local placementCollisions = setmetatable({}, { __mode = "k" })
+
+function getPlacementCollisionsEnabled(element)
+    local enabled=placementCollisions[element]
+    if enabled~=nil then return enabled end
+    return getElementCollisionsEnabled(element)
+end
+
+function setPlacementCollisionsEnabled(element,enabled)
+    if getElementType(element)=="object" and getElementDimension(element)==-1 then
+        placementCollisions[element]=enabled
+        local interior=getElementData(element,"eagle:exteriorView",false) and 0 or getElementInterior(element)
+        enabled=enabled and interior==getElementInterior(localPlayer)
+    end
+    return setElementCollisionsEnabled(element,enabled)
+end
+
+-- Preloaded room collisions can coexist at identical coordinates. Keep only
+-- the selected physical room collidable, independently of multiplayer scope.
+addEventHandler("onClientElementInteriorChange",localPlayer,function()
+    for element,enabled in pairs(placementCollisions) do
+        if isElement(element) then
+            local interior=getElementData(element,"eagle:exteriorView",false) and 0 or getElementInterior(element)
+            setElementCollisionsEnabled(element,enabled and interior==getElementInterior(localPlayer))
+        end
+    end
+end)
+
 
 local PLACEHOLDER_MODEL = 1337
 -- 1337 is useful as an invisible/temporary object model, but BinNt07_LA has
@@ -55,7 +83,7 @@ local physicsModelGroups = {}
 function hideStreamPlaceholder(element)
     if not isElement(element) then return end
     setElementAlpha(element, 0)
-    setElementCollisionsEnabled(element, false)
+    setPlacementCollisionsEnabled(element, false)
 end
 
 function applyPlacementOverrides(element, overrides)
@@ -89,7 +117,7 @@ function applyPlacementOverrides(element, overrides)
     end
 
     if overrides.collisionsEnabled ~= nil then
-        applyOverride("collisionsEnabled", setElementCollisionsEnabled, element, overrides.collisionsEnabled)
+        applyOverride("collisionsEnabled", setPlacementCollisionsEnabled, element, overrides.collisionsEnabled)
     end
 
     if overrides.breakable ~= nil and getElementType(element) == "object" then
@@ -334,7 +362,7 @@ end
 local function showStreamedElement(element)
     if not isElement(element) then return end
     setPlacementAlpha(element, 255)
-    setElementCollisionsEnabled(element, not eagleLowLODElements[element])
+    setPlacementCollisionsEnabled(element, not eagleLowLODElements[element])
 end
 
 local function getLODTargetElement(lodID, uniqueID)
@@ -359,7 +387,7 @@ local function linkElementLOD(highElement, lodElement, lodID)
         outputDebugString("Eagle: failed to link LOD " .. tostring(lodID), 2)
         return false
     end
-    setElementCollisionsEnabled(lodElement, false)
+    setPlacementCollisionsEnabled(lodElement, false)
 
     if lodAttach and lodAttach[lodID] then
         attachElements(lodElement, highElement)
@@ -569,7 +597,7 @@ function setupSelfLOD(element, type)
 
     -- keep LOD in same interior/dimension as the source element
     setElementInterior(build, getElementInterior(element) or 0)
-    setElementDimension(build, getPlacementDimension(element) or 0)
+    if getElementType(build)~="building" then setElementDimension(build, getPlacementDimension(element) or 0) end
 
     setElementModel(build, getElementModel(element))
     -- Self LODs are separate elements.  Preserve map ownership so the unload
@@ -581,7 +609,7 @@ function setupSelfLOD(element, type)
     end
     setLowLODElement(element, build)
     selfLODList[element] = build
-    setElementCollisionsEnabled(build, false)
+    setPlacementCollisionsEnabled(build, false)
 
     local sourceOverrides = placementOverrides[element]
     if sourceOverrides then
@@ -600,10 +628,10 @@ end
 function setupProperties(element, property, setting)
     if property then
         local propertyFun =
-            (property == "collisions_disabled" and setElementCollisionsEnabled) or
-            (property == "disable_collisions" and setElementCollisionsEnabled) or
+            (property == "collisions_disabled" and setPlacementCollisionsEnabled) or
+            (property == "disable_collisions" and setPlacementCollisionsEnabled) or
             (property == "no_stream" and setElementStreamable) or
-            setElementCollisionsEnabled
+            setPlacementCollisionsEnabled
 
         propertyFun(element, setting)
     end
@@ -761,7 +789,10 @@ function streamElement(
             or overrides.objectProperties ~= nil
             or overrides.breakable ~= nil
             or overrides.respawn ~= nil)
-    local isBuilding = inWorldBounds and dimension == 0 and not forceObject and not requiresObjectPhysics
+    -- The deployed client removes native building instances outside dimension 0.
+    -- Global map placements must use the object's supported dimension -1 path.
+    local isBuilding = dimension ~= -1 and inWorldBounds and not forceObject and not requiresObjectPhysics
+        and (dimension == 0 or dimension == -1)
         and (elementType == 'building' or (preferStaticBuildings and preferBuilding))
     local resolvedModel = getResourceModelID(ownerResource, id)
         or defaultIDs[id]
@@ -775,6 +806,7 @@ function streamElement(
         -- regular object is a safe fallback and preserves map availability.
         local ok, building = pcall(createBuilding, initialModel, x, y, z, xr, yr, zr, interior)
         element = ok and building or nil
+
     end
     if not element then
         isBuilding = false
@@ -802,14 +834,13 @@ function streamElement(
         return
     end
 
-    -- Buildings already receive their interior at creation and do not support
-    -- dimensions. Avoid two native calls for the overwhelmingly common 0/0.
+    -- The building placement already has its interior and dimension.
     if not isBuilding then
         if interior ~= 0 then setElementInterior(element, interior) end
         if dimension ~= 0 then setElementDimension(element, dimension) end
     end
     if isLowLODElement then
-        setElementCollisionsEnabled(element, false)
+        setPlacementCollisionsEnabled(element, false)
         eagleLowLODElements[element] = true
     end
     if not ignoreStream and not finalModelReady then
@@ -818,6 +849,7 @@ function streamElement(
 
     if ownerResource then eagleElementOwners[element] = ownerResource end
     if mapType then eagleElementMapTypes[element] = mapType end
+    setPlacementCollisionsEnabled(element,getElementCollisionsEnabled(element))
     setElementPlacementOverrides(element, overrides, true)
     if uniqueID then uniqueIDs[element] = uniqueID end
     if parentLOD then

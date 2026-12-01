@@ -1,6 +1,5 @@
 WEA = exports.skygfx
 local commands = {}
-local customSpawnTable = false
 local allowedStyles =
 {
 	[4] = true,
@@ -212,7 +211,6 @@ function setSkinCommand(cmd, skin)
 	if skin then
 		server.setMySkin(skin)
 		fadeCamera(true)
-		closeWindow(wndSpawnMap)
 		closeWindow(wndSetPos)
 	else
 		errMsg("Invalid skin ID! Usage: /ss [id]")
@@ -1065,11 +1063,7 @@ function setPosClick()
 	end
 end
 
-local function forceFade()
 
-	fadeCamera(false,0)
-
-end
 
 local function calmVehicle(veh)
 
@@ -1120,17 +1114,7 @@ function setPlayerPosition(x, y, z, skipDeadCheck)
 		elem = localPlayer
 		isVehicle = false
 	end
-	if isPedDead(localPlayer) and not skipDeadCheck then
-
-		dim = getElementDimension(localPlayer)
-		int = getElementInterior(localPlayer)
-
-		customSpawnTable = {x,y,z,dim,int}
-		fadeCamera(false,0)
-		addEventHandler("onClientPreRender",root,forceFade)
-		outputChatBox("You will be respawned to your specified location",0,255,0)
-		return
-	end
+	if isPedDead(localPlayer) then return false end
 	local distanceToGround = getElementDistanceFromCentreOfMassToBaseOfModel(elem)
 	local hit, hitX, hitY, hitZ = processLineOfSight(x, y, 3000, x, y, -3000)
 	if not hit then
@@ -1166,7 +1150,7 @@ end
 
 local function warpToBlip()
 
-	local wnd = isWindowOpen(wndSpawnMap) and wndSpawnMap or wndSetPos
+	local wnd = wndSetPos
 	local elem = blipPlayers[source]
 
 	if isElement(elem) then
@@ -1180,7 +1164,7 @@ function updatePlayerBlips()
 	if not g_PlayerData then
 		return
 	end
-	local wnd = isWindowOpen(wndSpawnMap) and wndSpawnMap or wndSetPos
+	local wnd = wndSetPos
 	local mapControl = getControl(wnd, 'map')
 	for elem,player in pairs(g_PlayerData) do
 		if not player.gui.mapBlip then
@@ -1334,45 +1318,6 @@ end
 
 addCommandHandler('setpos', setPosCommand)
 addCommandHandler('sp', setPosCommand)
-
----------------------------
--- Spawn map window
----------------------------
-function warpMapInit()
-	addEventHandler('onClientRender', root, updatePlayerBlips)
-end
-
-function spawnMapDoubleClick(relX, relY)
-	local x, y = exports.frontend:viceCityMapToWorld(relX, relY)
-	setPlayerPosition(x, y, false)
-	closeWindow(wndSpawnMap)
-end
-
-function closeSpawnMap()
-	showCursor(false)
-	removeEventHandler('onClientRender', root, updatePlayerBlips)
-	for elem,data in pairs(g_PlayerData) do
-		for i,name in ipairs({'mapBlip', 'mapLabelShadow', 'mapLabel'}) do
-			if data.gui[name] then
-				destroyElement(data.gui[name])
-				data.gui[name] = nil
-			end
-		end
-	end
-end
-
-wndSpawnMap = {
-	'wnd',
-	text = 'Select spawn position',
-	width = g_MapSide + 20,
-	controls = {
-		{'img', id='map', viceCityMap=true, width=g_MapSide, height=g_MapSide, ondoubleclick=spawnMapDoubleClick},
-		{'lbl', text='Welcome to freeroam. Double click a location on the map to spawn.', width=g_MapSide-60, align='center'},
-		{'btn', id='close', closeswindow=true}
-	},
-	oncreate = warpMapInit,
-	onclose = closeSpawnMap
-}
 
 ---------------------------
 -- Interior window
@@ -2256,7 +2201,6 @@ end
 
 addEventHandler('onClientResourceStart', resourceRoot,
 	function()
-		fadeCamera(true)
 		getPlayers()
 		setJetpackMaxHeight(9001)
 		setAircraftMaxHeight(1600)
@@ -2268,11 +2212,6 @@ addEventHandler('onClientResourceStart', resourceRoot,
 		guiCheckBoxSetSelected(getControl(wndMain, 'falloff'), canPedBeKnockedOffBike(localPlayer))
 	end
 )
-
-function showWelcomeMap()
-	createWindow(wndSpawnMap)
-	showCursor(true)
-end
 
 function showMap()
 	createWindow(wndSetPos)
@@ -2321,9 +2260,6 @@ addEventHandler('onClientPlayerQuit', root, quitHandler)
 function wastedHandler()
 	if source == localPlayer then
 		onExitVehicle()
-		if g_settings["spawnmapondeath"] then
-			setTimer(showMap,2000,1)
-		end
 	else
 		local veh = getPedOccupiedVehicle(source)
 		local seat = (veh and getVehicleController(veh) == localPlayer) and 0 or 1
@@ -2334,24 +2270,6 @@ function wastedHandler()
 end
 addEventHandler('onClientPlayerWasted', root, wastedHandler)
 
-local function removeForcedFade()
-	removeEventHandler("onClientPreRender",root,forceFade)
-	fadeCamera(true)
-end
-
-local function checkCustomSpawn()
-
-	if type(customSpawnTable) == "table" then
-		local x,y,z,dim,int = unpack(customSpawnTable)
-		setPlayerPosition(x,y,z,true)
-		setElementDimension(localPlayer, dim)
-		setElementInterior(localPlayer, int)
-		customSpawnTable = false
-		setTimer(removeForcedFade,100,1)
-	end
-
-end
-addEventHandler("onClientPlayerSpawn", localPlayer, checkCustomSpawn)
 
 function getPlayerName(player)
 	return g_settings["removeHex"] and player.name:gsub("#%x%x%x%x%x%x","") or player.name

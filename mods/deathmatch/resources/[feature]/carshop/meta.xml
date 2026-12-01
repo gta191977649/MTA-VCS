@@ -1,0 +1,7 @@
+<meta>
+    <info name="Sunshine Autos" type="script" description="Account-owned vehicles and private test drives" />
+    <include resource="frontend" /><include resource="marker" /><include resource="personal_vehicle" />
+    <include resource="eagleLoader" /><include resource="vcs_vehicle" /><include resource="vcs" />
+    <script src="catalog.lua" type="shared" cache="false" />
+    <script src="server.lua" type="server" /><script src="camera_c.lua" type="client" cache="false" /><script src="client.lua" type="client" cache="false" />
+</meta>

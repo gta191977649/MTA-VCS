@@ -17,7 +17,7 @@ local reloadSnapshot = "leeds_engine:weather"
 local weights, fromWeights = {[initialWeather]=1}, nil
 local blendDuration, syncedRain = 60000, nil
 local lastSample, blendStart, lastMinute
-local interiorWeather, colour
+local interiorWeather, colour, streetView
 local lastCameraInterior, outdoorClouds
 local customSun = false
 local worldProperties = {"AmbientColor", "AmbientObjColor", "DirectionalColor", "Illumination",
@@ -150,8 +150,10 @@ local function update(force)
     if indoors then
         local extra = rows[(interiorWeather or EXTRA_COLOURS) * 24 + indoorColour + 1]
         for field = 1, 15 do v[field] = extra[field] end
-        -- The MTA sky should use the room's actual gradient, including black.
-        for field = 16, 21 do v[field] = extra[field] end
+        -- A shop window looks out into the active outdoor weather.
+        if not streetView then
+            for field = 16, 21 do v[field] = extra[field] end
+        end
         for field = 29, 38 do v[field] = extra[field] end
         for field = 48, 50 do v[field] = extra[field] end
         -- SLUS-21590 001CCF20 gates the remaining sky-dependent colours.
@@ -180,7 +182,7 @@ local function update(force)
         blur=rgb(48), blurAlpha=v[55], blurOffset=v[56],
         postfx1={0,0,0,v[55]}, postfx2={v[48],v[49],v[50],v[55]},
         water={v[51],v[52],v[53],v[54]},
-        wind=waterWind, waterWind=math.min(waterWind, 1),
+        wind=waterWind, waterWind=math.min(waterWind, 1), waveHeight=waterWind,
     }
     if indoors and outdoorClouds == nil then
         outdoorClouds = getCloudsEnabled()
@@ -218,6 +220,8 @@ local function update(force)
     setFogDistance(fog)
     setFarClipDistance(clip)
     setWaterColor(v[51],v[52],v[53],v[54])
+    -- Drive native water displacement with the same outdoor weather blend.
+    setWaveHeight(VCSWeather.data.waveHeight)
     -- PS2 Update clamps rainy/hurricane rain to 0.5. Blend its endpoints here.
     setRainLevel(VCSWeather.data.rain)
     -- Keep SA heat distortion disabled throughout the VCS weather pipeline.
@@ -228,8 +232,8 @@ local function renderWeather()
     update(false)
 end
 
-local function interiorChanged(_, _, weather, row)
-    interiorWeather, colour = weather, row
+local function interiorChanged(_, _, weather, row, hasStreetView)
+    interiorWeather, colour, streetView = weather, row, hasStreetView
     lastMinute = nil
 end
 
@@ -313,6 +317,7 @@ function VCSWeather.start()
     snapshot(getWaterColor, setWaterColor, previous)
     snapshot(getRainLevel, setRainLevel, previous)
     snapshot(getHeatHaze, setHeatHaze, previous)
+    snapshot(getWaveHeight, setWaveHeight, previous)
     if saved then
         VCSWeather.reloaded = true
         VCSWeather.old, VCSWeather.new = saved.old, saved.new

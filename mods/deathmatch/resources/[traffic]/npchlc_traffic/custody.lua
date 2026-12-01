@@ -135,6 +135,8 @@ function TrafficCustody.begin(player, level, officer)
         dimension = getElementDimension(player), interior = getElementInterior(player), officer = officer}
     active[player] = state
     triggerEvent("traffic:onPlayerBusted",player)
+    -- A garage cancellation may return the player from its private room.
+    state.dimension,state.interior=getElementDimension(player),getElementInterior(player)
     -- Cancelling an organizer or cutscene can release its freeze during this event.
     state.froze = not isElementFrozen(player)
     for _, control in ipairs(controls) do

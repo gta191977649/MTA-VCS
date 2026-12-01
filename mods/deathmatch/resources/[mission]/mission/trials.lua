@@ -4,7 +4,7 @@ local starts = {
     bmxtrial={title="BMX Time Trials",model=178,x=-427.43,y=1551.35,z=11.32},
     sancheztrial={title="Sanchez Time Trials",model=205,x=-566.92,y=1387.33,z=11.76},
     caddydaddy={title="Caddy Daddy",model=184,x=98.07,y=310.27,z=19.36},
-    mallbmx={title="Mashin' Up the Mall",model=178,x=384.95,y=1226.62,z=-198.45,dimension=3090}
+    mallbmx={title="Mashin' Up the Mall",model=178,x=384.95,y=1226.62,z=-198.45,interior=20,dimensionIndependent=true}
 }
 local pink,green={237,130,180,255},{0,255,0,255}
 local coronaColors={{255,0,0,255},green,{0,0,255,255}}
@@ -325,7 +325,7 @@ for id,entry in pairs(starts) do
     local site=entry
     Mission.register(id,{course=true,title=site.title,models={site.model},canStart=function(player,car)
         local x,y,z=getElementPosition(car)
-        return getElementInterior(car)==0 and getElementDimension(car)==(site.dimension or 0)
+        return getElementInterior(car)==(site.interior or 0) and getElementDimension(car)==getElementDimension(player)
             and math.abs(x-site.x)<=8 and math.abs(y-site.y)<=8 and math.abs(z-(site.z-1))<=8
     end,start=begin,tick=tick,stop=stop})
 end

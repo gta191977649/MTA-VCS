@@ -1,4 +1,9 @@
 <meta>
+    <script src="stations.lua" type="shared" />
+    <export function="isRadioStation" type="server" />
+    <export function="getRadioStations" type="client" />
+    <export function="tuneRadioReceiver" type="client" />
+    <export function="stopRadioReceiver" type="client" />
 	<script src="radio_pack.lua" type="client"/>
 	<script src="radio.lua" type="client"/>
 	<file src="audio/radio.bin"/>

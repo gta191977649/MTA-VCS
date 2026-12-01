@@ -2,8 +2,14 @@
     <info name="VCS Garages" type="script" description="Garage registry, door motion and camera"/>
     <min_mta_version client="1.6.0-9.22676" server="1.6.0-9.22815"/>
     <include resource="vcs"/>
+    <include resource="frontend"/>
+    <include resource="vcs_vehicle"/>
+    <include resource="marker"/>
+    <include resource="personal_vehicle"/>
     <script src="catalog.lua" type="shared" cache="false"/>
     <script src="server.lua" type="server"/>
+    <script src="hideout.lua" type="server"/>
+    <script src="hideout_c.lua" type="client" cache="false"/>
     <script src="doors.lua" type="client" cache="false"/>
     <script src="camera.lua" type="client" cache="false"/>
     <file src="audio/shutter_move.wav"/>
@@ -11,4 +17,6 @@
     <file src="audio/shutter_closed.wav"/>
     <export function="registerGarageType" type="server"/>
     <export function="getGarage" type="server"/>
+    <export function="registerHideOutGarage" type="server"/>
+    <export function="enterHideOutGarage" type="server"/>
 </meta>

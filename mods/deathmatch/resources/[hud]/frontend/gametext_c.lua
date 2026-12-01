@@ -9,6 +9,9 @@ local title = {face = "fancytext", y = 210, nativeScale = 1, color = nameWhite,
 local location = {face = "fancytext", y = 234, nativeScale = 1, color = nameWhite,
     align = "right", fadeIn = 500, fadeOut = 500}
 
+-- ENEX names and menu headings share the original FancyText presentation.
+Hud.nameStyle=location
+
 -- CHud's independent styled text buffers start at 0x21E, with a 0x200-byte stride.
 -- PS2 coordinates are in the game's 480 x 272 logical space.
 local styles = {
@@ -59,13 +62,15 @@ end
 
 local resultReason = {face="gametext",nativeScale=0.8,color=theme.accent,align="center",maxLines=3}
 
-function showVehicleMissionResult(passed,reason)
+function showVehicleMissionResult(passed,reason,options)
     if type(reason)~="string" or reason=="" then return false end
-    local title = passed and (getVcsText("M_PASSN") or "MISSION PASSED!")
-        or (getVcsText("M_FAIL") or "MISSION FAILED!")
+    options=type(options)=="table" and options or {}
+    local title = options.title or (passed and (getVcsText("M_PASSN") or "MISSION PASSED!")
+        or (getVcsText("M_FAIL") or "MISSION FAILED!"))
     local style=styles.missionResult
     Hud.set(style.slot,title,4000,style)
-    Hud.message(style.slot,getTickCount()).reason={text=reason,style=resultReason}
+    if options.subtitle then showCaptionForPlayer(reason,4000)
+    else Hud.message(style.slot,getTickCount()).reason={text=reason,style=resultReason} end
     if passed then CAudioEngine:playMissionPassedMusic() end
     return true
 end

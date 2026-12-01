@@ -1,4 +1,4 @@
-local components = {"ammo", "armour", "breath", "clock", "health", "money", "weapon", "wanted"}
+local components = {"ammo", "armour", "breath", "clock", "health", "money", "weapon", "wanted", "area_name", "vehicle_name"}
 local original = {}
 local reloadSnapshot = "leeds_engine:playerHud"
 local visible, ready = true, false

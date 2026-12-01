@@ -262,7 +262,7 @@ local function canPromoteStaticObject(element, overrides, resourceName)
     if not preferStaticBuildings or element.type ~= "object" then
         return false
     end
-    if (tonumber(element.dimension) or 0) ~= 0 then
+    if (tonumber(element.dimension) or 0) ~= 0 and resourceName~="vcs" and tonumber(element.dimension)~=-1 then
         return false
     end
     if isTrueAttribute(element.lowLOD)
@@ -298,15 +298,15 @@ local function canPromoteStaticObject(element, overrides, resourceName)
 end
 
 local function ensureBuildingPoolCapacity(elementList, resourceName)
+    if resourceName=="vcs" then return end -- Global placements use dimension -1 objects.
     if not (engineGetPoolCapacity and engineSetPoolCapacity) then
         return
     end
 
     local requested = 0
     for _, element in ipairs(elementList or {}) do
-        if (tonumber(element.dimension) or 0) == 0
-            and (element.type == "building"
-            or (preferStaticBuildings
+        if (element.type == "building"
+            or (((tonumber(element.dimension) or 0) == 0 or resourceName=="vcs" or tonumber(element.dimension)==-1) and preferStaticBuildings
                 and element.type == "object"
                 and not isTrueAttribute(element.lowLOD)
                 and not isTrueAttribute(element.dynamic)
@@ -374,13 +374,18 @@ function streamMapElements(resourceName, elementList,offX,offY,offZ, initializeI
                 local isLowLODElement = element.type == "object" and isTrueAttribute(element.lowLOD)
                     or (element.uniqueID and resourceLODIDs[element.id] and not highDefLODs)
                     or (element.type ~= "building" and resourceLODIDs[element.id] and not highDefLODs)
+                local runtimeInterior,runtimeDimension=element.interior,element.dimension
+                if resourceName=="vcs" then
+                    runtimeInterior=assert(exports.vcs:resolveInteriorScope(runtimeInterior,runtimeDimension),"Unregistered VCS map scope")
+                    runtimeDimension=-1
+                end
                 local newElement = streamElement(
                     element.id,
                     element.type,
                     {x, y, z},
                     {tonumber(element.rotX) or 0, tonumber(element.rotY) or 0, tonumber(element.rotZ) or 0},
-                    element.interior,
-                    element.dimension,
+                    runtimeInterior,
+                    runtimeDimension,
                     element.lodParent,
                     element.uniqueID,
                     not initializeImmediately,
@@ -422,6 +427,7 @@ end
 -- Handles loading zones, maps, and water on resource start
 function onResourceStartTimer(resourceThatStarted)
     local resourceName = getResourceName(resourceThatStarted)
+    if getElementData(getResourceRootElement(resourceThatStarted),"eagle:map",false)~=resourceName then return end
     local zoneFilePath = (":%s/eagleZones.txt"):format(resourceName)
     local waterFilePath = (":%s/water.dat"):format(resourceName)
 
@@ -606,4 +612,11 @@ addEventHandler("onClientResourceStop", root, function(stoppedResource)
     destroyCrashZoneMarkers(resourceName)
     lodIDsByResource[resourceName] = nil
     if resourceName == "vcs" then vcsArchiveRetries = nil end
+end)
+
+addEventHandler("onClientElementDataChange",root,function(key)
+    if key~="eagle:map" then return end
+    local name=getElementData(source,key,false)
+    local resource=type(name)=="string" and getResourceFromName(name)
+    if resource and getResourceRootElement(resource)==source then onResourceStartTimer(resource) end
 end)

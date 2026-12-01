@@ -11,7 +11,8 @@ end
 local function indoorFloor(x,y,z,interior,dimension)
     local hit,_,_,height,element=processLineOfSight(x,y,z+1.6,x,y,z-2.5,true,false,false,true,false)
     return hit and isElement(element) and getElementInterior(element)==interior
-        and getElementDimension(element)==dimension and math.abs(height-z)<=2
+        and (getElementDimension(element)==dimension or getElementDimension(element)==-1)
+        and math.abs(height-z)<=2
 end
 
 local function spawnGround(x, y, z, endpoints)
@@ -22,8 +23,10 @@ local function spawnGround(x, y, z, endpoints)
     if not hit then return false end
     local interior,dimension=getElementInterior(localPlayer),getElementDimension(localPlayer)
     local indoors=interior~=0 or z < -50
+    -- Shared map objects use dimension -1; actors still belong to the viewer's
+    -- dimension. Keep the interior check so overlapping rooms cannot supply a floor.
     if indoors and (not isElement(groundElement) or getElementInterior(groundElement)~=interior
-        or getElementDimension(groundElement)~=dimension) then return false end
+        or getElementDimension(groundElement)~=dimension and getElementDimension(groundElement)~=-1) then return false end
 
     -- Reject occupied positions using MTA streamed elements. The original
     -- 0x00406E18 probe has radius 0.75 at the standing height.

@@ -64,7 +64,7 @@
     <script src="mission_c.lua" type="client" cache="false"/>
     <!-- 
     <script src="colorpicker_c.lua" type="client" cache="false"/>
-    <script src="menu_test.lua" type="client"/>
+
     -->
     <file src="res/samp_button.png" type="client"/>
     <file src="ps2/*" />
@@ -73,6 +73,8 @@
     <file src="arial.ttf" type="client"/>
     
 
+    <export function="showPropertyBought" type="client" />
+    <export function="clearPropertyBought" type="client" />
     <export function="showVehicleMissionResult" type="client" />
     <export function="showPayoutGameText" type="shared" />
     <export function="getFont" type="client" />
@@ -141,4 +143,15 @@
     <export function="updateValue" type="client"/>
     <export function="getWager" type="client"/>
 
+    <export function="getSaHudTexture" type="client" />
+    <file src="res/radar_propertyG.png" />
+    <file src="res/radar_propertyR.png" />
+    <file src="res/radar_saveGame.png" />
+    <file src="res/radar_impound.png" />
+    <export function="isMenuVisible" type="client" />
+    <export function="cancelMenus" type="client" />
+    <export function="destroyMenu" type="client" />
+    <export function="setMenuSelectedItem" type="client" />
+    <export function="setMenuItemEnabled" type="client" />
+    <export function="getVisibleMenu" type="client" />
 </meta>

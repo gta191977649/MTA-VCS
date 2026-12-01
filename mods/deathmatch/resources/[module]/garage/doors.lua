@@ -39,7 +39,7 @@ local function playDoorSound(entry, path, x, y, z, volume)
     local config = entry.config
     local sound = playSound3D(path, x, y, z, false)
     if not sound then return end
-    setElementDimension(sound, config.dimension)
+    setElementDimension(sound, getElementDimension(localPlayer))
     setElementInterior(sound, config.interior)
     setSoundMaxDistance(sound, soundRange)
     setSoundVolume(sound, volume)
@@ -48,11 +48,23 @@ end
 
 local function doorCoordinates(config, opening)
     local x, y, z = unpack(config.doorPosition)
-    return x, y, z + opening * config.lift
+    local rise=opening*config.lift
+    if config.doorKind=="swing" then
+        -- SLUS 00423FE8 translates 5/6 of the rise along the original door right vector.
+        local yaw=math.rad(config.doorRotation or 0)
+        return x-math.cos(yaw)*rise*5/6,y-math.sin(yaw)*rise*5/6,z+rise
+    end
+    return x, y, z + rise
 end
 
 local function positionDoor(entry, opening)
-    if isElement(entry.object) then setElementPosition(entry.object, doorCoordinates(entry.config, opening)) end
+    if isElement(entry.object) then
+        setElementPosition(entry.object, doorCoordinates(entry.config, opening))
+        if entry.config.doorKind=="swing" then
+            -- SLUS 00424270 rotates a horizontal door through -pi/2 at full opening.
+            setElementRotation(entry.object,0,-90*opening,entry.config.doorRotation,"ZYX")
+        end
+    end
 end
 
 local function updateDoor(entry, now)
@@ -87,11 +99,12 @@ local function attachDoor(object)
     if not isElement(object) or getElementType(object) ~= "object" then return end
     local entry = byModel[getElementID(object)]
     if not entry then return end
+    if not garageInWorld(entry.config,object) then return end
     entry.object = object
     if entry.movement then
         updateDoor(entry, getTickCount())
     else
-        positionDoor(entry, entry.target or 1)
+        positionDoor(entry, entry.target or (entry.config.closedByDefault and 0 or 1))
     end
 end
 
@@ -140,8 +153,12 @@ end)
 addEventHandler("onClientResourceStop", root, function(stopped)
     if stopped ~= getThisResource() and getResourceName(stopped) ~= "vcs" then return end
     for _, entry in pairs(doors) do
-        entry.movement, entry.target = nil, 1
+        entry.movement, entry.target = nil, entry.config.closedByDefault and 0 or 1
         stopSounds(entry)
-        positionDoor(entry, 1)
+        positionDoor(entry, entry.target)
     end
+end)
+
+addEventHandler("onClientElementDimensionChange",localPlayer,function()
+    for _,sound in ipairs(getElementsByType("sound",resourceRoot)) do setElementDimension(sound,getElementDimension(localPlayer)) end
 end)

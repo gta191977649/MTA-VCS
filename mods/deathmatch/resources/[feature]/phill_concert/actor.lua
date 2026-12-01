@@ -37,7 +37,7 @@ end
 
 local function place(element)
     setElementInterior(element, ConcertStadium.interior)
-    setElementDimension(element, ConcertStadium.dimension)
+    setElementDimension(element, getElementDimension(localPlayer))
     setElementCollisionsEnabled(element, false)
     return element
 end
@@ -56,12 +56,15 @@ function makeConcertCast(scene)
     local ifp = own(scene, engineLoadIFP("assets/pc_conc.ifp", block))
     if not ifp then return false, "pc_conc.ifp" end
     if scene.debug then outputDebugString("[phill_concert] IFP loaded") end
+    local traffic = getResourceFromName("npchlc_traffic")
+    if not traffic or getResourceState(traffic) ~= "running" then return false, "npchlc_traffic" end
     for name, def in pairs(cast) do
         if scene.debug then outputDebugString("[phill_concert] Loading " .. name) end
         local id = loadModel(scene, name, "ped")
-        local ped = id and own(scene, createPed(id, def[1], def[2], def[3] + pedOriginHeight, def[4]))
+        local ped = id and own(scene, exports.npchlc_traffic:createInteriorPed(id, def[1], def[2], def[3] + pedOriginHeight,
+            def[4], ConcertStadium.interior, getElementDimension(localPlayer)))
         if not ped then return false, name end
-        place(ped)
+        setElementCollisionsEnabled(ped, false)
         local actor = {ped = ped, position = def}
         scene.actors[name] = actor
         if def[5] and not setClip(actor, def[5], 0) then return false, ConcertClips[def[5]][1] end

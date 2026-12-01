@@ -25,7 +25,7 @@ function MarkerChanged(element)
             state.blip=createBlipAttachedTo(element,0,2,MarkerBlipColor(state))
             if state.blip then setElementParent(state.blip,element) end
         end
-        if isElement(state.blip) then setBlipColor(state.blip,MarkerBlipColor(state)) end
+        if isElement(state.blip) then setBlipColor(state.blip,MarkerBlipColor(state)) setElementData(state.blip,"mradar:dimensionIndependent",state.dimensionIndependent==true,false) end
     elseif isElement(state.blip) then
         destroyElement(state.blip)
         state.blip=nil
@@ -38,7 +38,7 @@ function createMarker(x,y,z,style,size,r,g,b,a,ignoreAlphaLimits)
 end
 
 -- Server-owned visuals are changed on the server; local setters cannot accidentally desync them.
-for _,name in ipairs({"setMarkerType","setMarkerColor","setMarkerTarget","setMarkerAnimation","setMarkerBlipVisible"}) do
+for _,name in ipairs({"setMarkerType","setMarkerColor","setMarkerTarget","setMarkerAnimation","setMarkerBlipVisible","setMarkerDimensionIndependent"}) do
     local setter=_G[name]
     _G[name]=function(element,...)
         if not isElement(element) or not isElementLocal(element) then return false end
@@ -72,5 +72,11 @@ end)
 addEventHandler("onClientResourceStop",root,function(stopped)
     for element,state in pairs(MarkerRecords) do
         if state.owner==stopped and isElement(element) then destroyElement(element) end
+    end
+end)
+
+addEventHandler("onClientElementDimensionChange",localPlayer,function()
+    for element,state in pairs(MarkerRecords) do
+        if state.dimensionIndependent and isElement(element) and isElementLocal(element) then setElementDimension(element,getElementDimension(localPlayer)) end
     end
 end)

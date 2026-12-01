@@ -47,8 +47,6 @@
 		<!-- is running without having to refresh.                                                     -->
 
 
-		<setting name="*spawnmaponstart" value="true" />
-		<setting name="*spawnmapondeath" value="false" />
 		<setting name="*welcometextonstart" value="true"
 					friendlyname="Welcome text on start"
 					accept="true,false"

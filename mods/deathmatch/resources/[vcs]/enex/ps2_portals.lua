@@ -6,11 +6,16 @@ local locationNames = {
     LANCE_HIDEOUT = "Hideout", SAFE_BEACH = "Beach Safehouse", SAFE_BEACH_ROOF = "Beach Rooftop",
     SFDOCK = "Docks", VCN = "News Station", VPSHOO = "Shooting Range", WSAMMN = "Ammu-Nation",
 }
+local homeRoutes={ARMYH="barracks",SFDOCK="bayshore",COMPO="compound",SAFE_BEACH="clymenus",SAFE_BEACH_ROOF="clymenus",VC_HOTEL="ocean_view",VC_HOTELSUITE="ocean_view",VC_STANDING_VICE_POINT="standing_vice_point"}
+local function isRouteEnabled(id,entering)
+    return not entering or not homeRoutes[id] or getElementData(localPlayer,"house:owned:"..homeRoutes[id],false)==true
+end
 local portals = {}
 local children = {}
 local triggers = {}
 local previousRoute
 local transition
+local houseExit
 local passageSerial=0
 local cooldown = 0
 local blockedShape
@@ -20,16 +25,19 @@ local function cleanup()
         local current = transition
         transition = nil
         if current.timer and isTimer(current.timer) then killTimer(current.timer) end
-        setElementDimension(localPlayer, current.dimension)
-        setElementInterior(localPlayer, current.interior)
-        setElementPosition(localPlayer, current.x, current.y, current.z)
-        setElementRotation(localPlayer, 0, 0, current.heading)
-        setElementFrozen(localPlayer, current.frozen)
+        if not current.vehicle then
+            setElementDimension(localPlayer, current.dimension)
+            setElementInterior(localPlayer, current.interior)
+            setElementPosition(localPlayer, current.x, current.y, current.z)
+            setElementRotation(localPlayer, 0, 0, current.heading)
+        end
+        if not current.vehicle then setElementFrozen(localPlayer, current.frozen) end
         fadeCamera(true, 0.3)
     end
     for _, element in ipairs(children) do
         if isElement(element) then destroyElement(element) end
     end
+    houseExit=nil
     portals, children, triggers = {}, {}, {}
     previousRoute, blockedShape = nil, nil
 end
@@ -42,7 +50,7 @@ local function findLanding(target)
             true, false, false, true, true, false, false, false, localPlayer)
         local sameScope = isElement(element)
             and getElementInterior(element) == target.interior
-            and (getElementDimension(element) or 0) == target.dimension
+            and (getElementType(element)=="building" or getElementDimension(element)==-1 or getElementDimension(element)==getElementDimension(localPlayer))
         if hit and sameScope and nz and nz > 0.5 and math.abs(height - target.floorZ) <= 0.6 then
             local function obstructed(x1, y1, z1, x2, y2, z2)
                 return processLineOfSight(x1, y1, z1, x2, y2, z2,
@@ -82,37 +90,62 @@ local function finish(target, success)
             blockedShape = returnShape
         end
     else
-        setElementDimension(localPlayer, current.dimension)
-        setElementInterior(localPlayer, current.interior)
-        setElementPosition(localPlayer, current.x, current.y, current.z)
-        setElementRotation(localPlayer, 0, 0, current.heading)
+        if not current.vehicle then
+            setElementDimension(localPlayer, current.dimension)
+            setElementInterior(localPlayer, current.interior)
+            setElementPosition(localPlayer, current.x, current.y, current.z)
+            setElementRotation(localPlayer, 0, 0, current.heading)
+        end
         blockedShape = current.sourceShape
         local reason = current.authorized and "interior collision did not stream"
             or "server passage authorization timed out"
         outputDebugString("VCS: " .. reason .. " for " .. target.name, 2)
     end
-    setElementFrozen(localPlayer, current.frozen)
+    if not current.vehicle then setElementFrozen(localPlayer, current.frozen) end
     cooldown = getTickCount() + 1800
     fadeCamera(true, 0.35)
 end
 
-local function travel(target, routeId, entering, shape)
+local function travel(target, routeId, entering, shape, skipHouseMenu)
+    if not isRouteEnabled(routeId,entering) then return end
+    if not entering and not skipHouseMenu then
+        local house=getResourceFromName("house")
+        if house and getResourceState(house)=="running" then
+            houseExit={target=target,routeId=routeId,shape=shape}
+            if exports.house:showHouseExitMenu(routeId) then return end
+            houseExit=nil
+        end
+    end
     local x, y, z = getElementPosition(localPlayer)
     local _, _, heading = getElementRotation(localPlayer)
     transition = {
         x = x, y = y, z = z, heading = heading,
         dimension = getElementDimension(localPlayer),
         interior = getElementInterior(localPlayer),
-        frozen = isElementFrozen(localPlayer),
+        frozen = isElementFrozen(localPlayer), vehicle = getPedOccupiedVehicle(localPlayer),
         routeId = routeId, entering = entering, sourceShape = shape,
     }
-    setElementFrozen(localPlayer, true)
+    if not transition.vehicle then setElementFrozen(localPlayer, true) end
     fadeCamera(false, 0.3)
     passageSerial=passageSerial+1
     transition.serial,transition.target=passageSerial,target
     transition.timer=setTimer(function() finish(target,false) end,4000,1)
     triggerServerEvent("enex:requestPassage",resourceRoot,routeId,entering,passageSerial)
 end
+
+function completeHouseExit(routeId,choice)
+    if not sourceResource or getResourceName(sourceResource)~="house" or not houseExit or houseExit.routeId~=routeId then return false end
+    local request=houseExit
+    houseExit=nil
+    if choice=="outside" then travel(request.target,request.routeId,false,request.shape,true)
+    else blockedShape=request.shape end
+    return true
+end
+
+addEvent("enex:bikeLanded", true)
+addEventHandler("enex:bikeLanded", resourceRoot, function(serial)
+    if transition and transition.serial == serial then finish(transition.target, true) end
+end, false)
 
 addEvent("enex:passageReady",true)
 addEventHandler("enex:passageReady",resourceRoot,function(serial)
@@ -121,7 +154,6 @@ addEventHandler("enex:passageReady",resourceRoot,function(serial)
     local target=transition.target
     killTimer(transition.timer)
     transition.timer = setTimer(function()
-        setElementDimension(localPlayer, target.dimension)
         setElementInterior(localPlayer, target.interior)
         setElementPosition(localPlayer, target.spawnX, target.spawnY, target.floorZ + 0.85)
         setElementRotation(localPlayer, 0, 0, target.heading)
@@ -153,12 +185,15 @@ local function parsePortal(xml, name, label)
         if result[key] == nil then return nil end
     end
     if result.width <= 0 or result.depth <= 0 then return nil end
+    result.interior=assert(exports.vcs:resolveInteriorScope(result.interior,result.dimension),"Unknown portal scene")
+    result.dimension=getElementDimension(localPlayer)
     return result
 end
 
-local function createPortal(from, to, routeId, entering)
+local function createPortal(from, to, routeId, entering, stadiumDay)
     local key = triggerKey(from)
-    local route = {from = from, to = to, id = routeId, entering = entering}
+    local route = {from = from, to = to, id = routeId, entering = entering, stadiumDay = stadiumDay}
+    if not isRouteEnabled(routeId,entering) then return end
     if triggers[key] then
         local choices = portals[triggers[key]]
         choices[#choices + 1] = route
@@ -187,10 +222,9 @@ local function createPortal(from, to, routeId, entering)
     portals[shape] = {route}
 end
 
-local function loadPortals()
-    cleanup()
-    if not fileExists(PORTAL_FILE) then return end
-    local document = xmlLoadFile(PORTAL_FILE, true)
+local function loadPortalFile(path)
+    if not fileExists(path) then return end
+    local document = xmlLoadFile(path, true)
     if not document then
         outputDebugString("VCS: could not read PS2 interior portals.", 1)
         return
@@ -204,7 +238,7 @@ local function loadPortals()
                 or (name:match("^MALL%d+$") and "Shopping Mall") or name
             local outside, inside = parsePortal(nodes[1], name, label), parsePortal(nodes[2], name, label)
             if outside and inside then
-                createPortal(outside, inside, id, true)
+                createPortal(outside, inside, id, true, tonumber(xmlNodeGetAttribute(pair, "stadiumDay")))
                 createPortal(inside, outside, id, false)
             end
         end
@@ -212,21 +246,35 @@ local function loadPortals()
     xmlUnloadFile(document)
 end
 
+local function loadPortals()
+    cleanup()
+    loadPortalFile(PORTAL_FILE)
+    loadPortalFile(":vcs/zones/interiors/portals.xml")
+end
+
 addEventHandler("onClientColShapeHit", root, function(player, matchingDimension)
     local choices = portals[source]
-    if not choices or source == blockedShape or player ~= localPlayer or not matchingDimension or transition
-        or getTickCount() < cooldown or getPedOccupiedVehicle(localPlayer)
+    local bike = getPedOccupiedVehicle(localPlayer)
+    if bike then
+        if not choices or choices[1].id ~= "VC_TOWER" or getVehicleType(bike) ~= "Bike"
+            or getVehicleController(bike) ~= localPlayer or (player ~= bike and player ~= localPlayer) then return end
+    elseif player ~= localPlayer then return end
+    if not choices or source == blockedShape or not matchingDimension or transition
+        or getTickCount() < cooldown
         or getElementInterior(localPlayer) ~= choices[1].from.interior then
         return
     end
-    local route = choices[1]
+    local route
     for _, candidate in ipairs(choices) do
-        if candidate.id == previousRoute then
-            route = candidate
-            break
+        if not candidate.stadiumDay or candidate.stadiumDay == getElementData(resourceRoot, "enex:stadiumDay") then
+            if candidate.id == previousRoute then
+                route = candidate
+                break
+            end
+            route = route or candidate
         end
     end
-    travel(route.to, route.id, route.entering, source)
+    if route then travel(route.to, route.id, route.entering, source) end
 end)
 
 addEventHandler("onClientColShapeLeave", root, function(player)
@@ -244,5 +292,19 @@ end)
 addEventHandler("onClientResourceStop", root, function(resource)
     if resource == getThisResource() or getResourceName(resource) == MAP_NAME then
         cleanup()
+    end
+end)
+
+addEventHandler("onClientElementDataChange",localPlayer,function(key)
+    if key:sub(1,12)=="house:owned:" then loadPortals() end
+end)
+
+addEventHandler("onClientElementDimensionChange",localPlayer,function()
+    local dimension=getElementDimension(localPlayer)
+    for _,element in ipairs(children) do if isElement(element) then setElementDimension(element,dimension) end end
+    triggers={}
+    for shape,choices in pairs(portals) do
+        for _,route in ipairs(choices) do route.from.dimension=dimension route.to.dimension=dimension end
+        triggers[triggerKey(choices[1].from)]=shape
     end
 end)

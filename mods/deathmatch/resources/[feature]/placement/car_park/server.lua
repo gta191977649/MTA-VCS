@@ -94,7 +94,7 @@ local function spawnParked(row)
     if not base then return false, "unavailable model " .. name end
     local vehicle = exports.vcs_vehicle:createVcsVehicle(id, x, y, z + SPAWN_LIFT, 0, 0, angle, row[9], row[10])
     if not vehicle then return false, "creation failed for " .. name end
-    local space = {interior = row.interior or 0, dimension = row.dimension or 0,
+    local space = {interior = assert(exports.vcs:resolveInteriorScope(row.interior or 0,row.dimension or 0)), dimension = 0,
         x = x, y = y, z = z, angle = angle}
     parkedSpaces[vehicle] = space
     -- vcs_vehicle retains ownership for cleanup; parent under this resource so

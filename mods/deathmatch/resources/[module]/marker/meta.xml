@@ -25,4 +25,5 @@
     <export function="setMarkerBlipVisible" type="shared" />
     <export function="isMarkerBlipVisible" type="shared" />
     <export function="getMarkerBlip" type="shared" />
+    <export function="setMarkerDimensionIndependent" type="shared" />
 </meta>

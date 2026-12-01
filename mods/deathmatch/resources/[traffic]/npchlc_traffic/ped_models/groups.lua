@@ -119,9 +119,11 @@ VCS_TRAFFIC_PEDESTRIAN_GROUPS = {
     [117] = 0,
     [118] = 0,
     [119] = 0,
+    [123] = 0,
     [127] = 0,
     [130] = 0,
     [138] = 47,
+    [152] = 0,
 }
 VCS_TRAFFIC_EVADE_CLIPS = {
     idle_tired = {duration=1133, motion={

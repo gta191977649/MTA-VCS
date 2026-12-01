@@ -16,7 +16,7 @@ local function dependenciesRunning()
 end
 local function validPlayer(p)
     return isElement(p) and getElementType(p)=="player" and not isPedDead(p)
-        and getElementInterior(p)==0 and getElementDimension(p)==0 and not isPedInVehicle(p)
+        and getElementInterior(p)==0 and not isPedInVehicle(p)
 end
 local function carriage(p)
     if not validPlayer(p) then return end
@@ -219,7 +219,7 @@ local function updatePlayers()
     if not near and active then
         local retain=false
         for _,p in ipairs(getElementsByType("player")) do
-            if getElementInterior(p)==0 and getElementDimension(p)==0 then
+            if getElementInterior(p)==0 then
                 local x,y,z=getElementPosition(p)
                 if (x-Ferris.x)^2+(y-Ferris.y)^2+(z-Ferris.z)^2<300^2 then retain=true break end
             end

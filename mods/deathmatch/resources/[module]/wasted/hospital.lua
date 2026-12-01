@@ -1,6 +1,14 @@
 -- US PS2 CGameLogic, 0x24A670 / 0x24C428 / 0x24CF50.
 local restarts, freeHealthCare = {}, {}
 
+local restartDimensions={}
+function setPlayerRestartDimension(player,dimension)
+    if not isElement(player) or getElementType(player)~="player" or type(dimension)~="number"
+        or dimension%1~=0 or dimension<0 or dimension>65535 then return false end
+    restartDimensions[player]=dimension
+    return true
+end
+
 function setPlayerFreeHealthCare(player, enabled)
     if not isElement(player) or getElementType(player) ~= "player" or type(enabled) ~= "boolean" then
         return false
@@ -68,7 +76,10 @@ addEventHandler("onPlayerWasted", root, function()
     local player = source
     finish(player, true)
     local x, y, z, heading = FindClosestHospitalRestartPoint(getElementPosition(player))
-    local state = {x = x, y = y, z = z, heading = heading, dimension = getElementDimension(player),
+    -- Converted rooms have map-specific dimensions; hospitals are in the exterior world.
+    local dimension = restartDimensions[player] or getElementDimension(player)
+    restartDimensions[player]=nil
+    local state = {x = x, y = y, z = z, heading = heading, dimension = dimension,
         weapons = StorePedsWeapons(player), started = getTickCount()}
     restarts[player] = state
     triggerClientEvent(player, "wasted:showMessage", resourceRoot, true)
@@ -83,6 +94,7 @@ end)
 addEventHandler("onPlayerQuit", root, function()
     finish(source, false)
     freeHealthCare[source] = nil
+    restartDimensions[source]=nil
 end)
 
 addEventHandler("onResourceStop", resourceRoot, function()

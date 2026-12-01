@@ -57,7 +57,7 @@ local function restoreCamera()
 end
 
 local function available(config, vehicle)
-    return config.door and getElementData(resourceRoot, garageTypeKey(config.kind), false) == true
+    return not config.capacity and config.door and getElementData(resourceRoot, garageTypeKey(config.kind), false) == true
         and garageInWorld(config, localPlayer) and garageInWorld(config, vehicle)
 end
 

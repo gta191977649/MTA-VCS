@@ -116,6 +116,7 @@ addEventHandler("onResourceStart", resourceRoot, function()
     if blip then
         setElementData(blip, "mradar:vcsIcon", "radar_bomb", "broadcast", "deny")
         setElementData(blip, "mradar:shortRange", true, "broadcast", "deny")
+        setElementData(blip,"mradar:dimensionIndependent",true,"broadcast","deny")
     end
 end)
 

@@ -24,6 +24,11 @@ function isSAPhysicsObjectID(modelID)
         or false
 end
 skippedSAIDs = {
+    -- The game instantiates these meshes for world markers independently of Eagle.
+    [1316] = true, -- hoop
+    [1317] = true, -- cylinder
+    [1318] = true, -- arrow
+    [1559] = true, -- diamond_3
     [6694] = true,
 }
 reservedSkippedSAIDs = {}
@@ -157,10 +162,13 @@ function requestModelID(modelID, resourceName)
     end
 
     newID = tonumber(newID)
-    if newID and capAt19999 and newID > 19999 then
+    -- Objects, pedestrians and vehicles draw from the same custom ID pool.
+    -- The map can reuse stock objects while actors still need custom slots.
+    local limit = 19999 - (allocateDefaultIDs and dynamicModelHeadroom or 0)
+    if newID and capAt19999 and newID > limit then
         outputDebugString2(string.format(
-            "Custom model ID %s exceeds capAt19999; falling back to the SA model pool for %s.",
-            tostring(newID), tostring(modelID)
+            "Custom model ID %s exceeds the map allocation limit %d; using a stock object for %s.",
+            tostring(newID), limit, tostring(modelID)
         ))
         freeRejectedCustomModel(newID)
         newID = nil

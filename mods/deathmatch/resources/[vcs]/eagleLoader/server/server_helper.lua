@@ -270,3 +270,14 @@ function getMaps()
     table.sort(maps)
     return maps
 end
+
+-- A removed map can remain in the client's cache. Only server-declared maps load.
+local function publishMapResource(resource)
+    local element=getResourceRootElement(resource)
+    if element then setElementData(element,"eagle:map",fileExists(":"..getResourceName(resource).."/eagleZones.txt") and getResourceName(resource) or false,"broadcast","deny") end
+end
+addEventHandler("onResourceStart",root,function(resource)
+    if resource==getThisResource() then
+        for _,entry in ipairs(getResources()) do if getResourceState(entry)=="running" or entry==resource then publishMapResource(entry) end end
+    else publishMapResource(resource) end
+end,true,"high")

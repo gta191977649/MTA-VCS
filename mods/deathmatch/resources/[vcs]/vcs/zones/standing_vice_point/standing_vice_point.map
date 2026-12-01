@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map>
+    <object id="svp4642" interior="1" dimension="4051" collisions="true" posX="579.57" posY="-362.1" posZ="42.4" rotX="0.0" rotY="-0.0" rotZ="-0.0" />
+    <object id="svp4643" interior="1" dimension="4051" collisions="true" posX="579.57" posY="-362.1" posZ="42.4" rotX="0.0" rotY="-0.0" rotZ="-0.0" />
+    <object id="svp4645" interior="1" dimension="4051" collisions="true" posX="579.57" posY="-362.1" posZ="42.4" rotX="0.0" rotY="-0.0" rotZ="-0.0" />
+    <object id="svp4646" interior="1" dimension="4051" collisions="true" posX="581.2" posY="-364.73" posZ="41.92" rotX="0.0" rotY="-0.0" rotZ="-0.0" />
+    <object id="svp526" interior="1" dimension="4051" collisions="false" posX="579.62" posY="-357.48" posZ="41.1" rotX="0.0" rotY="-0.0" rotZ="-0.0" />
+    <object id="svp593" interior="1" dimension="4051" collisions="false" posX="574.998" posY="-363.803" posZ="41.66" rotX="0.0" rotY="-0.0" rotZ="-0.0" />
+    <object id="svp595" interior="1" dimension="4051" collisions="false" posX="576.547000705" posY="-363.513435853" posZ="41.73" rotX="0.0" rotY="-0.0" rotZ="-0.0" />
+    <object id="svp597" interior="1" dimension="4051" collisions="false" posX="576.463664381" posY="-363.61840165" posZ="41.81" rotX="0.0" rotY="-0.0" rotZ="-0.0" />
+</map>

@@ -628,7 +628,9 @@ def export_traffic_models(disc, converter, destination, population, vehicle_bind
     palette = table(raw_game, palette_offset, 0xF0, 3, "Pedestrian RGB palette")
     pedestrian_ids = {model for group in population["pedGroups"] for model in group if model >= 0}
     if street_peds:
-        pedestrian_ids.update((9, 10, 11, 12, 13, 117, 118, 119))
+        # Service, gang and shop roles can be selected by SCM outside the
+        # population groups. Keep them available in the shared street bank.
+        pedestrian_ids.update((9, 10, 11, 12, 13, 103, 104, 117, 118, 119, 123, 138, 152))
         pedestrian_ids.update(model for group in GANG_MODELS for model in group)
     if not street_peds:
         vehicle_bindings = list(vehicle_bindings)

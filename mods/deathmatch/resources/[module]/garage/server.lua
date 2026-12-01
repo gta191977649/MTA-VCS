@@ -1,3 +1,4 @@
+CGarage = {}
 local providers, bays, catalog = {}, {}, {}
 local doorViewers = {}
 local parkingSpeedSquared = 0.015 ^ 2
@@ -66,6 +67,11 @@ local function vehicleFits(bay, vehicle, x, y)
         and garageContainsXY(bay.config, x - rx - fx, y - ry - fy)
 end
 
+function CGarage.IsEntityEntirelyInside3D(config,vehicle)
+    local x,y,z=getElementPosition(vehicle)
+    return z>=config.floor and z<=config.ceiling and vehicleFits({config=config},vehicle,x,y)
+end
+
 local function blocksDoor(bay, element, vehicle)
     if not garageInWorld(bay.config, element) then return false end
     local x, y, z = getElementPosition(element)
@@ -86,11 +92,11 @@ end
 
 local function entranceBlocked(bay, serviceVehicle, vehicles)
     for _, vehicle in ipairs(vehicles) do
-        if vehicle ~= serviceVehicle and blocksDoor(bay, vehicle, true) then return true end
+        if vehicle ~= serviceVehicle and getElementDimension(vehicle)==getElementDimension(serviceVehicle) and blocksDoor(bay, vehicle, true) then return true end
     end
     for _, kind in ipairs({"player", "ped"}) do
         for _, ped in ipairs(getElementsWithinColShape(bay.nearby, kind)) do
-            if not isPedInVehicle(ped) and not isPedDead(ped) and blocksDoor(bay, ped, false) then
+            if getElementDimension(ped)==getElementDimension(serviceVehicle) and not isPedInVehicle(ped) and not isPedDead(ped) and blocksDoor(bay, ped, false) then
                 return true
             end
         end
@@ -105,6 +111,7 @@ end
 local function validDriver(bay, player, vehicle)
     return isElement(player) and getElementType(player) == "player" and isElement(vehicle)
         and garageInWorld(bay.config, player) and garageInWorld(bay.config, vehicle)
+        and getElementDimension(player)==getElementDimension(vehicle)
         and getVehicleOccupant(vehicle, 0) == player and not isPedDead(player) and not isVehicleBlown(vehicle)
 end
 
@@ -216,7 +223,7 @@ end
 function getGarage(id)
     local config = catalog[id]
     if not config then return false end
-    return config, providers[config.kind] ~= nil
+    return config, providers[config.kind] ~= nil or isHideOutGarageRegistered(id)
 end
 
 function registerGarageType(kind, handler)
@@ -252,6 +259,7 @@ addEvent("garage:doorsReady", true)
 addEventHandler("garage:doorsReady", resourceRoot, function()
     if source ~= resourceRoot or not client or doorViewers[client] then return end
     doorViewers[client] = true
+    sendHideOutGarageDoors(client)
     local now = getTickCount()
     for id, bay in pairs(bays) do
         local remaining = math.max(0, bay.doorStart + bay.doorDuration - now)

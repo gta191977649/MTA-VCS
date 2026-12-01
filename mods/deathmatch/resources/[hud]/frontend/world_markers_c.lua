@@ -217,7 +217,7 @@ addEventHandler("onClientPreRender",root,function()
         if not isElement(element) then markers[element]=nil
         else
             marker.render={visible=false}
-            if getElementDimension(element)==dimension and getElementInterior(element)==interior then
+            if (marker.definition.dimensionIndependent or getElementDimension(element)==dimension) and getElementInterior(element)==interior then
                 local x,y=getElementPosition(element)
                 local distance=math.sqrt((x-px)^2+(y-py)^2)
                 if distance<150 or (marker.definition.style=="checkpoint" and distance<150+getMarkerSize(element)*10) then

@@ -1,5 +1,6 @@
 -- World-marker presentation is owned by frontend; this resource owns elements and API state.
 local nativeCreateMarker = createMarker
+MarkerNativeCreate=createMarker
 local nativeSetMarkerType = setMarkerType
 MarkerRecords = {}
 MarkerStyles = {
@@ -149,6 +150,14 @@ function setMarkerBlipVisible(element,visible,alpha)
     return true
 end
 
+function setMarkerDimensionIndependent(element,enabled)
+    local state=MarkerRecords[element]
+    if not state or type(enabled)~="boolean" then return false end
+    state.dimensionIndependent=enabled
+    if localPlayer and enabled then setElementDimension(element,getElementDimension(localPlayer)) end
+    MarkerChanged(element)
+    return true
+end
 function isMarkerBlipVisible(element)
     local state=MarkerRecords[element]
     return state and state.blipVisible==true or false

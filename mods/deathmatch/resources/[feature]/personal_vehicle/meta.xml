@@ -1,0 +1,27 @@
+<meta>
+    <info name="Personal vehicles" type="script" description="Account-owned VCS vehicles and garage preview scene" />
+    <include resource="frontend" />
+    <include resource="vcs" />
+    <include resource="vcs_model" />
+    <include resource="vcs_vehicle" />
+    <script src="catalog.lua" type="shared" cache="false" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" cache="false" />
+    <export function="loadPersonalVehicle" type="server" />
+    <export function="addPersonalVehicle" type="server" />
+    <export function="getPlayerPersonalVehicles" type="shared" />
+    <export function="getPlayerPeronsalVehicles" type="shared" />
+    <export function="isPlayerPersonalVehicle" type="server" />
+    <export function="isPersonalVehicle" type="shared" />
+    <export function="getSpawnedPersonalVehicle" type="server" />
+    <export function="spawnPersonalVehicle" type="server" />
+    <export function="despawnPersonalVehicles" type="server" />
+    <export function="addPersonalVehicleMods" type="server" />
+    <export function="createPersonalVehiclePreview" type="server" />
+    <export function="destroyPersonalVehiclePreview" type="server" />
+    <export function="getGarageScene" type="shared" />
+    <export function="getPersonalVehicleName" type="client" />
+    <export function="beginPersonalVehicleSession" type="server" />
+    <export function="endPersonalVehicleSession" type="server" />
+    <export function="purchasePersonalVehicle" type="server" />
+</meta>

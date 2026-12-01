@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<zoneDefinitions>
+    <definition id="svp4642" dff="svp4642" txd="svp_od_bighotel_int" lodDistance="200" drawDistanceUnits="world" col="svp4642" />
+    <definition id="svp4643" dff="svp4643" txd="svp_od_bighotel_int" lodDistance="200" drawDistanceUnits="world" flags="draw_last" col="svp4643" />
+    <definition id="svp4645" dff="svp4645" txd="svp_od_bighotel_int" lodDistance="200" drawDistanceUnits="world" flags="draw_last" col="svp4645" />
+    <definition id="svp4646" dff="svp4646" txd="svp_od_bighotel_int" lodDistance="200" drawDistanceUnits="world" flags="draw_last" col="svp4646" />
+    <definition id="svp526" dff="svp526" txd="svp_beachball" lodDistance="200" drawDistanceUnits="world" />
+    <definition id="svp593" dff="svp593" txd="svp_propbarstuff" lodDistance="200" drawDistanceUnits="world" />
+    <definition id="svp595" dff="svp595" txd="svp_propbarstuff" lodDistance="200" drawDistanceUnits="world" />
+    <definition id="svp597" dff="svp597" txd="svp_propbarstuff" lodDistance="200" drawDistanceUnits="world" />
+</zoneDefinitions>

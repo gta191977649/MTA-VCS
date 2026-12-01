@@ -16,3 +16,33 @@ function showPayoutGameText(cash)
 end
 addEvent("ui.mission.showpayout",true)
 addEventHandler("ui.mission.showpayout",localPlayer,showPayoutGameText,false)
+
+local propertyBought
+local function clearPropertyPresentation()
+    local row=propertyBought
+    if not row then return false end
+    propertyBought=nil
+    if Hud.message("missionResult",getTickCount())==row.entry then Hud.clear("missionResult",row.owner) end
+    CAudioEngine:stopMissionPassedMusic(row.sound)
+    return true
+end
+function showPropertyBought(name,duration)
+    if type(name)~="string" or name=="" then return false end
+    duration=Hud.number(duration,8000)
+    if duration<=0 then return false end
+    clearPropertyPresentation()
+    showVehicleMissionResult(true,name,{title="~Y~PROPERTY BOUGHT!"})
+    local entry=Hud.message("missionResult",getTickCount())
+    entry.duration=duration
+    propertyBought={owner=Hud.owner(),entry=entry,sound=CAudioEngine:getMissionPassedMusic()}
+    return true
+end
+function clearPropertyBought()
+    if propertyBought and propertyBought.owner~=Hud.owner() then return false end
+    return clearPropertyPresentation()
+end
+addEventHandler("onClientPlayerWasted",localPlayer,clearPropertyPresentation)
+addEventHandler("frontend:playerState",root,function(state) if state=="busted" then clearPropertyPresentation() end end)
+addEventHandler("onClientResourceStop",root,function(resource)
+    if propertyBought and (resource==getThisResource() or getResourceName(resource)==propertyBought.owner) then clearPropertyPresentation() end
+end)

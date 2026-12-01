@@ -16,7 +16,7 @@ local lidTime = math.ceil(math.pi/2 / (0.005*50) * 1000)
 addEvent("onCarCrusherCrushed", false)
 
 local function outsideWorld(element)
-    return getElementDimension(element) ~= 0 or getElementInterior(element) ~= 0
+    return getElementInterior(element) ~= 0
 end
 
 local function inPickup(car)

@@ -19,6 +19,11 @@ function getHudTheme()
     return theme
 end
 
+-- Shared SLUS help/menu panel presentation.
+function Hud.drawHelpPanel(x,y,width,height,opacity)
+    dxDrawRectangle(x,y,width,height,Hud.color(theme.panel,128*(opacity or 1)))
+end
+
 function Hud.color(color, alpha)
     return tocolor(color[1], color[2], color[3], math.floor(alpha or 255))
 end
@@ -261,7 +266,7 @@ function Hud.text(screen, entry, x, y, maxWidth, opacity)
     if style.valign == "bottom" then y = y - height end
     local left = x - (align == "center" and width / 2 or align == "right" and width or 0)
     if style.panel then
-        Hud.rect(screen, left - 7, y - 4, width + 14, height + 8, theme.panel, 128 * opacity)
+        Hud.drawHelpPanel((left-7)*screen.scale,(y-4)*screen.scale,(width+14)*screen.scale,(height+8)*screen.scale,opacity)
     end
     local shadow = style.shadow ~= false and Hud.color(theme.shadow, 255 * opacity) or nil
     local white = Hud.color(theme.foreground, 255 * opacity)
