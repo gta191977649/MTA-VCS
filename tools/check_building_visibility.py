@@ -18,11 +18,13 @@ timers, handlers = {}, {}
 function getCameraMatrix() return cameraX, cameraY, 0 end
 function getElementAlpha(e) return e.alpha end
 function setElementAlpha(e, a) e.alpha = a return true end
-function getElementType(e) return 'object' end
+function getElementType(e) return e.kind or 'object' end
 function getElementDimension(e) return e.dimension end
 function setElementDimension(e, d) e.dimension = d end
 function getElementCollisionsEnabled(e) return e.collisions end
 function setElementCollisionsEnabled(e, c) e.collisions = c end
+getPlacementCollisionsEnabled = getElementCollisionsEnabled
+setPlacementCollisionsEnabled = setElementCollisionsEnabled
 function getTime() return hour end
 function isElement(e) return not e.destroyed end
 function setTimer(fn) timers[#timers+1] = fn end
@@ -64,6 +66,11 @@ assert(e.alpha==255)
 local long = {alpha=255, dimension=0, collisions=true}
 cameraX=306; registerRangeLOD(long,300,-1,-1,1,1)
 assert(long.alpha==127, 'long-range LODs must use the extended SA fade band')
+local building = {kind="building", alpha=255, dimension=73, collisions=true}
+hour=23; prepTime(building,'test')
+assert(building.alpha==0 and not building.collisions and building.dimension==73)
+hour=12; timers[2]()
+assert(building.alpha==255 and building.collisions and building.dimension==73)
 local ordinary = {alpha=255}
 setPlacementAlpha(ordinary,128)
 assert(ordinary.alpha==128, 'ordinary entities must retain native opacity ownership')

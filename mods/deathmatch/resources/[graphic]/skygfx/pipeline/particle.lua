@@ -221,10 +221,10 @@ local function simulate(wind)
     end
 end
 
-local function submit(vertices,material)
-    if #vertices==0 then return end
-    if dxDrawMaterialPrimitive3D("trianglelist",material,"postfx",unpack(vertices)) then
-        drawn=drawn+#vertices/6
+local function submit(vertices,size,material)
+    if size==0 then return end
+    if dxDrawMaterialPrimitive3D("trianglelist",material,"postfx",unpack(vertices,1,size)) then
+        drawn=drawn+size/6
     end
 end
 
@@ -236,13 +236,17 @@ local function render()
     local right=Vector3(forward.y,-forward.x,0)
     right=right.length<.00001 and Vector3(1,0,0) or right/right.length
     local up=right:cross(forward)
+    local fx,fy,fz=forward.x,forward.y,forward.z
+    local rx,ry,rz=right.x,right.y,right.z
+    local ux,uy,uz=up.x,up.y,up.z
+    local vertices={}
     local rotation=math.rad(roll or 0)
     local sx,sy=guiGetScreenSize()
     for id=0,89 do
         local d=systems[id]
         local material=d.screen and materials[d.blend.."Screen"]
             or ((id==37 or id==76) and materials[d.blend.."Overlay"] or materials[d.blend])
-        local vertices={}
+        local n=0
         for index=#d.particles,1,-1 do
             local p=d.particles[index]
             local uv=d.frames[(d.last==0 and 0 or p.frame)+1] or d.frames[1]
@@ -262,7 +266,7 @@ local function render()
                 drawn=drawn+1
             else
                 local x,y,z=p.x,p.y,p.z
-                local depth=(x-cx)*forward.x+(y-cy)*forward.y+(z-cz)*forward.z
+                local depth=(x-cx)*fx+(y-cy)*fy+(z-cz)*fz
                 if depth>0 and not (id==74 and p.angle~=0 and p.alpha==255) then
                     -- 0039FC48 returns the 640x448 viewport's projected
                     -- unit size. Texture stretch is added in PS2 pixels.
@@ -277,8 +281,8 @@ local function render()
                     end
                     if p.angle==0 then
                         if flag(d.flags,8) or flag(d.flags,16) then
-                            local dx=p.vx*right.x+p.vy*right.y+p.vz*right.z
-                            local dy=p.vx*up.x+p.vy*up.y+p.vz*up.z
+                            local dx=p.vx*rx+p.vy*ry+p.vz*rz
+                            local dy=p.vx*ux+p.vy*uy+p.vz*uz
                             local scale=flag(d.flags,8) and step or 1
                             height=height+d.trail*math.sqrt(dx*dx+dy*dy)*scale
                             if dx~=0 or dy~=0 then angle=rotation-math.atan2(dx,dy) end
@@ -289,20 +293,23 @@ local function render()
                         if id==89 then width,z=.01,z+p.size end
                     end
                     local c,s=math.cos(angle),math.sin(angle)
-                    local w=(right*c+up*s)*width
-                    local h=(up*c-right*s)*height
-                    local a={x-w.x+h.x,y-w.y+h.y,z-w.z+h.z,color,uv[1],uv[2]}
-                    local b={x+w.x+h.x,y+w.y+h.y,z+w.z+h.z,color,uv[3],uv[2]}
-                    local c1={x-w.x-h.x,y-w.y-h.y,z-w.z-h.z,color,uv[1],uv[4]}
-                    local e={x+w.x-h.x,y+w.y-h.y,z+w.z-h.z,color,uv[3],uv[4]}
-                    local n=#vertices
+                    local wx,wy,wz=(rx*c+ux*s)*width,(ry*c+uy*s)*width,(rz*c+uz*s)*width
+                    local hx,hy,hz=(ux*c-rx*s)*height,(uy*c-ry*s)*height,(uz*c-rz*s)*height
+                    local a={x-wx+hx,y-wy+hy,z-wz+hz,color,uv[1],uv[2]}
+                    local b={x+wx+hx,y+wy+hy,z+wz+hz,color,uv[3],uv[2]}
+                    local c1={x-wx-hx,y-wy-hy,z-wz-hz,color,uv[1],uv[4]}
+                    local e={x+wx-hx,y+wy-hy,z+wz-hz,color,uv[3],uv[4]}
                     vertices[n+1],vertices[n+2],vertices[n+3]=a,b,c1
                     vertices[n+4],vertices[n+5],vertices[n+6]=c1,b,e
-                    if n+6>=360 then submit(vertices,material) vertices={} end
+                    n=n+6
+                    if n==360 then
+                        submit(vertices,n,material)
+                        n=0
+                    end
                 end
             end
         end
-        submit(vertices,material)
+        submit(vertices,n,material)
     end
 end
 

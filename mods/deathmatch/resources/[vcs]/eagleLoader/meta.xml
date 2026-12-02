@@ -37,6 +37,7 @@
     <export function="streamObject" type="client" />
     <export function="streamBuilding" type="client" />
     <export function="setElementStream" type="client" />
+    <export function="getExteriorBuildings" type="client" />
     <export function="setPlacementHidden" type="client" />
 
     <!-- Server Exported Functions -->

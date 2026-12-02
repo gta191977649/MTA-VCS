@@ -4,29 +4,30 @@ local running = false
 local period = 1000 / 30
 local frame, remainder, nextScan, lastWorld, drying = 0, 0, 0, nil, 0
 local nearby, projectiles, swimmers = {}, {}, {}
+local vehicleCount=0
 local bird, ship = {}, {}
 local function range(a,b) return a+(b-a)*math.random() end
 
-local function sameWorld(element)
-    return (getElementType(element)=="building" or getElementDimension(element)==-1 or getElementDimension(element)==getElementDimension(localPlayer))
-        and getElementInterior(element)==getCameraInterior()
+local function sameWorld(element,interior,dimension)
+    local elementDimension=getElementDimension(element)
+    return (elementDimension==-1 or elementDimension==dimension) and getElementInterior(element)==interior
 end
 
 local function clearScene()
     nearby, projectiles, swimmers, bird, ship = {}, {}, {}, {}, {}
-    nextScan, drying = 0, 0
+    nextScan, drying, vehicleCount = 0, 0, 0
 end
 
-local function collect(cx,cy,cz,now)
+local function collect(cx,cy,cz,now,interior,dimension)
     nearby={}
-    local dimension,interior=getElementDimension(localPlayer),getCameraInterior()
     for _,kind in ipairs({"vehicle","player","ped"}) do
         for _,element in ipairs(getElementsWithinRange(cx,cy,cz,90,kind,interior,dimension)) do
             if isElementStreamedIn(element) then nearby[#nearby+1]=element end
         end
+        if kind=="vehicle" then vehicleCount=#nearby end
     end
     for _,projectile in ipairs(getElementsByType("projectile")) do
-        if sameWorld(projectile) and not projectiles[projectile] then
+        if not projectiles[projectile] and sameWorld(projectile,interior,dimension) then
             local kind=getProjectileType(projectile)
             if kind==17 or kind==19 or kind==20 then
                 local x,y,z=getElementPosition(projectile)
@@ -38,9 +39,9 @@ local function collect(cx,cy,cz,now)
 end
 
 -- CProjectileInfo::Update 00181208 and AddParticlesAlongLine 001E8E70.
-local function updateProjectiles()
+local function updateProjectiles(interior,dimension)
     for projectile,p in pairs(projectiles) do
-        if not isElement(projectile) or not sameWorld(projectile) then
+        if not isElement(projectile) or not sameWorld(projectile,interior,dimension) then
             projectiles[projectile]=nil
         else
             local x,y,z=getElementPosition(projectile)
@@ -157,7 +158,7 @@ local function updateWeather(cx,cy,cz,tx,ty,rain,hour)
 end
 
 local function addFootParticles(left)
-    if not sameWorld(source) or isPedInVehicle(source) then return end
+    if not sameWorld(source,getCameraInterior(),getElementDimension(localPlayer)) or isPedInVehicle(source) then return end
     local x,y,z=getPedBonePosition(source,left and 44 or 54)
     if not x then return end
     local hit,hx,hy,hz,_,_,_,_,material=processLineOfSight(x,y,z+.4,x,y,z-.5,true,false,false,true,false,false,false,false,source)
@@ -204,14 +205,15 @@ local function update(delta)
     local interior,dimension=getCameraInterior(),getElementDimension(localPlayer)
     local world=dimension*256+interior
     if lastWorld~=world then clearScene() lastWorld=world end
-    if now>=nextScan then collect(cx,cy,cz,now) end
+    if now>=nextScan then collect(cx,cy,cz,now,interior,dimension) end
     remainder=remainder+math.min(delta,100)*getGameSpeed()
+    if remainder<period then return end
     local rain=math.max(0,getRainLevel() or 0)
     local hour,minute=getTime()
     while remainder>=period do
         frame=frame+1
         remainder=remainder-period
-        updateProjectiles()
+        updateProjectiles(interior,dimension)
         updateObjects(cx,cy,interior,dimension)
         if interior==0 and not (VCSWeather.data and VCSWeather.data.indoors) then
             updateWeather(cx,cy,cz,tx,ty,rain,hour)
@@ -220,9 +222,9 @@ local function update(delta)
                 AddParticle(44,557.029,-4,151.464,0,0,2.5,2,255,255,255,255,0,0,1)
             end
         end
-        for _,e in ipairs(nearby) do
-            if isElement(e) and isElementStreamedIn(e) and sameWorld(e) then
-                if getElementType(e)=="vehicle" then VehicleParticles.Update(e,frame,rain)
+        for index,e in ipairs(nearby) do
+            if isElement(e) and isElementStreamedIn(e) and sameWorld(e,interior,dimension) then
+                if index<=vehicleCount then VehicleParticles.Update(e,frame,rain)
                 else updateSwimmer(e,now) end
             end
         end

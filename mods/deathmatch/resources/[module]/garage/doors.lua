@@ -96,7 +96,7 @@ local function updateDoor(entry, now)
 end
 
 local function attachDoor(object)
-    if not isElement(object) or getElementType(object) ~= "object" then return end
+    if not isElement(object) or getElementType(object) ~= "building" then return end
     local entry = byModel[getElementID(object)]
     if not entry then return end
     if not garageInWorld(entry.config,object) then return end

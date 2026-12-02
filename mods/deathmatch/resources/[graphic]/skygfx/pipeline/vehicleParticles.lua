@@ -28,10 +28,14 @@ end
 
 local function profile(vehicle)
     local model=getElementModel(vehicle)
+    local p=profiles[vehicle]
+    if p and p.model==model and not p.checkOriginal then return p end
     local original=tonumber(getElementData(vehicle,"vcs_vehicle:originalModel",false)
         or getElementData(vehicle,"npchlc_traffic:originalModel",false))
-    local p=profiles[vehicle]
-    if p and p.model==model and p.original==original then return p end
+    if p and p.model==model and p.original==original then
+        p.checkOriginal=nil
+        return p
+    end
     local kind=getVehicleType(vehicle)
     local d=VehicleParticleDummies[original]
     local ex,ey,ez,lx,ly,lz,flags,electric
@@ -151,7 +155,7 @@ local function addWheelDirt(kind,frame,rain,x,y,z,vx,vy,speed,draw)
 end
 
 local function addWheels(vehicle,p,m,frame,rain,vx,vy,vz,speed,fwd)
-    local damage={getVehicleWheelStates(vehicle)}
+    local damage
     for i,name in pairs(p.wheels) do
         local state=getVehicleWheelFrictionState(vehicle,i-1)
         if (state==1 or math.abs(fwd)>5) and isVehicleWheelOnGround(vehicle,i-1) then
@@ -168,7 +172,10 @@ local function addWheels(vehicle,p,m,frame,rain,vx,vy,vz,speed,fwd)
                         end
                         AddParticle(66,x,y,gz+.25,0,0,0)
                     elseif state==2 or state==3 then AddParticle(66,x,y,gz+.25,0,0,0) end
-                    if damage[i]==1 and speed>.1 and kind=="disabled" then
+                    if speed>.1 and kind=="disabled" and not damage then
+                        damage={getVehicleWheelStates(vehicle)}
+                    end
+                    if damage and damage[i]==1 and kind=="disabled" then
                         local dot=vx*nx+vy*ny+vz*nz
                         local sign=i<=2 and -.05 or .05
                         local ax=(vx-dot*nx+sign*m[1][1])*.25
@@ -268,10 +275,21 @@ local function collision(other,impulse,_,x,y,z,nx,ny,nz)
                     r,g,b,255,random(-40,39),0,random(0,3))
     end
 end
+local function invalidateModel(key)
+    local p=profiles[source]
+    if p and (key==nil or key=="vcs_vehicle:originalModel" or key=="npchlc_traffic:originalModel") then
+        p.checkOriginal=true
+    end
+end
+
 function VehicleParticles.start()
+    addEventHandler("onClientElementDataChange",root,invalidateModel)
+    addEventHandler("onClientElementStreamIn",root,invalidateModel)
     addEventHandler("onClientVehicleCollision",root,collision)
 end
 function VehicleParticles.stop()
+    removeEventHandler("onClientElementDataChange",root,invalidateModel)
+    removeEventHandler("onClientElementStreamIn",root,invalidateModel)
     removeEventHandler("onClientVehicleCollision",root,collision)
     profiles=setmetatable({},{__mode="k"})
 end

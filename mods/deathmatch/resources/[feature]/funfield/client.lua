@@ -90,9 +90,8 @@ end
 
 local function findHub()
     if isElement(hub) then return true end
-    for _,object in ipairs(getElementsByType("object")) do
-        if getElementID(object)=="ferris_wheel" and getElementInterior(object)==0
-            and (getElementType(object)=="building" or getElementDimension(object)==-1 or getElementDimension(object)==getElementDimension(localPlayer)) then
+    for _,object in ipairs(getElementsWithinRange(Ferris.x,Ferris.y,Ferris.z,2,"building",0,getElementDimension(localPlayer))) do
+        if getElementID(object)=="ferris_wheel" then
             local x,y,z=getElementPosition(object)
             if (x-Ferris.x)^2+(y-Ferris.y)^2+(z-Ferris.z)^2<1 then
                 hub,hubMatrix,hubCollisions=object,getElementMatrix(object),getElementCollisionsEnabled(object)

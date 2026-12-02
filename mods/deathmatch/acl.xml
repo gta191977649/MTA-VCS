@@ -77,6 +77,10 @@
         <acl name="autoACL_ip2c"/>
         <object name="resource.ip2c"/>
     </group>
+    <group name="autoGroup_account">
+        <acl name="autoACL_account"/>
+        <object name="resource.account"/>
+    </group>
     <acl name="RunCode">
         <right name="function.loadstring" access="true"/>
         <right name="general.adminpanel" access="false"/>
@@ -1002,5 +1006,9 @@
     </acl>
     <acl name="autoACL_ip2c">
         <right name="function.fetchRemote" access="false" who="" pending="true" date=""/>
+    </acl>
+    <acl name="autoACL_account">
+        <right name="function.addAccount" access="false" who="" pending="true" date=""/>
+        <right name="function.setAccountPassword" access="false" who="" pending="true" date=""/>
     </acl>
 </acl>

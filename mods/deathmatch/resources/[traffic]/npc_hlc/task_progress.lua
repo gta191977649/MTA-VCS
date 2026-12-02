@@ -27,14 +27,15 @@ function getNPCTrafficCrossingPace(npc, task)
 end
 
 function getNPCControlElement(npc, task)
-    local vehicle = getPedOccupiedVehicle(npc)
     local name = task[1]
     if name == "driveRaceToPoint" or name == "driveToPos" or name == "driveTrafficToPoint" or name == "driveTrafficRail" or name == "driveTrafficPhysics"
         or name == "driveAlongLine" or name == "driveAroundBend" or name == "driveAtPed" or name == "drivePoliceBlock" or name == "stopVehicle" then
+        local vehicle = getPedOccupiedVehicle(npc)
         return vehicle and getVehicleOccupant(vehicle, 0) == npc and vehicle or false
     end
-    if name == "waitForGreenLight" and vehicle then
-        return getVehicleOccupant(vehicle, 0) == npc and vehicle or false
+    if name == "waitForGreenLight" then
+        local vehicle = getPedOccupiedVehicle(npc)
+        if vehicle then return getVehicleOccupant(vehicle, 0) == npc and vehicle or false end
     end
     return npc
 end
