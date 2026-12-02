@@ -63,9 +63,9 @@ local function polePosition(m, ahead, paired, exclude)
     local x,y,z = unpack(m[4])
     local fx,fy = x+m[2][1]*ahead,y+m[2][2]*ahead
     local best, bestDist, bestPole
-    for _,obj in ipairs(getElementsWithinRange(fx,fy,z,50,"object",0,getElementDimension(localPlayer))) do
+    for _,obj in ipairs(getElementsWithinRange(fx,fy,z,50,"building",0,getElementDimension(localPlayer))) do
         local bounds = poles[string.lower(getElementID(obj) or "")]
-        if bounds and obj ~= exclude and isElementStreamedIn(obj) then
+        if bounds and obj ~= exclude then
             local t = getElementMatrix(obj)
             local dist = (x-t[4][1])^2+(y-t[4][2])^2
             if t[3][3] > 0.9 and dist > 25 and (not bestDist or dist < bestDist) then
@@ -75,8 +75,7 @@ local function polePosition(m, ahead, paired, exclude)
                 local cz = t[4][3]+px*t[1][3]+py*t[2][3]+pz*t[3][3]
                 if paired then cz = cz-1-(pz-bounds[1]*0.5-1)*math.random()
                 else cz = cz-(pz-bounds[1])*0.5 end
-                -- The native world probe tests buildings. The pole is a
-                -- separate object, so exclude it from its own MTA ray.
+                -- Exclude the selected pole from its camera visibility ray.
                 if isLineOfSightClear(cx,cy,cz,x,y,z,true,false,false,true,false,false,false,obj) then
                     best,bestDist,bestPole = {cx,cy,cz},dist,obj
                 end

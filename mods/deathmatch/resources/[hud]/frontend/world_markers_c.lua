@@ -3,6 +3,8 @@ local meshes,styles,textures={},{},{}
 local materials={}
 local lighting
 local markers={}
+local hiddenState={visible=false}
+local tiltCos,tiltSin=math.cos(-0.34906587),math.sin(-0.34906587)
 local owner
 local coronaMaterial
 local arrowGlowMaterial
@@ -37,7 +39,7 @@ function setWorldMarker(element,definition)
     if definition==false then markers[element]=nil return true end
     if type(definition)~="table" or not styles[definition.style] then return false end
     local old=markers[element]
-    markers[element]={definition=definition,started=old and old.started or clock,
+    markers[element]={element=element,definition=definition,started=old and old.started or clock,
         ground=old and old.ground,groundX=old and old.groundX,groundY=old and old.groundY,
         groundZ=old and old.groundZ,angle=old and old.angle or 0}
     return true
@@ -76,20 +78,24 @@ local function drawMesh(mesh,x,y,z,scale,height,angle,color,target,native)
         local c,s=math.cos(angle),math.sin(angle)
         right,forward,up={c,s,0},{-s,c,0},{0,0,1}
     end
-    local transformed={}
+    -- MTA copies vertex values at submission. Reuse the indexed mesh for the next marker.
+    if not mesh.transformed then
+        mesh.transformed,mesh.triangles={},{}
+        for i,v in ipairs(mesh.vertices) do mesh.transformed[i]={0,0,0,0,v[4],v[5]} end
+        for i,index in ipairs(mesh.indices) do mesh.triangles[i]=mesh.transformed[index] end
+    end
+    local tilted=target and (native==1 or native==3)
     for i,v in ipairs(mesh.vertices) do
         local vx,vy,vz=v[1]*scale,v[2]*scale,v[3]*height
-        if target and (native==1 or native==3) then
-            local c,s=math.cos(-0.34906587),math.sin(-0.34906587)
-            vy,vz=c*vy-s*vz,s*vy+c*vz
+        if tilted then
+            vy,vz=tiltCos*vy-tiltSin*vz,tiltSin*vy+tiltCos*vz
         end
         -- SkyGfx supplies the recovered marker light and current VCS timecycle.
         local lr,lg,lb=1,1,1
         if v[10] and lighting then
             local nx,ny,nz=v[10],v[11],v[12]
-            if target and (native==1 or native==3) then
-                local c,s=math.cos(-0.34906587),math.sin(-0.34906587)
-                ny,nz=c*ny-s*nz,s*ny+c*nz
+            if tilted then
+                ny,nz=tiltCos*ny-tiltSin*nz,tiltSin*ny+tiltCos*nz
             end
             local wx=right[1]*nx+forward[1]*ny+up[1]*nz
             local wy=right[2]*nx+forward[2]*ny+up[2]*nz
@@ -100,14 +106,14 @@ local function drawMesh(mesh,x,y,z,scale,height,angle,color,target,native)
             lg=lighting.ambient[2]+lighting.directional[2]*diffuse
             lb=lighting.ambient[3]+lighting.directional[3]*diffuse
         end
-        transformed[i]={x+right[1]*vx+forward[1]*vy+up[1]*vz,
-            y+right[2]*vx+forward[2]*vy+up[2]*vz,z+right[3]*vx+forward[3]*vy+up[3]*vz,
-            tocolor(math.min(255,color[1]*(v[6] or 255)/255*lr),math.min(255,color[2]*(v[7] or 255)/255*lg),
-                math.min(255,color[3]*(v[8] or 255)/255*lb),color[4]*(v[9] or 255)/255),v[4],v[5]}
+        local vertex=mesh.transformed[i]
+        vertex[1]=x+right[1]*vx+forward[1]*vy+up[1]*vz
+        vertex[2]=y+right[2]*vx+forward[2]*vy+up[2]*vz
+        vertex[3]=z+right[3]*vx+forward[3]*vy+up[3]*vz
+        vertex[4]=tocolor(math.min(255,color[1]*(v[6] or 255)/255*lr),math.min(255,color[2]*(v[7] or 255)/255*lg),
+                math.min(255,color[3]*(v[8] or 255)/255*lb),color[4]*(v[9] or 255)/255)
     end
-    local vertices={}
-    for i,index in ipairs(mesh.indices) do vertices[i]=transformed[index] end
-    return dxDrawMaterialPrimitive3D("trianglelist",material,"postfx",unpack(vertices))
+    return dxDrawMaterialPrimitive3D("trianglelist",material,"postfx",unpack(mesh.triangles))
 end
 
 local function groundPosition(marker,x,y,z,size)
@@ -205,10 +211,9 @@ addEventHandler("onClientPreRender",root,function()
     local now=getTickCount()
     local dt=(now-lastTick)%4294967296
     lastTick=now
-    clock=clock+dt*getGameSpeed()
-    if owner and next(markers) and getResourceState(getResourceFromName("skygfx"))=="running" then
-        lighting=exports.skygfx:getVcsMarkerLighting()
-    end
+    dt=dt*getGameSpeed()
+    clock=clock+dt
+    if not next(markers) then return end
     local cx,cy,cz=getCameraMatrix()
     local px,py=getElementPosition(localPlayer)
     local dimension,interior=getElementDimension(localPlayer),getCameraInterior()
@@ -216,22 +221,28 @@ addEventHandler("onClientPreRender",root,function()
     for element,marker in pairs(markers) do
         if not isElement(element) then markers[element]=nil
         else
-            marker.render={visible=false}
-            if (marker.definition.dimensionIndependent or getElementDimension(element)==dimension) and getElementInterior(element)==interior then
-                local x,y=getElementPosition(element)
-                local distance=math.sqrt((x-px)^2+(y-py)^2)
-                if distance<150 or (marker.definition.style=="checkpoint" and distance<150+getMarkerSize(element)*10) then
-                    local listForType=marker.definition.style=="corona" and coronas or list
-                    listForType[#listForType+1]={element=element,marker=marker,distance=distance}
-                end
+            marker.render=hiddenState
+            local x,y=getElementPosition(element)
+            local squared=(x-px)^2+(y-py)^2
+            local definition=marker.definition
+            if (squared<150^2 or (definition.style=="checkpoint" and squared<(150+getMarkerSize(element)*10)^2))
+                and (definition.dimensionIndependent or getElementDimension(element)==dimension)
+                and getElementInterior(element)==interior then
+                marker.distanceSquared=squared
+                local candidates=definition.style=="corona" and coronas or list
+                candidates[#candidates+1]=marker
             end
         end
     end
+    if #list==0 and #coronas==0 then return end
+    if owner and getResourceState(getResourceFromName("skygfx"))=="running" then
+        lighting=exports.skygfx:getVcsMarkerLighting()
+    end
     for _,entries in ipairs({list,coronas}) do
-        table.sort(entries,function(a,b) return a.distance<b.distance end)
+        table.sort(entries,function(a,b) return a.distanceSquared<b.distanceSquared end)
         for i=math.min(32,#entries),1,-1 do
-            local entry=entries[i]
-            render(entry.marker,entry.element,entry.distance,dt*getGameSpeed(),cx,cy,cz)
+            local marker=entries[i]
+            render(marker,marker.element,math.sqrt(marker.distanceSquared),dt,cx,cy,cz)
         end
     end
 end)

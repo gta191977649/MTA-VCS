@@ -12,8 +12,12 @@ local hiddenPlacements = setmetatable({}, { __mode = "k" })
 local function updateExtendedObjectRange(element, entry, x, y, z, interior, dimension, farClip)
     local ex, ey, ez = getElementPosition(element)
     local distance = math.min(entry.distance, farClip) + (entry.resident and 100 or 50)
-    local resident = interior == getElementInterior(element) and (getElementType(element)=="building" or getElementDimension(element)==-1 or dimension == getElementDimension(element))
-        and (x-ex)^2 + (y-ey)^2 + (z-ez)^2 <= distance*distance
+    local resident = (x-ex)^2 + (y-ey)^2 + (z-ez)^2 <= distance*distance
+        and interior == getElementInterior(element)
+    if resident and not entry.building then
+        local elementDimension = getElementDimension(element)
+        resident = elementDimension == -1 or elementDimension == dimension
+    end
     if resident ~= entry.resident and setElementStreamable(element, not resident) then
         entry.resident = resident
     end
@@ -23,7 +27,7 @@ function registerExtendedObjectRange(element, distance, lowLOD)
     -- MTA's normal/low-LOD object streamers stop at 500/1700 m even when
     -- the model's render distance is longer.
     if distance <= (lowLOD and 1700 or 500) or not isElementStreamable(element) then return end
-    local entry = {distance = distance, resident = false}
+    local entry = {distance = distance, resident = false, building = getElementType(element) == "building"}
     extendedRangeObjects[element] = entry
     local x, y, z = getCameraMatrix()
     updateExtendedObjectRange(element, entry, x, y, z, getElementInterior(localPlayer),

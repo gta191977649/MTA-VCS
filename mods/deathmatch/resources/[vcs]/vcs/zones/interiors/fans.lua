@@ -40,7 +40,10 @@ end
 -- A streamed placement can acquire its map ID after the stream-in event.
 setTimer(function()
     if inHotel() then
-        for _,object in ipairs(getElementsByType("object",root,true)) do register(object) end
+        local x,y,z = getElementPosition(localPlayer)
+        for _,object in ipairs(getElementsWithinRange(x,y,z,150,"building",getElementInterior(localPlayer),getElementDimension(localPlayer))) do
+            register(object)
+        end
     end
 end,1000,0)
 addEventHandler("onClientElementStreamOut",root,function() active[source]=nil end)

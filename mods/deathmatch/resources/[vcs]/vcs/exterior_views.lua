@@ -1,7 +1,7 @@
 -- Share existing exterior placements with an active safehouse view.
 -- Stable interior IDs retain collision, ENEX, radio and spawning ownership.
 local CEntryExit = {visibleObjects={}}
-local active, nextScan = false, 0
+local active, nextScan, buildingRevision = false, 0, nil
 -- PS2 swap pairs: 1517->6456, 979->6458 and 5501->7085.
 -- The Compound retains its original opaque blinds.
 local views = {
@@ -15,7 +15,7 @@ local views = {
 }
 
 local function restore()
-    active = false
+    active, buildingRevision = false, nil
     for element,state in pairs(CEntryExit.visibleObjects) do
         if isElement(element) then
             setElementData(element,"eagle:exteriorView",false,false)
@@ -29,26 +29,23 @@ local function restore()
 end
 
 local function includeExterior()
-    local loader = getResourceFromName("eagleLoader")
-    local loaderRoot = loader and getResourceRootElement(loader)
-    if not loaderRoot then return end
-    for _,kind in ipairs({"object","building"}) do
-        for _,element in ipairs(getElementsByType(kind,loaderRoot)) do
-            if getElementInterior(element)==0 and getElementDimension(element)==-1
-                and not CEntryExit.visibleObjects[element] then
-                local id = getElementID(element) or ""
-                CEntryExit.visibleObjects[element] = {
-                    interior=0, collisions=getElementCollisionsEnabled(element),
-                    hidden=active.shells[id] or active.shells[id:gsub("_lod_detail$","")],
-                }
-                -- Exterior collisions are already disabled by eagleLoader when
-                -- leaving area 0. Recover their desired state when restoring by
-                -- letting its normal interior-change handler run after us.
-                setElementData(element,"eagle:exteriorView",true,false)
-                setElementInterior(element,active.interior)
-                setElementCollisionsEnabled(element,false)
-                if CEntryExit.visibleObjects[element].hidden then exports.eagleLoader:setPlacementHidden(element,true) end
-            end
+    local buildings, revision = exports.eagleLoader:getExteriorBuildings(buildingRevision)
+    buildingRevision = revision
+    if not buildings then return end
+    for _,element in ipairs(buildings) do
+        if not CEntryExit.visibleObjects[element] then
+            local id = getElementID(element) or ""
+            CEntryExit.visibleObjects[element] = {
+                interior=0, collisions=getElementCollisionsEnabled(element),
+                hidden=active.shells[id] or active.shells[id:gsub("_lod_detail$","")],
+            }
+            -- Exterior collisions are already disabled by eagleLoader when
+            -- leaving area 0. Recover their desired state when restoring by
+            -- letting its normal interior-change handler run after us.
+            setElementData(element,"eagle:exteriorView",true,false)
+            setElementInterior(element,active.interior)
+            setElementCollisionsEnabled(element,false)
+            if CEntryExit.visibleObjects[element].hidden then exports.eagleLoader:setPlacementHidden(element,true) end
         end
     end
 end

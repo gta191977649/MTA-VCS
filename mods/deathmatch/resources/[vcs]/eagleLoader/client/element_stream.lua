@@ -44,6 +44,34 @@ local retainSimulatedObjectModelGroup
 local objectDamageStates = setmetatable({}, { __mode = "k" })
 local placementCollisions = setmetatable({}, { __mode = "k" })
 
+local worldBuildings = setmetatable({}, { __mode = "k" })
+
+local worldBuildingRevision = 0
+
+local function bindWorldBuilding(element)
+    worldBuildings[element] = true
+    worldBuildingRevision = worldBuildingRevision + 1
+    local dimension = getElementDimension(localPlayer)
+    if getElementDimension(element) ~= dimension then setElementDimension(element, dimension) end
+end
+
+addEventHandler("onClientElementDimensionChange", localPlayer, function(_, dimension)
+    for element in pairs(worldBuildings) do
+        if isElement(element) then setElementDimension(element, dimension) end
+    end
+end)
+
+function getExteriorBuildings(previousRevision)
+    if previousRevision == worldBuildingRevision then return false, worldBuildingRevision end
+    local buildings = {}
+    for element in pairs(worldBuildings) do
+        if isElement(element) and getElementInterior(element) == 0 then
+            buildings[#buildings + 1] = element
+        end
+    end
+    return buildings, worldBuildingRevision
+end
+
 function getPlacementCollisionsEnabled(element)
     local enabled=placementCollisions[element]
     if enabled~=nil then return enabled end
@@ -51,7 +79,7 @@ function getPlacementCollisionsEnabled(element)
 end
 
 function setPlacementCollisionsEnabled(element,enabled)
-    if getElementType(element)=="object" and getElementDimension(element)==-1 then
+    if worldBuildings[element] or (getElementType(element)=="object" and getElementDimension(element)==-1) then
         placementCollisions[element]=enabled
         local interior=getElementData(element,"eagle:exteriorView",false) and 0 or getElementInterior(element)
         enabled=enabled and interior==getElementInterior(localPlayer)
@@ -134,11 +162,11 @@ function applyPlacementOverrides(element, overrides)
         end
     end
 
-    if overrides.frozen ~= nil then
+    if overrides.frozen ~= nil and getElementType(element) == "object" then
         applyOverride("frozen", setElementFrozen, element, overrides.frozen)
     end
 
-    if overrides.simulated == true
+    if overrides.simulated == true and getElementType(element) == "object"
         and overrides.frozen ~= true
         and not physicsInitializedObjects[element]
     then
@@ -158,7 +186,7 @@ function applyPlacementOverrides(element, overrides)
         applyOverride("respawn", toggleObjectRespawn, element, overrides.respawn)
     end
 
-    if overrides.streamable ~= nil then
+    if overrides.streamable ~= nil and getElementType(element) == "object" then
         applyOverride("streamable", setElementStreamable, element, overrides.streamable)
     end
 
@@ -488,11 +516,13 @@ function setElementStream(element, newModel, _streamNew, _initial, lodParent, un
         end
 
         if not finalModelAlreadySet then
-            retainSimulatedObjectModelGroup(
-                cachedModel,
-                placementOverrides[element],
-                eagleElementOwners[element]
-            )
+            if getElementType(element) == "object" then
+                retainSimulatedObjectModelGroup(
+                    cachedModel,
+                    placementOverrides[element],
+                    eagleElementOwners[element]
+                )
+            end
             setElementModel(element, cachedModel)
         end
 
@@ -542,11 +572,13 @@ function setElementStream(element, newModel, _streamNew, _initial, lodParent, un
         local model = defaultIDs[id] or tonumber(id)
         if model then
             if not finalModelAlreadySet then
-                retainSimulatedObjectModelGroup(
-                    model,
-                    placementOverrides[element],
-                    eagleElementOwners[element]
-                )
+                if getElementType(element) == "object" then
+                    retainSimulatedObjectModelGroup(
+                        model,
+                        placementOverrides[element],
+                        eagleElementOwners[element]
+                    )
+                end
                 setElementModel(element, model)
             end
             setElementID(element, id)
@@ -586,15 +618,12 @@ function setupSelfLOD(element, type)
     local x, y, z    = getElementPosition(element)
     local xr, yr, zr = getElementRotation(element)
 
-    -- match streamElement logic: only use createBuilding when:
-    -- type == 'building' AND within valid bounds AND NOT forceObject
-    local validBuilding = (x > -3000 and x < 3000 and y > -3000 and y < 3000)
-    local isBuilding = ((type == 'building') and validBuilding and (not forceObject))
-
+    local isBuilding = type == "building"
     local createFun = isBuilding and createBuilding or createObject
 
-    local build = createFun(1337, x, y, z, xr, yr, zr,isBuilding and (getElementInterior(element) or 0) or true)
+    local build = createFun(1337, x, y, z, xr, yr, zr,isBuilding and 0 or true)
 
+    if worldBuildings[element] then bindWorldBuilding(build) end
     -- keep LOD in same interior/dimension as the source element
     setElementInterior(build, getElementInterior(element) or 0)
     if getElementType(build)~="building" then setElementDimension(build, getPlacementDimension(element) or 0) end
@@ -627,6 +656,7 @@ end
 
 function setupProperties(element, property, setting)
     if property then
+        if property == "no_stream" and getElementType(element) == "building" then return end
         local propertyFun =
             (property == "collisions_disabled" and setPlacementCollisionsEnabled) or
             (property == "disable_collisions" and setPlacementCollisionsEnabled) or
@@ -641,8 +671,7 @@ end
 -- Element Creation
 -- =========================
 
--- Buildings are only valid inside the SA world bounds; outside this range
--- (and when forceObject is set) the element is created as a regular object.
+-- Other imported maps can promote eligible objects inside the native world bounds.
 local WORLD_LIMIT = 3000
 
 -- A model without a physical-properties group is instantiated as a static
@@ -789,11 +818,9 @@ function streamElement(
             or overrides.objectProperties ~= nil
             or overrides.breakable ~= nil
             or overrides.respawn ~= nil)
-    -- The deployed client removes native building instances outside dimension 0.
-    -- Global map placements must use the object's supported dimension -1 path.
-    local isBuilding = dimension ~= -1 and inWorldBounds and not forceObject and not requiresObjectPhysics
-        and (dimension == 0 or dimension == -1)
-        and (elementType == 'building' or (preferStaticBuildings and preferBuilding))
+    local worldBuilding = ownerResource == "vcs" and mapType ~= nil
+    local isBuilding = worldBuilding or (dimension == 0 and inWorldBounds and not forceObject
+        and not requiresObjectPhysics and (elementType == 'building' or (preferStaticBuildings and preferBuilding)))
     local resolvedModel = getResourceModelID(ownerResource, id)
         or defaultIDs[id]
         or tonumber(id)
@@ -802,11 +829,15 @@ function streamElement(
 
     local element
     if isBuilding then
-        -- createBuilding can throw when the building pool is exhausted. A
-        -- regular object is a safe fallback and preserves map availability.
-        local ok, building = pcall(createBuilding, initialModel, x, y, z, xr, yr, zr, interior)
+        -- Start in area zero so setElementInterior updates both the native
+        -- instance and the MTA element used by interior queries.
+        local ok, building = pcall(createBuilding, initialModel, x, y, z, xr, yr, zr, 0)
         element = ok and building or nil
-
+        if worldBuilding and not element then
+            outputDebugString(string.format("Eagle: createBuilding failed for %s (model %s) at %.2f %.2f %.2f: %s",
+                tostring(id), tostring(initialModel), x, y, z, tostring(building)), 1)
+            return
+        end
     end
     if not element then
         isBuilding = false
@@ -834,11 +865,9 @@ function streamElement(
         return
     end
 
-    -- The building placement already has its interior and dimension.
-    if not isBuilding then
-        if interior ~= 0 then setElementInterior(element, interior) end
-        if dimension ~= 0 then setElementDimension(element, dimension) end
-    end
+    if interior ~= 0 then setElementInterior(element, interior) end
+    if worldBuilding then bindWorldBuilding(element)
+    elseif not isBuilding and dimension ~= 0 then setElementDimension(element, dimension) end
     if isLowLODElement then
         setPlacementCollisionsEnabled(element, false)
         eagleLowLODElements[element] = true

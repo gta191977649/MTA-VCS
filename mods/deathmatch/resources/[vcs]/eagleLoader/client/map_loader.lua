@@ -298,15 +298,14 @@ local function canPromoteStaticObject(element, overrides, resourceName)
 end
 
 local function ensureBuildingPoolCapacity(elementList, resourceName)
-    if resourceName=="vcs" then return end -- Global placements use dimension -1 objects.
     if not (engineGetPoolCapacity and engineSetPoolCapacity) then
         return
     end
 
     local requested = 0
     for _, element in ipairs(elementList or {}) do
-        if (element.type == "building"
-            or (((tonumber(element.dimension) or 0) == 0 or resourceName=="vcs" or tonumber(element.dimension)==-1) and preferStaticBuildings
+        if (resourceName == "vcs" or element.type == "building"
+            or (((tonumber(element.dimension) or 0) == 0 or tonumber(element.dimension)==-1) and preferStaticBuildings
                 and element.type == "object"
                 and not isTrueAttribute(element.lowLOD)
                 and not isTrueAttribute(element.dynamic)
@@ -334,7 +333,7 @@ local function ensureBuildingPoolCapacity(elementList, resourceName)
         local ok, result = pcall(engineSetPoolCapacity, "building", target)
         if not ok or result == false then
             outputDebugString2(string.format(
-                "Could not grow the building pool from %d to %d; static placements will fall back to objects.",
+                "Could not grow the building pool from %d to %d.",
                 currentCapacity, target
             ), 2)
         else
@@ -377,7 +376,7 @@ function streamMapElements(resourceName, elementList,offX,offY,offZ, initializeI
                 local runtimeInterior,runtimeDimension=element.interior,element.dimension
                 if resourceName=="vcs" then
                     runtimeInterior=assert(exports.vcs:resolveInteriorScope(runtimeInterior,runtimeDimension),"Unregistered VCS map scope")
-                    runtimeDimension=-1
+                    runtimeDimension=0 -- bindWorldBuilding applies the local player dimension.
                 end
                 local newElement = streamElement(
                     element.id,
@@ -390,7 +389,7 @@ function streamMapElements(resourceName, elementList,offX,offY,offZ, initializeI
                     element.uniqueID,
                     not initializeImmediately,
                     isLowLODElement,
-                    canPromoteStaticObject(element, overrides, resourceName),
+                    resourceName ~= "vcs" and canPromoteStaticObject(element, overrides, resourceName),
                     resourceName,
                     element.type,
                     overrides
@@ -515,21 +514,23 @@ function onResourceStartTimer(resourceThatStarted)
 
 
     local lowLODObjects = {}
-    for _, placement in ipairs(elementList) do
-        if (placement.type == "object" or forceObject)
-            and (isTrueAttribute(placement.lowLOD) or resourceLODIDs[placement.id]) then
-            lowLODObjects[placement.id] = true
+    if resourceName ~= "vcs" then
+        for _, placement in ipairs(elementList) do
+            if (placement.type == "object" or forceObject)
+                and (isTrueAttribute(placement.lowLOD) or resourceLODIDs[placement.id]) then
+                lowLODObjects[placement.id] = true
+            end
         end
-    end
-    -- GTA stores draw distance on the model, not the placement. When one
-    -- copy uses the low-LOD object distance multiplier, every pair sharing
-    -- that target model must use the same object path. MTA also requires
-    -- both ends of a native LOD link to have the same element type.
-    for _, placement in ipairs(elementList) do
-        local target = placement.lodParent or placement.id
-        if placement.uniqueID and lowLODObjects[target] then
-            placement.type = "object"
-            placement.forceObject = "true"
+        -- GTA stores draw distance on the model, not the placement. When one
+        -- copy uses the low-LOD object distance multiplier, every pair sharing
+        -- that target model must use the same object path. MTA also requires
+        -- both ends of a native LOD link to have the same element type.
+        for _, placement in ipairs(elementList) do
+            local target = placement.lodParent or placement.id
+            if placement.uniqueID and lowLODObjects[target] then
+                placement.type = "object"
+                placement.forceObject = "true"
+            end
         end
     end
 
