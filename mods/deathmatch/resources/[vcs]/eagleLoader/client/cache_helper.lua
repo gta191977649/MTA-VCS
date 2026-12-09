@@ -3,6 +3,17 @@
 -- ========================================
 globalCache = {}
 mapStockModelIDs = {}
+-- The original SA street furniture carries the Vice City light effects and
+-- native collision behaviour. Baked map variants share the same physical pole.
+local streetLightModels = {
+    mtraffic1=1283, mtraffic2=1284, lamppost1=1297, lamppost2=1290, lamppost3=1226,
+    mlamppost=1294, streetlamp1=1232, streetlamp2=1231, bollardlight=1215, doublestreetlght1=1295,
+}
+
+function getStreetLightModel(id)
+    if type(id) == "string" then return streetLightModels[(id:gsub("_%x%x%x%x%x$", ""))] end
+end
+
 idCache     = {}
 resourceIDCache = {}
 reverseID   = {}
@@ -114,6 +125,10 @@ end
 -- Model ID Request (unique per logical key)
 -- ========================================
 function getResourceModelID(resourceName, modelID)
+    if resourceName == "vcs" then
+        local streetLight = getStreetLightModel(modelID)
+        if streetLight then return streetLight end
+    end
     if resourceName then
         return resourceIDCache[resourceName] and resourceIDCache[resourceName][modelID]
     end

@@ -304,7 +304,9 @@ local function ensureBuildingPoolCapacity(elementList, resourceName)
 
     local requested = 0
     for _, element in ipairs(elementList or {}) do
-        if (resourceName == "vcs" or element.type == "building"
+        if resourceName == "vcs" then
+            if not getStreetLightModel(element.id) then requested = requested + 1 end
+        elseif (element.type == "building"
             or (((tonumber(element.dimension) or 0) == 0 or tonumber(element.dimension)==-1) and preferStaticBuildings
                 and element.type == "object"
                 and not isTrueAttribute(element.lowLOD)
@@ -376,7 +378,7 @@ function streamMapElements(resourceName, elementList,offX,offY,offZ, initializeI
                 local runtimeInterior,runtimeDimension=element.interior,element.dimension
                 if resourceName=="vcs" then
                     runtimeInterior=assert(exports.vcs:resolveInteriorScope(runtimeInterior,runtimeDimension),"Unregistered VCS map scope")
-                    runtimeDimension=0 -- bindWorldBuilding applies the local player dimension.
+                    runtimeDimension=0 -- bindWorldPlacement applies the local player dimension.
                 end
                 local newElement = streamElement(
                     element.id,
@@ -544,7 +546,7 @@ function onResourceStartTimer(resourceThatStarted)
             return
         end
         for _, v in ipairs(definitions) do
-            if not (resourceLODIDs[v.id] and highDefLODs) then
+            if not (resourceName == "vcs" and getStreetLightModel(v.id)) and not (resourceLODIDs[v.id] and highDefLODs) then
                 v.eagleLowLODObject = lowLODObjects[v.id]
                 table.insert(definitionList, v)
             end
@@ -564,7 +566,8 @@ function onResourceStartTimer(resourceThatStarted)
     mapStockModelIDs[resourceName] = {}
     for _, placement in ipairs(elementList) do
         if not customIDs[placement.id] then
-            local stockID = defaultIDs[placement.id] or tonumber(placement.id)
+            local stockID = (resourceName == "vcs" and getStreetLightModel(placement.id))
+                or defaultIDs[placement.id] or tonumber(placement.id)
             if isSAModelID(stockID) then
                 mapStockModelIDs[resourceName][stockID] = true
             end

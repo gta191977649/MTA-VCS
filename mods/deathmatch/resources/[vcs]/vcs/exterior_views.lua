@@ -14,38 +14,34 @@ local views = {
     }},
 }
 
+local scanX, scanY
+
 local function restore()
     active, buildingRevision = false, nil
-    for element,state in pairs(CEntryExit.visibleObjects) do
-        if isElement(element) then
-            setElementData(element,"eagle:exteriorView",false,false)
-            setElementInterior(element,state.interior)
-            if state.hidden then exports.eagleLoader:setPlacementHidden(element,false) end
-            -- The loader already restored room ownership on interior changes.
-            setElementCollisionsEnabled(element,state.collisions and getElementInterior(localPlayer)==state.interior)
-        end
+    scanX, scanY = nil, nil
+    for element in pairs(CEntryExit.visibleObjects) do
+        if isElement(element) then setElementInterior(element, 0) end
     end
     CEntryExit.visibleObjects = {}
 end
 
 local function includeExterior()
-    local buildings, revision = exports.eagleLoader:getExteriorBuildings(buildingRevision)
+    local x, y = getCameraMatrix()
+    if not scanX or (x - scanX)^2 + (y - scanY)^2 > 100^2 then
+        scanX, scanY, buildingRevision = x, y, nil
+    end
+    local buildings, revision = exports.eagleLoader:getExteriorPlacements(buildingRevision, false, scanX, scanY)
     buildingRevision = revision
     if not buildings then return end
     for _,element in ipairs(buildings) do
-        if not CEntryExit.visibleObjects[element] then
-            local id = getElementID(element) or ""
-            CEntryExit.visibleObjects[element] = {
-                interior=0, collisions=getElementCollisionsEnabled(element),
-                hidden=active.shells[id] or active.shells[id:gsub("_lod_detail$","")],
-            }
-            -- Exterior collisions are already disabled by eagleLoader when
-            -- leaving area 0. Recover their desired state when restoring by
-            -- letting its normal interior-change handler run after us.
-            setElementData(element,"eagle:exteriorView",true,false)
+        local id = getElementID(element) or ""
+        -- A native building's facade can still draw at alpha zero. Leave both
+        -- the shell and its LOD in the exterior while sharing the street.
+        if not active.shells[id] and not active.shells[id:gsub("_lod_detail$","")]
+            and not CEntryExit.visibleObjects[element] then
+            CEntryExit.visibleObjects[element] = true
             setElementInterior(element,active.interior)
             setElementCollisionsEnabled(element,false)
-            if CEntryExit.visibleObjects[element].hidden then exports.eagleLoader:setPlacementHidden(element,true) end
         end
     end
 end
@@ -54,12 +50,11 @@ addEventHandler("onClientElementStreamIn",root,function()
     local state = CEntryExit.visibleObjects[source]
     if state then
         setElementCollisionsEnabled(source,false)
-        if state.hidden then exports.eagleLoader:setPlacementHidden(source,true) end
     end
 end,true,"low-100")
 
 local function update()
-    local interior = getElementInterior(localPlayer)
+    local interior = getCameraInterior()
     local view
     for _,candidate in ipairs(views) do
         if interior==getInteriorId(candidate.alias) then view=candidate break end

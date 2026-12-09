@@ -71,7 +71,8 @@ function setGameplayUiVisible(visible)
 end
 
 function isGameplayUiVisible()
-    return Hud.baseUiVisible() and not (Hud.cinematicActive and Hud.cinematicActive())
+    return Hud.baseUiVisible() and not (Hud.movieMenuActive and Hud.movieMenuActive())
+        and not (Hud.cinematicActive and Hud.cinematicActive())
         and not (Hud.racePreviewActive and Hud.racePreviewActive())
 end
 
@@ -301,8 +302,11 @@ addEventHandler("onClientRender", root, function()
     local now = getTickCount()
     local cinematic=Hud.cinematicActive and Hud.cinematicActive()
     local preview=Hud.racePreviewActive and Hud.racePreviewActive()
+    local tv = Hud.movieMenuActive and Hud.movieMenuActive()
+    local caption = messages.caption
     for _, render in ipairs(renderers) do
-        if render.channel=="help" or (not cinematic and
+        local sceneCaption = cinematic and render.channel=="caption" and caption and Hud.isCinematicOwner(caption.owner)
+        if render.channel=="help" or sceneCaption or (tv and render.channel=="movieMenu") or (not tv and not cinematic and
             (not preview or render.channel=="racePreview" or render.channel=="caption")) then
             render.draw(screen, now)
         end

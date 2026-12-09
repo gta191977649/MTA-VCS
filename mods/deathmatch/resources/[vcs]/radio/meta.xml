@@ -3,6 +3,8 @@
     <export function="isRadioStation" type="server" />
     <export function="getRadioStations" type="client" />
     <export function="tuneRadioReceiver" type="client" />
+    <export function="tunePortableRadio" type="client" />
+    <export function="getRadioReceiverStatus" type="client" />
     <export function="stopRadioReceiver" type="client" />
 	<script src="radio_pack.lua" type="client"/>
 	<script src="radio.lua" type="client"/>

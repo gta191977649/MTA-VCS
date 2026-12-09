@@ -5,7 +5,6 @@ local RESPAWN_DELAY = 60000
 local IDLE_RESPAWN_DELAY = 300000
 local parkedSpaces = setmetatable({}, {__mode = "k"})
 local pending = {}
-local resting = setmetatable({}, {__mode = "k"})
 local generation = 0
 local function occupied(vehicle)
     for _, ped in pairs(getVehicleOccupants(vehicle)) do
@@ -17,14 +16,13 @@ end
 local function Setup(vehicle, space)
     generation = generation + 1
     pending[vehicle] = {space = space, generation = generation}
-    resting[vehicle] = nil
     setElementFrozen(vehicle, true)
     setElementAlpha(vehicle, 0)
-    setElementData(vehicle, "placement:parking", {space.x, space.y, space.z, generation}, "broadcast", "deny")
+    setElementData(vehicle, "placement:parking", {space.x, space.y, space.z, generation, space.angle}, "broadcast", "deny")
 end
 
 addEvent("placement:placeOnRoad", true)
-addEventHandler("placement:placeOnRoad", resourceRoot, function(vehicle, serial, ground, clearance)
+addEventHandler("placement:placeOnRoad", resourceRoot, function(vehicle, serial, ground, clearance, pitch, roll)
     local entry = pending[vehicle]
     if not client or not entry or serial ~= entry.generation or not isElement(vehicle) then return end
     local space = entry.space
@@ -34,40 +32,21 @@ addEventHandler("placement:placeOnRoad", resourceRoot, function(vehicle, serial,
         or occupied(vehicle) then return end
     local px, py, pz = getElementPosition(client)
     if getDistanceBetweenPoints3D(px, py, pz, space.x, space.y, space.z) > 120 then return end
+    if type(pitch) ~= "number" or not (math.abs(pitch) <= 45)
+        or type(roll) ~= "number" or not (math.abs(roll) <= 45) then return end
     local z = ground + clearance + 0.02
     pending[vehicle] = nil
     setElementPosition(vehicle, space.x, space.y, z)
-    setElementRotation(vehicle, 0, 0, space.angle)
+    setElementRotation(vehicle, pitch, roll, space.angle, "ZXY")
     setElementVelocity(vehicle, 0, 0, 0)
     setElementAngularVelocity(vehicle, 0, 0, 0)
-    setVehicleRespawnPosition(vehicle, space.x, space.y, z, 0, 0, space.angle)
+    setVehicleRespawnPosition(vehicle, space.x, space.y, z, pitch, roll, space.angle)
     setElementData(vehicle, "placement:parking", false, "broadcast", "deny")
+    setElementSyncer(vehicle, client, false)
+    setElementFrozen(vehicle, false)
     setElementAlpha(vehicle, 255)
-    -- Keep unused parked hulls at the measured contact height. In particular,
-    -- a helicopter's native suspension can otherwise lift converted skids.
-    local boat = getVehicleType(vehicle) == "Boat"
-    resting[vehicle] = not boat or nil
-    setElementFrozen(vehicle, not boat)
+    triggerClientEvent(client, "placement:onVehiclePlaced", resourceRoot, vehicle, space.x, space.y, z)
 end)
-
-local function releaseVehicle()
-    if resting[source] then
-        resting[source] = nil
-        setElementFrozen(source, false)
-    end
-end
-addEventHandler("onVehicleStartEnter", root, releaseVehicle)
-addEventHandler("onVehicleEnter", root, releaseVehicle)
-addEventHandler("onVehicleDamage", root, releaseVehicle)
--- Warp/seat-transfer APIs can bypass the normal entry events.
-setTimer(function()
-    for vehicle in pairs(resting) do
-        if isElement(vehicle) and occupied(vehicle) then
-            resting[vehicle] = nil
-            setElementFrozen(vehicle, false)
-        end
-    end
-end, 500, 0)
 
 addEventHandler("onElementDestroy", root, function() pending[source] = nil end)
 

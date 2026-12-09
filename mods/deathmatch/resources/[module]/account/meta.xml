@@ -5,6 +5,8 @@
     <include resource="samp" />
     <script src="server.lua" type="server" />
     <script src="client.lua" type="client" />
+    <export function="recordPhoneScore" type="server" />
+    <export function="getPhoneScores" type="server" />
     <aclrequest>
         <right name="function.addAccount" access="true" />
         <right name="function.setAccountPassword" access="true" />

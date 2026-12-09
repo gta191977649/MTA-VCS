@@ -39,6 +39,12 @@ end)
 -- VCSPC CHud::Draw uses one right-edge anchor and a shared safe zone.
 local hudOffsetX, hudOffsetY = -8 * 2.30, -8 * 0.9
 local weaponLeft, weaponWidth = 104, 76
+
+function getWeaponHudRight(width, height)
+    local sx = getVcsHudViewport(width, height)
+    -- The right edge of the opaque weapon frame is at U=46 in the 64px atlas.
+    return math.floor(width - (weaponLeft + hudOffsetX - weaponWidth * 46 / 64) * sx + 0.5)
+end
 local white = tocolor(255, 255, 255)
 -- VCSPC PrintStaminaBar uses RGB (0, 30, 117), with half intensity for the empty portion.
 -- The original cyan sprite already contains (9, 255, 250), so compensate for its blue channel.
@@ -46,6 +52,7 @@ local oxygenFill, oxygenEmpty = tocolor(0, 30, 119), tocolor(0, 15, 59)
 
 function getVcsPlayerHudVisible()
     return visible and not (Hud.cinematicActive and Hud.cinematicActive())
+        and not (Hud.movieMenuActive and Hud.movieMenuActive())
 end
 
 function setVcsPlayerHudVisible(value)

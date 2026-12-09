@@ -2,6 +2,7 @@
 local CPopulation = {actors={}, paths={}}
 local directory = "zones/standing_vice_point/"
 local sceneInterior, sceneDimension, started
+local nextPath, nextSlot
 local vehicles = {{171,445,.802},{175,429,.704},{203,467,.716},{211,405,.802}}
 local pedestrians = {16,18,20,24,27,34}
 local owned = {}
@@ -49,42 +50,41 @@ function CPopulation.Initialise()
     sceneInterior = getInteriorId("VC_STANDING_VICE_POINT")
     sceneDimension = getElementDimension(localPlayer)
     started = getTickCount()
-    for pathIndex, path in ipairs(CPopulation.paths) do
-        local count = path.kind == "vehicle" and 4 or 6
-        for slot=1,count do
-            local p = path.points[1]
-            local element, height, speed
-            if path.kind == "vehicle" then
-                local model = vehicles[(slot+pathIndex-2)%#vehicles+1]
-                height, speed = model[3], 9 + slot*.65
-                element = createVehicle(model[2],p[1],p[2],p[3]+height)
-                if element then
-                    setElementData(element,"npchlc_traffic:modelProvider","vcs_model",false)
-                    setElementData(element,"npchlc_traffic:originalModel",model[1],false)
-                    setVehicleLocked(element,true)
-                    setVehicleEngineState(element,false)
-                    setVehicleDamageProof(element,true)
-                    setVehicleColor(element, 35+slot*22, 30+pathIndex*30, 40+slot*15)
-                end
-            else
-                height, speed = 1.0, .85 + slot*.065
-                element = createPed(7,p[1],p[2],p[3]+height)
-                if element then
-                    setElementData(element,"npchlc_traffic:modelProvider","vcs_model",false)
-                    setElementData(element,"npchlc_traffic:originalModel",pedestrians[slot],false)
-                    setPedVoice(element,"PED_TYPE_DISABLED")
-                    setPedAnimation(element,"ped","WALK_civi",-1,true,false,false,false)
-                end
-            end
-            if element then
-                place(element)
-                CPopulation.actors[#CPopulation.actors+1] = {
-                    element=element, path=path, height=height, speed=speed,
-                    offset=(slot-.5)/count*path.length,
-                    reverse=path.kind=="ped" and slot%2==0,
-                }
-            end
+    nextPath, nextSlot = 1, 1
+end
+
+local function addWindowActor(path, pathIndex, slot, count)
+    local p = path.points[1]
+    local element, height, speed
+    if path.kind == "vehicle" then
+        local model = vehicles[(slot+pathIndex-2)%#vehicles+1]
+        height, speed = model[3], 9 + slot*.65
+        element = createVehicle(model[2],p[1],p[2],p[3]+height)
+        if element then
+            setElementData(element,"npchlc_traffic:modelProvider","vcs_model",false)
+            setElementData(element,"npchlc_traffic:originalModel",model[1],false)
+            setVehicleLocked(element,true)
+            setVehicleEngineState(element,false)
+            setVehicleDamageProof(element,true)
+            setVehicleColor(element, 35+slot*22, 30+pathIndex*30, 40+slot*15)
         end
+    else
+        height, speed = 1.0, .85 + slot*.065
+        element = createPed(7,p[1],p[2],p[3]+height)
+        if element then
+            setElementData(element,"npchlc_traffic:modelProvider","vcs_model",false)
+            setElementData(element,"npchlc_traffic:originalModel",pedestrians[slot],false)
+            setPedVoice(element,"PED_TYPE_DISABLED")
+            setPedAnimation(element,"ped","WALK_civi",-1,true,false,false,false)
+        end
+    end
+    if element then
+        place(element)
+        CPopulation.actors[#CPopulation.actors+1] = {
+            element=element, path=path, height=height, speed=speed,
+            offset=(slot-.5)/count*path.length,
+            reverse=path.kind=="ped" and slot%2==0,
+        }
     end
 end
 
@@ -107,9 +107,23 @@ function CPopulation.Update()
         if started then CPopulation.Shutdown() end
         return
     end
-    if started and sceneDimension ~= getElementDimension(localPlayer) then CPopulation.Shutdown() end
+    if started and sceneDimension ~= getElementDimension(localPlayer) then
+        sceneDimension = getElementDimension(localPlayer)
+        for _,actor in ipairs(CPopulation.actors) do setElementDimension(actor.element,sceneDimension) end
+    end
     if not started then CPopulation.Initialise() end
     if not started then return end
+    -- Model creation may stream on the first visit. Fill the original paths
+    -- over several frames while the room fades in.
+    local frameStart = getTickCount()
+    while CPopulation.paths[nextPath] do
+        local path = CPopulation.paths[nextPath]
+        local count = path.kind == "vehicle" and 4 or 6
+        addWindowActor(path, nextPath, nextSlot, count)
+        nextSlot = nextSlot + 1
+        if nextSlot > count then nextPath, nextSlot = nextPath + 1, 1 end
+        if getTickCount() - frameStart >= 2 then break end
+    end
     local elapsed = (getTickCount()-started)/1000
     local hour = getTime()
     for _, actor in ipairs(CPopulation.actors) do

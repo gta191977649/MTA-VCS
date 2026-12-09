@@ -14,6 +14,8 @@
 | Aircraft rendering and pause | `00394620` installs the render callbacks for each model detail level. `0036EBF8` sets distance thresholds of 60 and 150, scaled by the camera LOD factor. `003D9320` implements the global aircraft switch for SCM opcode `0534`. |
 | Distant aircraft model | `0022D418` compares the squared horizontal distance from the forward route sample to the camera against 90000. `0022F344` reads vehicle model info field `+0x270`. In the US GAME.DTZ, this field on model 280 points to 319, with name hash `6BAD856E` (`airtrain_vlo`) and base draw distance 2000. Its streaming record at `+0x53B5F8` has sector −1 and length 0. The port uses model 280's own `chassis_vlo` for this branch. Disc geometry has yet to establish whether the separate 319 mesh is identical. |
 
+In multiplayer, the server chooses the civilian boat group and checks density at the confirmed water surface. This lets a player on one bank see the boat traffic assigned to an adjoining water zone. Targeted police pursuit keeps its own response rules. Clients loading the VCS map defer road and water probes until the terrain and water are installed.
+
 Model 280's high-detail fuselage and front and rear wheels total 1616 triangles. The medium-detail fuselage has 1318 triangles and the built-in distant mesh has 99. All three levels use the three original `airblock*_128` textures. The standard camera factor in `0037AEE4` is 70 divided by field of view. Above altitude 55 the flight camera can increase the factor up to 2. The server export `setTrafficPlanesMoving(false)` reproduces the global pause and hides all three aircraft. Passing `true` returns the same slots to the current flight clock.
 
 ## How ambient boats approach a merge

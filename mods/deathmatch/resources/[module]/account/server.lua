@@ -222,25 +222,27 @@ addEventHandler("onPlayerDialogResponse", resourceRoot, function(player, id, res
     end
     local account, step = state.account, state.step
     if step == "guest" then
-        if item ~= 0 and item ~= 1 then return end
-        state.operation = item == 0 and "login" or "register"
-        input(player, state, "name", item == 0 and "Log in" or "Register", "Enter your account name.")
+        if item == 0 then
+            state.name = getPlayerName(player)
+            input(player, state, "loginPassword", "Log in", "Account: " .. state.name .. "\nEnter your password (1-30 bytes).", true)
+        elseif item == 1 then
+            input(player, state, "name", "Register", "Enter your account name.")
+        end
     elseif step == "name" then
         if not validName(text) then return fail(player, "Invalid account name. Use 1-64 bytes without spaces.") end
         state.name = text
         input(player, state, "password", "Account password", "Enter your password (1-30 bytes).", true)
+    elseif step == "loginPassword" then
+        if not validPassword(text) then return fail(player, "Use a password of 1-30 bytes.") end
+        if not allowed(player) then return showMenu(player) end
+        local target = getAccount(state.name)
+        if target then login(player, target, text)
+        else rejected(player) notify(player, "Login failed. Check your credentials or whether the account is in use.") end
+        showMenu(player)
     elseif step == "password" then
         if not validPassword(text) then return fail(player, "Use a password of 1-30 bytes.") end
-        if state.operation == "register" then
-            state.password = text
-            input(player, state, "registerConfirm", "Confirm password", "Enter the password again.", true)
-        else
-            if not allowed(player) then return showMenu(player) end
-            local target = getAccount(state.name)
-            if target then login(player, target, text)
-            else rejected(player) notify(player, "Login failed. Check your credentials or whether the account is in use.") end
-            showMenu(player)
-        end
+        state.password = text
+        input(player, state, "registerConfirm", "Confirm password", "Enter the password again.", true)
     elseif step == "registerConfirm" then
         if text ~= state.password then return fail(player, "The passwords do not match.") end
         register(player, state.name, text)
@@ -414,6 +416,10 @@ addEventHandler("onResourceStart", resourceRoot, function()
         outputDebugString("account: settings database unavailable; saved login is disabled.", 1)
         return
     end
+    query([[CREATE TABLE IF NOT EXISTS phone_scores (
+        account_id INTEGER NOT NULL, game TEXT NOT NULL, score INTEGER NOT NULL,
+        PRIMARY KEY (game, account_id))]])
+    query("CREATE INDEX IF NOT EXISTS phone_score_ranking ON phone_scores(game, score DESC, account_id)")
     if not loadKeys() then outputDebugString("account: encryption key unavailable; saved login is disabled.", 1) end
     setTimer(function()
         local now = getTickCount()
@@ -427,3 +433,27 @@ addEventHandler("onResourceStop", resourceRoot, function()
     for player in pairs(sessions) do clearSession(player, true) end
     privateKey, publicKey = nil, nil
 end)
+
+-- Scores use larger-is-better ranking units supplied by the server-side game.
+function recordPhoneScore(player, game, score)
+    local account = getPlayerAccount(player)
+    if not account or isGuestAccount(account) then return false end
+    local id = getAccountID(account)
+    return query([[INSERT OR REPLACE INTO phone_scores(account_id,game,score)
+        SELECT ?,?,? WHERE NOT EXISTS (SELECT 1 FROM phone_scores
+        WHERE account_id=? AND game=? AND score>=?)]], id,game,score,id,game,score) ~= false
+end
+
+function getPhoneScores(player, game)
+    local account = getPlayerAccount(player)
+    if not account or isGuestAccount(account) then return false end
+    local rows = query("SELECT account_id,score FROM phone_scores WHERE game=? ORDER BY score DESC,account_id LIMIT 10", game)
+    local own = query("SELECT score FROM phone_scores WHERE game=? AND account_id=?", game,getAccountID(account))
+    if not rows or not own then return false end
+    for _,row in ipairs(rows) do
+        local owner = getAccountByID(row.account_id)
+        row.name = owner and getAccountName(owner) or "Former player"
+        row.account_id = nil
+    end
+    return rows, own[1] and own[1].score
+end

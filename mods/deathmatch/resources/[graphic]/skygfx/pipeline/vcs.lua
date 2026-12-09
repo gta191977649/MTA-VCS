@@ -1,6 +1,6 @@
 VCSGraphics = {}
 local world, prop, propAlpha, foliage, threshold, blurCross, blurDiagonal, compose
-local solidProp, shopProp
+local solidProp, shopProp, shopShadow
 local thresholdUsesDepth
 local scene, bloomA, bloomB, historyA, historyB
 local width, height, bloomWidth, bloomHeight
@@ -144,6 +144,7 @@ local function updateWorld(v)
     if not v or v == lastValues then return end
     lastValues = v
     updateWorldShader(world, v)
+    updateWorldShader(shopShadow, v)
     updateWorldShader(prop, v, true)
     updateWorldShader(shopProp, v, true)
     updateWorldShader(solidProp, v, true)
@@ -259,6 +260,18 @@ local function renderPost()
     local v = lastValues
     if v ~= composedValues then
         if threshold then dxSetShaderValue(threshold, "Threshold", math.floor(v[37]/2)/255) end
+        if thresholdUsesDepth then
+            local near, far = getNearClipDistance(), getFarClipDistance()
+            local fog = getFogDistance()
+            -- Project the middle of the world fog ramp into D3D depth. Nearby
+            -- cyan lights retain their bloom and distant haze follows the sky.
+            local start = math.max(near, fog + (far - fog) * 0.25)
+            local finish = math.max(start + 1, fog + (far - fog) * 0.75)
+            local projection = far / (far - near)
+            local low = projection * (1 - near / start)
+            local span = projection * near * (1/start - 1/finish)
+            dxSetShaderValue(threshold, "HazeDepth", 1 / span, -low / span)
+        end
         dxSetShaderValue(compose, "TrailsColor", math.floor(v[48])/255, math.floor(v[49])/255, math.floor(v[50])/255)
         local offset = math.floor(v[56])
         dxSetShaderValue(compose, "SmearOffset", offset / w, offset / h)
@@ -319,6 +332,8 @@ function VCSGraphics.start()
         world = nil
     end
     startShopProps()
+    -- Shared 64x64 black raster with a continuous alpha ramp beneath shop fittings.
+    shopShadow = createMaterialShader({"vcsw_t6d91d95942d6f547"}, {VCS_SHOP_SHADOW="1"})
     prop = createMaterialShader(propTextures, {VCS_WORLD_PROP="1"})
     solidProp = createMaterialShader(solidPropTextures, {VCS_WORLD_PROP="1"})
     propAlpha = createMaterialShader(propAlphaTextures, {VCS_WORLD_PROP="1"})
@@ -390,6 +405,7 @@ function VCSGraphics.stop(reloading)
     release(world)
     release(prop)
     release(shopProp)
+    release(shopShadow)
     release(solidProp)
     release(propAlpha)
     release(foliage)
@@ -399,7 +415,7 @@ function VCSGraphics.stop(reloading)
     release(blurDiagonal)
     world, compose, threshold, blurCross, blurDiagonal = nil, nil, nil, nil, nil
     prop, solidProp, propAlpha, foliage = nil, nil, nil, nil
-    shopProp = nil
+    shopProp, shopShadow = nil, nil
     thresholdUsesDepth = nil
     width, height, lastValues, previousInterior, previousDimension = nil, nil, nil, nil, nil
     previousCameraInterior = nil

@@ -25,6 +25,7 @@ StreetPedModels = {
     [32] = {base=7, name="ped_32"},
     [33] = {base=7, name="ped_33"},
     [34] = {base=7, name="hmyap"},
+    [35] = {base=7, name="ped_35"},
     [36] = {base=7, name="ped_36"},
     [37] = {base=7, name="ped_37"},
     [38] = {base=7, name="ped_38"},

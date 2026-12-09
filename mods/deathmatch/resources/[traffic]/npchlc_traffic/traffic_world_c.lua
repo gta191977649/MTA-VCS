@@ -115,8 +115,15 @@ local function roadGround(x, y, nominalZ)
     return {ground, visibleSpawn(x, y, ground + 1.5)}
 end
 
-local function roadBatch(points)
+local function roadBatch(points, requiresMap)
     local probes = {}
+    if requiresMap then
+        -- During map streaming the native probes still report the default terrain and ocean.
+        local loader = getResourceFromName("eagleLoader")
+        if not loader or getResourceState(loader) ~= "running" or not exports.eagleLoader:isMapLoaded("vcs") then
+            return {probes}
+        end
+    end
     for index, point in ipairs(points) do
         if point[4] == "boat" then
             local water = getWaterLevel(point[1], point[2], point[3], true)
@@ -385,7 +392,22 @@ addEventHandler("onClientVehicleCollision", root, function(other, impulse, _, x,
     if previous and previous.collider == collider and (now - previous.tick) % 4294967296 < 200
         and impulse <= previous.impulse then return end
     reportedImpacts[vehicle] = {tick = now, collider = collider, impulse = impulse}
-    if rail and isElementSyncer(vehicle) then
+    local generation = rail and getElementData(vehicle,"npchlc_traffic:impactGeneration",false)
+    local predicted = false
+    if rail then
+        if generation and collider and not pendingImpacts[vehicle] and nx and ny and nz then
+            local vx,vy,vz = getElementVelocity(vehicle)
+            local bx,by,bz = approachVelocity(vehicle,now)
+            local cx,cy,cz = approachVelocity(collider,now)
+            if not cx then cx,cy,cz = getElementVelocity(collider) end
+            if not bx then bx,by,bz = vx,vy,vz end
+            local tx,ty,tz = getElementPosition(vehicle)
+            local ox,oy,oz = getElementPosition(collider)
+            if nx*(tx-ox)+ny*(ty-oy)+nz*(tz-oz) < 0 then nx,ny,nz = -nx,-ny,-nz end
+            applyVehicleCollision(vehicle,collider,x,y,nx,ny,nz,vx,vy,vz,
+                bx*nx+by*ny+bz*nz,cx*nx+cy*ny+cz*nz)
+            predicted = isElementSyncer(vehicle)
+        end
         pendingImpacts[vehicle] = now
         setElementData(vehicle, "npchlc_traffic:impactPending", true, false)
         setTimer(function()
@@ -395,5 +417,5 @@ addEventHandler("onClientVehicleCollision", root, function(other, impulse, _, x,
             end
         end, math.max(350, math.min(1200, 2 * getPlayerPing(localPlayer) + 200)), 1)
     end
-    triggerServerEvent("npchlc_traffic:railImpact", resourceRoot, vehicle, collider, x, y, z, nx, ny, nz, impulse,getElementData(vehicle,"npchlc_traffic:ride",false))
+    triggerServerEvent("npchlc_traffic:railImpact", resourceRoot, vehicle, collider, x, y, z, nx, ny, nz, impulse,getElementData(vehicle,"npchlc_traffic:ride",false),generation,predicted)
 end)

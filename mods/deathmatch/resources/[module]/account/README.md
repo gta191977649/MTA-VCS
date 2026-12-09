@@ -7,6 +7,8 @@ continue to use the existing account identity. `leeds_engine` starts it after
 ## Commands and dialogs
 
 - `/account`: open the SA-MP account dialog. Guests can log in or register.
+  Dialog login uses the current player nickname as the account name and asks
+  only for the password.
   Signed-in players can inspect their account, configure automatic login,
   change their password, or log out. Dialogs are rendered by `frontend` through
   `samp`; all other messages use `exports.frontend`.

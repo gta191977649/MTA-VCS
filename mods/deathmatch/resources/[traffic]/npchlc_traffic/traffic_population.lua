@@ -38,6 +38,18 @@ function TrafficPopulation.build(data, checkpoint)
     requireRecord(type(data) == "table" and type(data.zones) == "table" and #data.zones > 0
         and type(data.records) == "table" and type(data.pedGroups) == "table", "data", 0)
     local index = { cells = {}, fallback = data.zones[1], records = data.records, pedGroups = data.pedGroups }
+    if data.vehicleGroups then
+        local membership = {}
+        for slot, group in ipairs(data.vehicleGroups) do
+            requireRecord(type(group) == "table" and #group > 0, "vehicle group", slot - 1)
+            for _, model in ipairs(group) do
+                requireRecord(finite(model) and model >= 0 and model % 1 == 0 and membership[model] == nil,
+                    "vehicle group member", slot - 1)
+                membership[model] = slot - 1
+            end
+        end
+        index.vehicleGroupByModel = membership
+    end
     if data.gangModels then
         requireRecord(#data.gangModels == 9, "gang models", 0)
         for slot, pair in ipairs(data.gangModels) do
@@ -47,6 +59,13 @@ function TrafficPopulation.build(data, checkpoint)
             end
         end
         index.gangModels = data.gangModels
+    end
+    if data.gangVehicles then
+        requireRecord(index.gangModels and #data.gangVehicles == #index.gangModels, "gang vehicles", 0)
+        for i, id in ipairs(data.gangVehicles) do
+            requireRecord(finite(id) and id >= 0 and id % 1 == 0, "gang vehicle", i - 1)
+        end
+        index.gangVehicles = data.gangVehicles
     end
 
     for slot, group in ipairs(data.pedGroups) do

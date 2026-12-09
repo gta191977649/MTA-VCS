@@ -65,10 +65,6 @@ WATER_MODEL_VARIANTS = {
     215: ("speeder", 452), 233: ("jetski", 473), 248: ("marquis", 484),
     249: ("rio", 484), 257: ("squalo", 446), 264: ("scarab", 446),
 }
-# The nine pairs installed by the initial MAIN.SCM set_gang_ped_models calls.
-# The seventh slot starts with PGANG7A/B (89/90).
-GANG_MODELS = ((91, 92), (93, 94), (95, 96), (97, 98), (99, 100),
-               (101, 102), (89, 90), (105, 106), (107, 108))
 
 
 def sha256(data):
@@ -357,6 +353,33 @@ def police_helicopter_definition():
     }
 
 
+def population_operand(scm, offset):
+    tag = scm[offset]
+    if tag == 1:
+        return 0, offset + 1
+    encoding = {6: "<i", 7: "<b", 8: "<h"}.get(tag)
+    require(encoding is not None, f"Unexpected population operand at SCM {offset:#x}")
+    value, = struct.unpack_from(encoding, scm, offset + 1)
+    return value, offset + 1 + struct.calcsize(encoding)
+
+
+def gang_models(scm):
+    offset = 0xF659
+    models, vehicles = [], []
+    for command, dest, width in ((0x0155, models, 2), (0x0156, vehicles, 1)):
+        for index in range(9):
+            require(U16.unpack_from(scm, offset)[0] == command, f"Unexpected gang opcode at {offset:#x}")
+            gang, offset = population_operand(scm, offset + 2)
+            require(gang == index, "Unexpected gang bootstrap order")
+            row = []
+            for _ in range(width):
+                model, offset = population_operand(scm, offset)
+                row.append(model)
+            dest.append(row if width == 2 else row[0])
+    require(offset == 0xF6DE, "Unexpected end of gang population bootstrap")
+    return models, vehicles
+
+
 def zone_commands(scm):
     # Both branches are called in order during the PS2 main-script bootstrap.
     # 00254b90 decodes zero (01), signed immediates (06/07/08), and strings (0A).
@@ -371,16 +394,8 @@ def zone_commands(scm):
             offset = label_end + 1
             values = []
             for _ in range(ZONE_COMMANDS[opcode]):
-                value_type = scm[offset]
-                offset += 1
-                if value_type == 1:
-                    values.append(0)
-                    continue
-                encoding = {6: "<i", 7: "<b", 8: "<h"}.get(value_type)
-                require(encoding is not None, f"Unexpected population value at SCM {offset - 1:#x}")
-                value, = struct.unpack_from(encoding, scm, offset)
+                value, offset = population_operand(scm, offset)
                 values.append(value)
-                offset += struct.calcsize(encoding)
             require(values[0] in (0, 1), f"Invalid day/night flag in {label}")
             yield opcode, label, values[0], values[1:]
         require(offset == end, f"Population command crosses SCM boundary {end:#x}")
@@ -457,8 +472,10 @@ def read_population(image, scm):
         group = struct.unpack_from(f"<{size}I", image, vehicle_group_offset + index * 100)
         require(all(171 <= model <= 280 for model in group), "Invalid PS2 vehicle group model ID")
         vehicle_groups.append(group)
+    gang_peds, gang_vehicles = gang_models(scm)
     data = {"zones": zones, "records": [{"id": index, "values": row} for index, row in enumerate(records)],
-            "pedGroups": ped_groups, "vehicleGroups": vehicle_groups, "gangModels": GANG_MODELS}
+            "pedGroups": ped_groups, "vehicleGroups": vehicle_groups,
+            "gangModels": gang_peds, "gangVehicles": gang_vehicles}
     offsets = {"zoneSystem": zone_system, "populationZones": zone_offset,
                "populationRecords": record_offset, "pedestrianGroups": group_offset,
                "vehicleGroups": vehicle_group_offset, "vehicleGroupSizes": vehicle_size_offset}
@@ -630,8 +647,8 @@ def export_traffic_models(disc, converter, destination, population, vehicle_bind
     if street_peds:
         # Service, gang and shop roles can be selected by SCM outside the
         # population groups. Keep them available in the shared street bank.
-        pedestrian_ids.update((9, 10, 11, 12, 13, 103, 104, 117, 118, 119, 123, 138, 152))
-        pedestrian_ids.update(model for group in GANG_MODELS for model in group)
+        pedestrian_ids.update((9, 10, 11, 12, 13, 35, 103, 104, 117, 118, 119, 123, 138, 152))
+        pedestrian_ids.update(model for group in population["gangModels"] for model in group)
     if not street_peds:
         vehicle_bindings = list(vehicle_bindings)
         # The scripted VCPD Maverick has a separate mesh from the patrol Maverick.

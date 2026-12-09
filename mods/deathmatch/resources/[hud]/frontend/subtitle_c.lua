@@ -1,5 +1,7 @@
 local style = {face = "gametext", nativeScale = 0.55, align = "center", maxLines = 4}
 
+local cinematicStyle = {face = "gametext", nativeScale = 0.55, align = "center", valign = "bottom", maxLines = 4}
+
 function showCaptionForPlayer(text, timer)
     local duration = Hud.number(timer, 1000)
     if duration < 0 then return false end
@@ -20,6 +22,14 @@ Hud.onRender(function(screen, now)
     local entry, opacity = Hud.message("caption", now)
     if entry then
         local _, sx, sy = CWidescreenSupport:playerHud()
-        Hud.text(screen, entry, screen.width / 2, 221 * sy / screen.scale, 432 * sx / screen.scale, opacity)
+        local y = 221 * sy / screen.scale
+        if Hud.isCinematicOwner(entry.owner) then
+            entry.style = cinematicStyle
+            local inset = Hud.cinematicInset(screen.width * screen.scale, screen.height * screen.scale)
+            y = screen.height - (inset + 7 * sy) / screen.scale
+        else
+            entry.style = style
+        end
+        Hud.text(screen, entry, screen.width / 2, y, 432 * sx / screen.scale, opacity)
     end
 end,"caption")

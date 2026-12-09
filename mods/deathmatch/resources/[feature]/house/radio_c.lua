@@ -54,6 +54,7 @@ local function update()
         end
     end
     local space=getElementDimension(localPlayer)
+    if current and exports.frontend:getCinematicPresentation().active then current=nil end
     if houseId~=current or dimension~=space and houseId then
         leave()
         houseId,dimension=current,space
@@ -117,6 +118,9 @@ addEventHandler("house:radioStation",resourceRoot,function(id,station)
 end,false)
 addCommandHandler("tuneradio",openMenu,false)
 bindKey("e","down","tuneradio")
+addEventHandler("frontend:cinematicChanged",root,function(active)
+    if active then leave() end
+end)
 setTimer(update,250,0)
 addEventHandler("onClientElementInteriorChange",localPlayer,update)
 addEventHandler("onClientElementDimensionChange",localPlayer,update)

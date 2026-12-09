@@ -82,6 +82,13 @@ float4 worldPixel(VertexOut input) : COLOR0 {
 // for opaque, transparent and distance-faded entities alike.
 technique vcs_leeds {
     pass P0 {
+#ifdef VCS_SHOP_SHADOW
+        AlphaTestEnable = false;
+        AlphaBlendEnable = true;
+        SrcBlend = SRCALPHA;
+        DestBlend = INVSRCALPHA;
+        ZWriteEnable = false;
+#endif
         FogEnable = false;
         VertexShader = compile vs_2_0 worldVertex();
         PixelShader = compile ps_2_0 worldPixel();

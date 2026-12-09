@@ -3,6 +3,7 @@
     <include resource="personal_vehicle" />
     <include resource="carshop" />
     <include resource="house" />
+    <include resource="cutscene" />
     <include resource="wasted" />
     <script src="server.lua" type="server" />
     <script src="client.lua" type="client" cache="false" />

@@ -47,7 +47,7 @@ function TrafficPassengers.spawn(state, graph, group, class, originalId)
                 model, populationType = PedWeapons.gangOccupant(originalId, graph.population, TrafficAmbient.getPedestrianModel)
             end
             model = model or TrafficRoad.chooseDriver(group, graph.pedestrianDriverMasks, class,
-                math.random(0, 15), available, graph.fallbackDriverModelId)
+                math.random(0, 15), available, graph.fallbackDriverModelId, originalId)
             if model and TrafficAmbient.getPedestrianModel(model) then
                 local x, y, z = getElementPosition(state.vehicle)
                 local ped = createPed(TrafficAmbient.getPedestrianModel(model), x, y, z)

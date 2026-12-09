@@ -84,7 +84,8 @@ function TrafficWorld.probeRoad(player, batch, onResult, slot)
         points[index] = {candidate.x, candidate.y, candidate.z, candidate.boat and "boat" or nil}
     end
     slot = slot or "road"
-    query(player, "road", slot, batch, points, points)
+    local map = getResourceFromName("vcs")
+    query(player, "road", slot, batch, points, points, map and getResourceState(map) == "running" or false)
     requests[player][slot].onResult = onResult
     return true
 end

@@ -1,4 +1,5 @@
 <meta>
+    <include resource="eagleLoader" />
     <include resource="wanted" />
     <script src="pickups/bribes.lua" type="server" />
     <info name="VCS world placements" type="script" />

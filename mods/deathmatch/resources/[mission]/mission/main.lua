@@ -197,6 +197,7 @@ function Mission.hud(run, label, value, barLabel, percent, secondCounter)
 end
 
 local function updateHud(run, now, force)
+    if run.id == "pool" then return end
     local seconds = run.deadline and math.max(0, math.ceil((run.deadline-now)/1000))
         or run.elapsedFrom and math.max(0,math.floor((now-run.elapsedFrom)/1000))
     local countdown = run.deadline and true or false
@@ -223,7 +224,9 @@ function Mission.endRun(player, message, silent, passed)
     for vehicle in pairs(run.vehicles) do Mission.releaseVehicle(run,vehicle) end
     Mission.releaseSites(run)
     for element in pairs(run.elements) do if isElement(element) then destroyElement(element) end end
-    if isElement(player) and not silent then
+    if run.id == "pool" then
+        triggerEvent("mission:onPoolActivityEnd", resourceRoot, player, run.token)
+    elseif isElement(player) and not silent then
         triggerClientEvent(player, "mission:end", resourceRoot, message or false,passed==true,run.token)
     end
 end
@@ -265,7 +268,7 @@ function Mission.startActivity(player, id, vehicle)
         leases={}, interior=getElementInterior(player), dimension=getElementDimension(player)}
     runs[player] = run
     if vehicle then Mission.claimVehicle(run,vehicle) end
-    Mission.notify(run, "mission:start", def.title, run.token)
+    if id ~= "pool" then Mission.notify(run, "mission:start", def.title, run.token) end
     invoke(run, def.start, now)
     if runs[player] == run then updateHud(run, now, true) end
     return runs[player] == run
@@ -307,6 +310,24 @@ local function toggle(player)
 end
 Mission.toggle = toggle
 function Mission.isPlayerBusy(player) return runs[player] ~= nil end
+function isPlayerOnMission(player) return Mission.isPlayerBusy(player) end
+
+addEvent("mission:onPoolActivityEnd", false)
+Mission.register("pool", {title="Pool", models={}, onFoot=true, sideActivity=true,
+    canStart=function(player) return not isPedInVehicle(player) end,
+    start=function() end, tick=function() end})
+
+function beginPoolActivity(player)
+    if sourceResource ~= getResourceFromName("pool") or Mission.stopping then return false end
+    return Mission.startActivity(player, "pool") and runs[player].token
+end
+
+function endPoolActivity(player, token)
+    local run = runs[player]
+    if sourceResource ~= getResourceFromName("pool") or not run or run.id ~= "pool" or run.token ~= token then return false end
+    Mission.endRun(player, nil, true)
+    return true
+end
 function Mission.active(run) return runs[run.player] == run end
 function Mission.countdown(run,value)
     Mission.notify(run,"mission:raceCue",run.token,value)
@@ -361,7 +382,7 @@ addEventHandler("mission:ready", resourceRoot, function()
     readyClients[client] = true
     prompted[client] = nil
     local run = runs[client]
-    if run then Mission.notify(run,"mission:start",run.definition.title,run.token) updateHud(run, getTickCount(), true)
+    if run and run.id ~= "pool" then Mission.notify(run,"mission:start",run.definition.title,run.token) updateHud(run, getTickCount(), true)
         if run.courseMenu then Mission.notify(run,"mission:courseMenu",run.token,run.id,run.courseMenu.options,run.menuSerial,run.courseMenu.initialIndex) end
     end
 end, false)

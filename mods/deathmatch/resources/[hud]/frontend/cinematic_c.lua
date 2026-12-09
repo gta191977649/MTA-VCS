@@ -6,6 +6,10 @@ local duration=350
 
 function Hud.cinematicActive() return next(owners)~=nil end
 
+function Hud.isCinematicOwner(owner) return owners[owner] == true end
+
+addEvent("frontend:cinematicChanged",false)
+
 local function progress(now)
     local t=math.min(1,math.max(0,(now-changed)/duration))
     t=t*t*(3-2*t)
@@ -16,20 +20,22 @@ function Hud.cinematicInset(width,height)
     return math.max(0,(height-width/2.20)/2)*progress(getTickCount())
 end
 
-local function transition()
+function Hud.updateCinematicPresentation()
     local active=Hud.cinematicActive()
     local nextTarget=active and 1 or 0
     if nextTarget~=target then
         local now=getTickCount()
         from,changed=progress(now),now
         target=nextTarget
+        triggerEvent("frontend:cinematicChanged",resourceRoot,active)
     end
-    if active and chatBefore==nil then
+    local hideHud = active or (Hud.movieMenuActive and Hud.movieMenuActive())
+    if hideHud and chatBefore==nil then
         chatBefore=isChatVisible()
         radarBefore=isPlayerHudComponentVisible("radar")
         showChat(false)
         setPlayerHudComponentVisible("radar",false)
-    elseif not active and chatBefore~=nil then
+    elseif not hideHud and chatBefore~=nil then
         showChat(chatBefore)
         setPlayerHudComponentVisible("radar",radarBefore)
         chatBefore=nil
@@ -40,7 +46,7 @@ end
 function setCinematicPresentation(enabled)
     if type(enabled)~="boolean" then return false end
     owners[Hud.owner()]=enabled and true or nil
-    transition()
+    Hud.updateCinematicPresentation()
     return true
 end
 
@@ -51,7 +57,7 @@ end
 
 addEventHandler("onClientResourceStop",root,function(resource)
     owners[getResourceName(resource)]=nil
-    transition()
+    Hud.updateCinematicPresentation()
 end)
 addEventHandler("onClientResourceStop",resourceRoot,function()
     if chatBefore~=nil then

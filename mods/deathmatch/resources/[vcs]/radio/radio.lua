@@ -77,11 +77,17 @@ local speakerEffects = {
     {"parameq", {center=1450, bandwidth=26, gain=11}},
     {"reverb", {reverbMix=-15, reverbTime=420}},
 }
+-- Handset speaker: limited treble, attenuated bass and no room reverb.
+local handsetEffects = {
+    {"distortion", {edge=1, gain=-3, preLowpassCutoff=3400, postEQCenterFrequency=1550, postEQBandwidth=1600}},
+    {"parameq", {center=230, bandwidth=30, gain=-15}},
+    {"compressor", {ratio=3, threshold=-18, gain=2}},
+}
 local speakers = {}
 
 local function prepareSpeaker(sound, state)
-    if state.ready or not state.connected or not isElementStreamedIn(sound) then return end
-    for _,effect in ipairs(speakerEffects) do
+    if state.ready or not state.connected or (not state.portable and not isElementStreamedIn(sound)) then return end
+    for _,effect in ipairs(state.portable and handsetEffects or speakerEffects) do
         local name, settings = effect[1], effect[2]
         if not setSoundEffectEnabled(sound,name,true) then return end
         for key,value in pairs(settings) do
@@ -121,14 +127,18 @@ end)
 addEventHandler("onClientElementDestroy",resourceRoot,function() speakers[source]=nil end)
 
 local function createReceiverSound(channel, data)
-    local sound = playSound3D(data, channel.x, channel.y, channel.z, false)
+    local sound
+    if channel.portable then sound = playSound(data, false)
+    else sound = playSound3D(data, channel.x, channel.y, channel.z, false) end
     if isElement(sound) then
         setSoundVolume(sound,0)
-        speakers[sound]={gain=0,ready=false,connected=data~=onlineUrl}
-        setElementInterior(sound,channel.interior)
-        setElementDimension(sound,channel.dimension)
-        setSoundMinDistance(sound,6)
-        setSoundMaxDistance(sound,40)
+        speakers[sound]={gain=0,ready=false,connected=data~=onlineUrl,portable=channel.portable}
+        if not channel.portable then
+            setElementInterior(sound,channel.interior)
+            setElementDimension(sound,channel.dimension)
+            setSoundMinDistance(sound,6)
+            setSoundMaxDistance(sound,40)
+        end
         prepareSpeaker(sound,speakers[sound])
     end
     return sound
@@ -139,7 +149,7 @@ local function loadSegment(channel, station, index)
     local data = RadioPack.readSegment(pack, segment)
     if not data then return nil end
     local sound
-    if channel.x then sound=createReceiverSound(channel,data) else sound=playSound(data,false) end
+    if channel.x or channel.portable then sound=createReceiverSound(channel,data) else sound=playSound(data,false) end
     if not isElement(sound) then return nil end
     setSoundVolume(sound, 0)
     setSoundPaused(sound, true)
@@ -276,6 +286,32 @@ local function startReceiver(owner,channel)
         return true
     end
     return false
+end
+
+function tunePortableRadio(id)
+    local owner = sourceResource
+    if not owner or not isRadioStation(id) then return false end
+    releaseReceiver(owner)
+    if id == 0 then return true end
+    local channel = {stationId=id, portable=true, started=getTickCount()}
+    receivers[owner] = channel
+    if startReceiver(owner,channel) then return true end
+    releaseReceiver(owner)
+    return false
+end
+
+function getRadioReceiverStatus()
+    local channel = receivers[sourceResource]
+    if not channel then return false end
+    local sound = channel.stream or (channel.active and channel.active.sound)
+    local state = sound and speakers[sound]
+    if not state or not state.ready then return {playing=false} end
+    local now = getTickCount()
+    channel.started = channel.started or now
+    local bins = getSoundFFTData(sound, 256, 12) or {}
+    local bands = {}
+    for i = 0, 11 do bands[i+1] = bins[i] or 0 end
+    return {playing=true, seconds=math.floor((now-channel.started)/1000), bands=bands}
 end
 
 function tuneRadioReceiver(id,x,y,z,interior,dimension,retune)

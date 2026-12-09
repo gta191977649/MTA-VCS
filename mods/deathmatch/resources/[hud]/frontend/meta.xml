@@ -20,6 +20,8 @@
     <script src="font_atlas_c.lua" type="client" cache="false"/>
     <script src="widescreen_c.lua" type="client" cache="false"/>
     <script src="hud_c.lua" type="client" cache="false"/>
+    <script src="movie_menu_c.lua" type="client" cache="false"/>
+    <export function="setMovieMenu" type="client" />
     <script src="cinematic_c.lua" type="client" cache="false"/>
     <export function="setCinematicPresentation" type="client" />
     <export function="getCinematicPresentation" type="client" />
@@ -80,6 +82,7 @@
     <export function="getFont" type="client" />
     <export function="getHudTheme" type="client" />
     <export function="getPs2HudTexture" type="client" />
+    <export function="getWeaponHudRight" type="client" />
     <export function="getVcsHudViewport" type="client" />
     <export function="getVcsText" type="client" />
     <export function="playVcsFrontendSound" type="client" />

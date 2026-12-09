@@ -31,6 +31,7 @@
 	<export function="setMRadarVisible" type="client"/>
 	<export function="getMHudVisible" type="client"/>
 	<export function="setMHudVisible" type="client"/>
+	<export function="getRadarFramePosition" type="client"/>
 	<export function="getVcsWeaponHudInfo" type="client"/>
 
 	<file src="transform.fx"/>

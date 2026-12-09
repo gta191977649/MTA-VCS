@@ -1,0 +1,25 @@
+<meta>
+    <info name="Video Memoirs" type="script" description="Clymenus Suite television and cutscene playback" />
+    <include resource="house" />
+    <include resource="frontend" />
+    <include resource="vcs" />
+    <include resource="skygfx" />
+    <script src="television.lua" type="shared" />
+    <script src="server.lua" type="server" />
+    <script src="data/catalog.lua" type="client" />
+    <script src="scenery_data.lua" type="client" />
+    <script src="scenery.lua" type="client" />
+    <script src="actors_c.lua" type="client" />
+    <script src="playback_c.lua" type="client" />
+    <script src="streaming_c.lua" type="client" />
+    <script src="television_c.lua" type="client" />
+    <file src="data/*.json" />
+    <file src="scenery/diego_skyline.dff" />
+    <file src="scenery/diego_skyline.txd" />
+    <file src="audio/*.ogg" download="false" />
+    <file src="actors/model/*.dff" download="false" />
+    <file src="actors/model/*.txd" download="false" />
+    <file src="actors/model/*.json" download="false" />
+    <file src="actors/motion/*.ifp" download="false" />
+    <file src="actors/motion/*.bin" download="false" />
+</meta>

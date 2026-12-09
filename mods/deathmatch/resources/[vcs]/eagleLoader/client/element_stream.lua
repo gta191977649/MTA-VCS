@@ -44,32 +44,93 @@ local retainSimulatedObjectModelGroup
 local objectDamageStates = setmetatable({}, { __mode = "k" })
 local placementCollisions = setmetatable({}, { __mode = "k" })
 
-local worldBuildings = setmetatable({}, { __mode = "k" })
+local worldPlacements = setmetatable({}, { __mode = "k" })
 
-local worldBuildingRevision = 0
+local collidablePlacementsByInterior = {}
+local sharedObjectCollisions = setmetatable({}, { __mode = "k" })
+local worldPlacementRevision = 0
 
-local function bindWorldBuilding(element)
-    worldBuildings[element] = true
-    worldBuildingRevision = worldBuildingRevision + 1
+local function bindWorldPlacement(element, interior)
+    worldPlacements[element] = interior
+    worldPlacementRevision = worldPlacementRevision + 1
     local dimension = getElementDimension(localPlayer)
     if getElementDimension(element) ~= dimension then setElementDimension(element, dimension) end
 end
 
-addEventHandler("onClientElementDimensionChange", localPlayer, function(_, dimension)
-    for element in pairs(worldBuildings) do
-        if isElement(element) then setElementDimension(element, dimension) end
+-- Keep distant skyline models with long draw distances. Allow for the native
+-- LOD multiplier and camera movement between window-view scans.
+local function withinViewDistance(element, x, y)
+    if not x or not y then return true end
+    local model = getElementModel(element)
+    local distance = streamingDistances[model] or engineGetModelLODDistance(model)
+    if not distance or distance <= 0 then return true end
+    local ex, ey = getElementPosition(element)
+    local range = 250 + 2 * distance + (getElementRadius(element) or 0)
+    return (ex - x)^2 + (ey - y)^2 <= range^2
+end
+
+-- Moving a native building to the viewer's dimension can instantiate its GTA
+-- model immediately. Restore nearby collision first, then visible scenery
+-- before distant placements. A second dimension change replaces both queues.
+local visibleBuildings, distantBuildings = {}, {}
+local playerX, playerY, cameraX, cameraY
+
+local function moveWorldPlacements(dimension)
+    visibleBuildings, distantBuildings = {}, {}
+    playerX, playerY = getElementPosition(localPlayer)
+    cameraX, cameraY = getCameraMatrix()
+    for element, interior in pairs(worldPlacements) do
+        if isElement(element) and getElementDimension(element) ~= dimension then
+            local x, y = getElementPosition(element)
+            local radius = getElementRadius(element)
+            local near = radius and (100 + radius)^2 or math.huge
+            if interior ~= 0 or getElementType(element) ~= "building"
+                or (x-playerX)^2 + (y-playerY)^2 <= near or (x-cameraX)^2 + (y-cameraY)^2 <= near then
+                setElementDimension(element, dimension)
+            elseif withinViewDistance(element, cameraX, cameraY) then
+                visibleBuildings[#visibleBuildings + 1] = element
+            else
+                distantBuildings[#distantBuildings + 1] = element
+            end
+        end
     end
+end
+
+addEventHandler("onClientElementDimensionChange", localPlayer, function(_, dimension)
+    moveWorldPlacements(dimension)
 end)
 
-function getExteriorBuildings(previousRevision)
-    if previousRevision == worldBuildingRevision then return false, worldBuildingRevision end
+addEventHandler("onClientPreRender", root, function()
+    if #visibleBuildings + #distantBuildings == 0 then return end
+    local dimension = getElementDimension(localPlayer)
+    local x, y = getElementPosition(localPlayer)
+    local cx, cy = getCameraMatrix()
+    if (x-playerX)^2 + (y-playerY)^2 > 100^2 or (cx-cameraX)^2 + (cy-cameraY)^2 > 100^2 then
+        moveWorldPlacements(dimension)
+    end
+    local started = getTickCount()
+    while #visibleBuildings + #distantBuildings > 0 do
+        local queue = #visibleBuildings > 0 and visibleBuildings or distantBuildings
+        local element = table.remove(queue)
+        if isElement(element) then setElementDimension(element, dimension) end
+        if getTickCount() - started >= 2 then break end
+    end
+end, false, "high+110")
+
+function getExteriorPlacements(previousRevision, buildingsOnly, x, y)
+    if previousRevision == worldPlacementRevision then return false, worldPlacementRevision end
     local buildings = {}
-    for element in pairs(worldBuildings) do
-        if isElement(element) and getElementInterior(element) == 0 then
+    for element in pairs(worldPlacements) do
+        if isElement(element) and getElementInterior(element) == 0 and (not buildingsOnly or getElementType(element) == "building")
+            and withinViewDistance(element, x, y) then
             buildings[#buildings + 1] = element
         end
     end
-    return buildings, worldBuildingRevision
+    return buildings, worldPlacementRevision
+end
+
+function getExteriorBuildings(previousRevision)
+    return getExteriorPlacements(previousRevision, true)
 end
 
 function getPlacementCollisionsEnabled(element)
@@ -79,21 +140,38 @@ function getPlacementCollisionsEnabled(element)
 end
 
 function setPlacementCollisionsEnabled(element,enabled)
-    if worldBuildings[element] or (getElementType(element)=="object" and getElementDimension(element)==-1) then
-        placementCollisions[element]=enabled
-        local interior=getElementData(element,"eagle:exteriorView",false) and 0 or getElementInterior(element)
-        enabled=enabled and interior==getElementInterior(localPlayer)
+    local interior = worldPlacements[element]
+    if interior ~= nil then
+        local group = collidablePlacementsByInterior[interior]
+        if not group then
+            group = setmetatable({}, { __mode = "k" })
+            collidablePlacementsByInterior[interior] = group
+        end
+        group[element] = enabled or nil
+    elseif getElementType(element) == "object" and getElementDimension(element) == -1 then
+        interior = getElementData(element, "eagle:exteriorView", false) and 0 or getElementInterior(element)
+        sharedObjectCollisions[element] = enabled or nil
     end
-    return setElementCollisionsEnabled(element,enabled)
+    if interior ~= nil then
+        placementCollisions[element] = enabled
+        enabled = enabled and interior == getElementInterior(localPlayer)
+    end
+    return setElementCollisionsEnabled(element, enabled)
 end
 
--- Preloaded room collisions can coexist at identical coordinates. Keep only
--- the selected physical room collidable, independently of multiplayer scope.
-addEventHandler("onClientElementInteriorChange",localPlayer,function()
-    for element,enabled in pairs(placementCollisions) do
+-- A window can borrow an exterior building's presentation without moving its
+-- physical room. LODs and other disabled placements never enter these groups.
+addEventHandler("onClientElementInteriorChange", localPlayer, function(previous, current)
+    for element in pairs(collidablePlacementsByInterior[previous] or {}) do
+        if isElement(element) then setElementCollisionsEnabled(element, false) end
+    end
+    for element in pairs(collidablePlacementsByInterior[current] or {}) do
+        if isElement(element) then setElementCollisionsEnabled(element, true) end
+    end
+    for element in pairs(sharedObjectCollisions) do
         if isElement(element) then
-            local interior=getElementData(element,"eagle:exteriorView",false) and 0 or getElementInterior(element)
-            setElementCollisionsEnabled(element,enabled and interior==getElementInterior(localPlayer))
+            local interior = getElementData(element, "eagle:exteriorView", false) and 0 or getElementInterior(element)
+            setElementCollisionsEnabled(element, interior == current)
         end
     end
 end)
@@ -623,7 +701,7 @@ function setupSelfLOD(element, type)
 
     local build = createFun(1337, x, y, z, xr, yr, zr,isBuilding and 0 or true)
 
-    if worldBuildings[element] then bindWorldBuilding(build) end
+    if worldPlacements[element] then bindWorldPlacement(build, worldPlacements[element]) end
     -- keep LOD in same interior/dimension as the source element
     setElementInterior(build, getElementInterior(element) or 0)
     if getElementType(build)~="building" then setElementDimension(build, getPlacementDimension(element) or 0) end
@@ -818,8 +896,19 @@ function streamElement(
             or overrides.objectProperties ~= nil
             or overrides.breakable ~= nil
             or overrides.respawn ~= nil)
-    local worldBuilding = ownerResource == "vcs" and mapType ~= nil
-    local isBuilding = worldBuilding or (dimension == 0 and inWorldBounds and not forceObject
+    local worldPlacement = ownerResource == "vcs" and mapType ~= nil
+    local streetLight = worldPlacement and getStreetLightModel(id)
+    if streetLight then
+        -- Stock poles already have their native mass and uproot limit. The
+        -- double lamp's SA model lacks an object.dat row, so keep its map root.
+        overrides = {
+            respawn = true,
+            breakable = true,
+            physicsRoot = streetLight == 1295 and overrides and overrides.physicsRoot or nil,
+        }
+    end
+    local worldBuilding = worldPlacement and not streetLight
+    local isBuilding = worldBuilding or (not streetLight and dimension == 0 and inWorldBounds and not forceObject
         and not requiresObjectPhysics and (elementType == 'building' or (preferStaticBuildings and preferBuilding)))
     local resolvedModel = getResourceModelID(ownerResource, id)
         or defaultIDs[id]
@@ -866,7 +955,7 @@ function streamElement(
     end
 
     if interior ~= 0 then setElementInterior(element, interior) end
-    if worldBuilding then bindWorldBuilding(element)
+    if worldPlacement then bindWorldPlacement(element, interior or 0)
     elseif not isBuilding and dimension ~= 0 then setElementDimension(element, dimension) end
     if isLowLODElement then
         setPlacementCollisionsEnabled(element, false)

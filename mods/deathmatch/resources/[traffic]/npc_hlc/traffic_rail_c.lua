@@ -252,6 +252,7 @@ end
 -- One wheel fit when native physics acquires a server-driven road vehicle.
 -- Subsequent frames leave suspension, jumps, pitch and roll to the client.
 local function fitHandoff(vehicle, pending, roadPose)
+    if getElementData(vehicle, "npchlc_traffic:impactPending", false) then return true end
     if not (getElementData(vehicle,"vcs_vehicle:originalModel",false)
         or getElementData(vehicle,"npchlc_traffic:originalModel",false)) then return true end
     local kind=getVehicleType(vehicle)

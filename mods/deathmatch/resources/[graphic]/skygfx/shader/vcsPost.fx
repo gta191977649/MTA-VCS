@@ -9,6 +9,7 @@ float Threshold;
 #ifdef VCS_SKY_MASK
 float2 SceneSize;
 float2 SceneTexel;
+float2 HazeDepth;
 texture SceneDepth : DEPTHBUFFER;
 sampler ScenePointSampler = sampler_state {
     Texture = (Scene); AddressU = Clamp; AddressV = Clamp;
@@ -33,7 +34,10 @@ float sceneDepth(float2 uv) {
 float3 sampleSkyMaskedScene(float2 uv) {
     float3 scene = tex2D(ScenePointSampler, uv).rgb;
     float cyan = saturate((min(scene.g, scene.b) - scene.r - 0.125) * 4.0);
-    return lerp(scene, scene.rrr, sceneDepth(uv) >= 0.999999 ? cyan : 0.0);
+    // Cyan atmospheric haze covers geometry as it approaches the horizon.
+    // Apply the sky rejection gradually across that part of the depth buffer.
+    float haze = saturate(sceneDepth(uv) * HazeDepth.x + HazeDepth.y);
+    return lerp(scene, scene.rrr, cyan * haze);
 }
 #endif
 

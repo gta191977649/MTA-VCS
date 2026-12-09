@@ -41,7 +41,6 @@ local MAX_BATCHES_PER_TICK = 4
 local SEARCH_BUDGET_MS = 2
 local SPAWN_ATTEMPTS = 5
 local FAST_SPEED = 20 -- metres per second
-local IMPACT_RESTITUTION = 0.35 -- MTA traffic response tuning
 local MAX_CREATES_PER_TICK = 4
 local MAX_ADMISSIONS_PER_TICK = 20
 local PROBE_TIMEOUT_MS = 1000
@@ -75,7 +74,7 @@ function TrafficRoad.crossing(from, to, x, y, radius)
     return math.abs(distanceFrom - radius) / (math.abs(distanceFrom - radius) + math.abs(distanceTo - radius))
 end
 
-function TrafficRoad.chooseDriver(group, masks, class, firstSlot, loaded, fallback)
+function TrafficRoad.chooseDriver(group, masks, class, firstSlot, loaded, fallback, vehicleModel)
     -- 0x002B3CA0, 0x002B35B0 and 0x002B36C0 use a group roll, then a wrapped
     -- sequence of up to sixteen models with the traffic-class bit at offset 0x3C.
     if group then
@@ -83,7 +82,9 @@ function TrafficRoad.chooseDriver(group, masks, class, firstSlot, loaded, fallba
         for offset = 0, 15 do
             local id = group[(firstSlot + offset) % 16 + 1]
             local mask = id and masks and masks[tostring(id)]
-            if id and (not masks or mask and math.floor(mask / flag) % 2 == 1) and loaded(id) then return id end
+            local profile = (vehicleModel == 231 or vehicleModel == 232) and PedAIModels[id]
+            if id and (not profile or profile[1] ~= 5)
+                and (not masks or mask and math.floor(mask / flag) % 2 == 1) and loaded(id) then return id end
         end
     end
     if fallback and loaded(fallback) then return fallback end
@@ -253,6 +254,13 @@ local function chooseOutgoing(edge, lane, context)
         end
     end
     return nextEdge, lane
+end
+
+local function publishRail(state)
+    state.impactGeneration = (state.impactGeneration or 0) + 1
+    state.resolvedGeneration = nil
+    setElementData(state.vehicle, "npchlc_traffic:impactGeneration", state.impactGeneration, "broadcast", "deny")
+    setElementData(state.vehicle, railTag, true, "broadcast", "deny")
 end
 
 local function releaseRoadControl(state)
@@ -732,7 +740,7 @@ function TrafficRoad.resumeDriver(state, stolen)
     TrafficVisibility.track(ped,"road")
     if state.boat then
         state.rail = true
-        setElementData(car, railTag, true, "broadcast", "deny")
+        publishRail(state)
         followRail(state)
         return vehicles[car] == state
     end
@@ -777,7 +785,7 @@ function TrafficRoad.driverScriptChanged(ped, controlled)
             rejoinRoadAtVehicle(state)
             if state.boat then
                 state.rail = true
-                setElementData(state.vehicle, railTag, true, "broadcast", "deny")
+                publishRail(state)
                 followRail(state)
             else
                 resetPhysicsSequence(state)
@@ -925,8 +933,6 @@ local function applyImpactMotion(state, collider, contact)
     local vx, vy, vz, nativeMotion = railVelocity(state)
     local nx, ny, nz = contact[4], contact[5], contact[6]
     local normalSpeed = vx * nx + vy * ny + vz * nz
-    local targetNormal = 0
-    local yawImpulse
     if collider then
         local cx, cy, cz = getElementVelocity(collider)
         local otherSpeed = cx * nx + cy * ny + cz * nz
@@ -944,28 +950,14 @@ local function applyImpactMotion(state, collider, contact)
         if sample and (getTickCount() - sample.tick) % 4294967296 <= 180 then
             before = sample.vx * nx + sample.vy * ny + sample.vz * nz
         end
-        local target, other = getVehicleHandling(vehicle), getVehicleHandling(collider)
-        targetNormal = before + math.min(1.5, (1 + IMPACT_RESTITUTION) * math.max(0, otherSpeed - before)
-            * other.mass / (target.mass + other.mass))
-        if otherSpeed <= before then targetNormal = normalSpeed end
-        local x, y = getElementPosition(vehicle)
-        yawImpulse = target.mass / math.max(target.mass, target.turnMass) * ((contact[1] - x) * ny - (contact[2] - y) * nx)
-    elseif nativeMotion then
-        return
-    end
-    -- Cruise velocity can already be nonzero before a side impact. Compare
-    -- only the normal component so an existing collision response is retained.
-    local missing = math.min(1.5, math.max(0, targetNormal - normalSpeed))
-    if missing > 0.00001 or not nativeMotion then
-        setElementVelocity(vehicle, vx + nx * missing, vy + ny * missing, vz + nz * missing)
-        if yawImpulse and missing > 0.00001 then
-            local wx, wy, wz = getElementAngularVelocity(vehicle)
-            setElementAngularVelocity(vehicle, wx, wy, wz + math.max(-0.12, math.min(0.12, yawImpulse * missing)))
-        end
+        if not nativeMotion then setElementVelocity(vehicle, vx, vy, vz) end
+        applyVehicleCollision(vehicle, collider, contact[1], contact[2], nx, ny, nz, vx, vy, vz, before, otherSpeed)
+    elseif not nativeMotion then
+        setElementVelocity(vehicle, vx, vy, vz)
     end
 end
 
-local function switchToPhysics(state, collider, contact)
+local function switchToPhysics(state, collider, contact, locallyResolved)
     if not state.rail or state.boat or state.jacker or state.evacuating then return end
     local vehicle = state.vehicle
     local x, y, z = getElementPosition(vehicle)
@@ -982,7 +974,7 @@ local function switchToPhysics(state, collider, contact)
     setElementData(vehicle, railTag, false, "broadcast", "deny")
     setElementFrozen(vehicle, false)
     if contact then
-        applyImpactMotion(state, collider, contact)
+        if not locallyResolved then applyImpactMotion(state, collider, contact) end
     else
         state.awaitingImpactAt = getTickCount()
     end
@@ -1302,7 +1294,7 @@ addEventHandler("npchlc_traffic:abandonedBlocker", resourceRoot, function(vehicl
 end, false)
 
 addEvent("npchlc_traffic:railImpact", true)
-addEventHandler("npchlc_traffic:railImpact", resourceRoot, function(vehicle, other, x, y, z, nx, ny, nz, impulse,ride)
+addEventHandler("npchlc_traffic:railImpact", resourceRoot, function(vehicle, other, x, y, z, nx, ny, nz, impulse,ride, generation, predicted)
     local detached = detachedBikes[vehicle]
     local state = vehicles[vehicle] or detached and detached.road
     if not client or not state or state.boat or state.scriptPaused or state.jacker or state.evacuating then return end
@@ -1329,6 +1321,8 @@ addEventHandler("npchlc_traffic:railImpact", resourceRoot, function(vehicle, oth
         local agreement = nx * (vx - ox) + ny * (vy - oy) + nz * (vz - oz)
         if agreement < 0 then nx, ny, nz = -nx, -ny, -nz end
     end
+    if generation and (generation ~= state.impactGeneration or generation == state.resolvedGeneration) then return end
+    local locallyResolved = owner and predicted == true and generation and otherVehicle
     if otherVehicle and finite(impulse) and not detached then
         if TrafficVehicleCollision.driverReaction(state, other, impulse, now,
             observers[getVehicleOccupant(other, 0)], nx, ny, nz) then
@@ -1353,10 +1347,12 @@ addEventHandler("npchlc_traffic:railImpact", resourceRoot, function(vehicle, oth
         end
     end
     if not detached and state.rail then
-        switchToPhysics(state, otherVehicle and other or nil, contact)
+        switchToPhysics(state, otherVehicle and other or nil, contact, locallyResolved)
+        if not state.rail then state.resolvedGeneration = generation end
     elseif not detached and awaitingImpact then
         state.awaitingImpactAt = nil
-        applyImpactMotion(state, otherVehicle and other or nil, contact)
+        state.resolvedGeneration = generation
+        if not locallyResolved then applyImpactMotion(state, otherVehicle and other or nil, contact) end
     end
     if fall and isElement(state.driver) and not isPedDead(state.driver) then
         local aboard=getPedOccupiedVehicle(state.driver)
@@ -2116,7 +2112,7 @@ local function patrolDuty(state, now, x, y, z)
             HLC:setNPCDriveSpeed(state.driver,state.cruiseSpeed/50)
             if state.boat then
                 state.rail=true
-                setElementData(state.vehicle,railTag,true,"broadcast","deny")
+                publishRail(state)
                 followRail(state)
             elseif not state.rail then resumeCruise(state) end
         end
@@ -2431,7 +2427,7 @@ local function syncerDistanceSquared(player, x, y, z, dimension)
 end
 
 local function replaceDistantSyncer(state, oldOwner, x, y, z)
-    local range = syncRadius - EDGE_WIDTH
+    local range = oldOwner and syncRadius - EDGE_WIDTH or syncRadius
     local nearest, distance = nil, range ^ 2
     for _, player in ipairs(getElementsWithinRange(x, y, z, range, "player", 0, state.dimension) or {}) do
         if player ~= oldOwner then
@@ -2511,6 +2507,18 @@ local function stalledOnRail(state, owner, distance, x, y, z, now)
     return true
 end
 
+local function areaCap(player, x, y, z, densityFactor)
+    local mission=TrafficRoad.missionDensities and TrafficRoad.missionDensities[player]
+    if mission then densityFactor=densityFactor*mission.factor end
+    if densityMode == "scheduled" then
+        return math.min(MAX_PER_TRAFFIC_AREA,
+            TrafficRoadPopulation.cap(graph.roadPopulation, x, y, z, getTime(), gameDay, densityFactor))
+    end
+    local profile = TrafficPopulation.sample(graph.population, x, y, z, (getTime()))
+    if not profile then return 0 end
+    return math.min(MAX_PER_TRAFFIC_AREA, TrafficRoadPopulation.zoneTarget(profile, densityFactor))
+end
+
 local function spawn(candidate, ground, player)
     local x, y, dimension = candidate.x, candidate.y, candidate.dimension
     for _, kind in ipairs({"vehicle", "ped", "player"}) do
@@ -2522,7 +2530,7 @@ local function spawn(candidate, ground, player)
     local level, response
     if vcsServices then level,response=TrafficGroundPolice.response(player) end
     if candidate.boat then
-        model,original,class=TrafficAmbient.chooseBoat(candidate.playerX,candidate.playerY,candidate.playerZ,
+        model,original,class=TrafficAmbient.chooseBoat(x,y,ground,
             level or 0, vcsServices and TrafficGroundPolice.available(player,response))
     else
         if vcsServices then
@@ -2530,6 +2538,11 @@ local function spawn(candidate, ground, player)
             if not model then model,original,class,incident=PedServices.dispatch(x,y,ground,dimension,player) end
         end
         if not model then
+            -- A probe may cross into a zone whose roads are closed to ambient traffic at this hour.
+            if areaCap(player, x, y, ground, density("cars")) == 0 then
+                record("zoneClosed")
+                return
+            end
             for attempt=1,(vcsServices and level>0 and 5 or 1) do
                 model,original,class=chooseTrafficCivilianVehicle(x,y,ground,false)
                 if model or original~="police" or not vcsServices then break end
@@ -2553,15 +2566,23 @@ local function spawn(candidate, ground, player)
     local profile = TrafficPopulation.sample(graph.population,
         candidate.playerX, candidate.playerY, candidate.playerZ, (getTime()))
     local group = profile and graph.population.pedGroups[profile.pedestrianGroupId + 1]
-    local originalDriver = vcsServices and (class==13 and original==204 and TrafficGroundPolice.viceModel() or PedServices.crewModel(original) or PedServices.policeCrewModel(original))
+    local originalDriver
+    if graph.edition == "SLUS-21590 USA v1.00" and (original == 183 or original == 226) then
+        -- CPopulation::AddPedInCar, 0x002B3EE0: the Cabbie and Taxi driver is HMOCA.
+        originalDriver = 35
+    elseif vcsServices then
+        originalDriver = class == 13 and original == 204 and TrafficGroundPolice.viceModel()
+            or PedServices.crewModel(original) or PedServices.policeCrewModel(original)
+    end
     local populationType
     if vcsServices and not originalDriver then
         originalDriver, populationType = PedWeapons.gangOccupant(original, graph.population, TrafficAmbient.getPedestrianModel)
     end
     originalDriver = originalDriver or TrafficRoad.chooseDriver(group, graph.pedestrianDriverMasks, class,
-        math.random(0, 15), TrafficAmbient.getPedestrianModel, graph.fallbackDriverModelId)
-    if not originalDriver then record("modelUnavailable") return end
-    local driverModel = TrafficAmbient.getPedestrianModel(originalDriver)
+        math.random(0, 15), TrafficAmbient.getPedestrianModel, graph.fallbackDriverModelId,
+        graph.edition == "SLUS-21590 USA v1.00" and original)
+    local driverModel = originalDriver and TrafficAmbient.getPedestrianModel(originalDriver)
+    if not driverModel then record("modelUnavailable") return end
     -- The server uses the collision box of the MTA base model. Client-only
     -- model replacement is applied separately by the VCS model catalog.
     local _, minimumY, minimumZ, _, maximumY = models:getModelBoundingBox(model)
@@ -2625,7 +2646,7 @@ local function spawn(candidate, ground, player)
         if original==204 then TrafficGroundPolice.commitVice() end
     end
     setElementFrozen(vehicle, false)
-    setElementData(vehicle, railTag, true, "broadcast", "deny")
+    publishRail(state)
     followRail(state)
     if not vehicles[vehicle] then record("creationFailed") return false end
     TrafficVisibility.track(vehicle, "road")
@@ -2848,6 +2869,29 @@ local function candidateInRange(candidate, x, y, vx, vy, visible)
         or visible ~= true and squared <= (candidate.boat and 90 or 60) ^ 2
 end
 
+-- Give a closing driver time to receive the target's native sync before contact.
+local function prepareCollisionSync(player, sample, now)
+    for _, target in ipairs(getElementsWithinRange(sample.px,sample.py,sample.pz,45,"vehicle",0,sample.dimension) or {}) do
+        local state = vehicles[target]
+        if state and state.rail and not state.boat and not state.jacker and not state.evacuating
+            and not state.scriptPaused and getVehicleOccupant(target,0)==state.driver
+            and (not state.collisionOwnerAt or (now-state.collisionOwnerAt)%4294967296 > 900) then
+            local x,y,z = getElementPosition(target)
+            local vx,vy = railVelocity(state)
+            local dx,dy = x-sample.px,y-sample.py
+            local rx,ry = 50*(sample.x-vx),50*(sample.y-vy)
+            local speed2 = rx*rx+ry*ry
+            local t = speed2 > 4 and (dx*rx+dy*ry)/speed2
+            if t and t >= 0 and t < 0.85 and (dx-rx*t)^2+(dy-ry*t)^2 < 5.76
+                and math.abs(z-sample.pz) < 2 then
+                if getElementSyncer(target)==player or setElementSyncer(target,player,false) then
+                    state.collisionOwnerAt=now
+                end
+            end
+        end
+    end
+end
+
 local function updateObservers()
     observerList = getElementsByType("player")
     local now = getTickCount()
@@ -2873,6 +2917,7 @@ local function updateObservers()
             sample.px,sample.py,sample.pz=getElementPosition(occupant)
             sample.dimension,sample.interior=dimension,interior
             observer.impactSamples[observer.impactIndex] = sample
+            if interior == 0 then prepareCollisionSync(player, sample, now) end
         elseif occupant ~= observer.impactVehicle then
             observer.impactVehicle = nil
         end
@@ -2914,18 +2959,6 @@ local function densityCentre(player, x, y)
     if not observer.speed or observer.speed <= FAST_SPEED then return x, y end
     local lead = math.min(syncRadius * 0.5, observer.speed * (1 + math.max(0, getPlayerPing(player)) * 0.001))
     return x + observer.vx * lead, y + observer.vy * lead
-end
-
-local function areaCap(player, x, y, z, densityFactor)
-    local mission=TrafficRoad.missionDensities and TrafficRoad.missionDensities[player]
-    if mission then densityFactor=densityFactor*mission.factor end
-    if densityMode == "scheduled" then
-        return math.min(MAX_PER_TRAFFIC_AREA,
-            TrafficRoadPopulation.cap(graph.roadPopulation, x, y, z, getTime(), gameDay, densityFactor))
-    end
-    local profile = TrafficPopulation.sample(graph.population, x, y, z, (getTime()))
-    if not profile then return 0 end
-    return math.min(MAX_PER_TRAFFIC_AREA, TrafficRoadPopulation.zoneTarget(profile, densityFactor))
 end
 
 local function boatCap(x, y, z)
@@ -3296,8 +3329,10 @@ local function tick()
             end
             local distance = syncerDistanceSquared(syncer, x, y, z, state.dimension)
             if not syncer then
-                record("despawnNoSyncer")
-                release(state)
+                if not replaceDistantSyncer(state, nil, x, y, z) then
+                    record("despawnNoSyncer")
+                    release(state)
+                end
             elseif distance > syncRadius ^ 2 then
                 if not replaceDistantSyncer(state, syncer, x, y, z) then
                     record("despawnOutOfRange")

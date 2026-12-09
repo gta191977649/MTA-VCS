@@ -18,6 +18,7 @@ local weights, fromWeights = {[initialWeather]=1}, nil
 local blendDuration, syncedRain = 60000, nil
 local lastSample, blendStart, lastMinute
 local interiorWeather, colour, streetView
+local cutscenePalette
 local lastCameraInterior, outdoorClouds
 local customSun = false
 local worldProperties = {"AmbientColor", "AmbientObjColor", "DirectionalColor", "Illumination",
@@ -123,7 +124,11 @@ local function update(force)
     if #rows ~= 192 then return end
     local cameraInterior = getCameraInterior()
     local indoorColour = colour
-    if indoorColour == nil and cameraInterior ~= 0 then indoorColour = DEFAULT_COLOUR end
+    if cutscenePalette then
+        indoorColour = cutscenePalette.row
+    elseif indoorColour == nil and cameraInterior ~= 0 then
+        indoorColour = DEFAULT_COLOUR
+    end
     local indoors = indoorColour ~= nil
     local now = getTickCount()
     local hour, minute = getTime()
@@ -148,10 +153,10 @@ local function update(force)
         v[field] = value
     end
     if indoors then
-        local extra = rows[(interiorWeather or EXTRA_COLOURS) * 24 + indoorColour + 1]
+        local extra = rows[(not cutscenePalette and interiorWeather or EXTRA_COLOURS) * 24 + indoorColour + 1]
         for field = 1, 15 do v[field] = extra[field] end
         -- A shop window looks out into the active outdoor weather.
-        if not streetView then
+        if cutscenePalette or not streetView then
             for field = 16, 21 do v[field] = extra[field] end
         end
         for field = 29, 38 do v[field] = extra[field] end
@@ -174,6 +179,7 @@ local function update(force)
     VCSWeather.data = {
         values=v, indoors=indoors, amb=rgb(1), amb_obj=rgb(4), amb_bl=rgb(7), amb_obj_bl=rgb(10),
         directional=rgb(13), dirMult=1, sky_top=rgb(16), sky_bot=rgb(19),
+        extraColourLightDirection=cutscenePalette and cutscenePalette.direction,
         sun_core=rgb(22), sun_corona=rgb(25), sun_size=v[28],
         sprite_size=v[29], sprite_brightness=v[30], farClp=clip, fogSt=fog, fogginess=fogginess,
         wetRoads=wetRoads, rain=indoors and 0 or (syncedRain or 0.5*wetRoads), rainbow=rainbow, cloudsAlpha=cloudsAlpha,
@@ -240,6 +246,33 @@ end
 function getTimeCycleValue(key)
     return VCSWeather.data[key]
 end
+
+-- A remote cutscene camera has its own SCM area/palette while the local
+-- player's ENEX and underlying outdoor weather continue to update normally.
+function setCutsceneExtraColour(row, direction)
+    if row ~= false and (type(row) ~= "number" or row % 1 ~= 0 or row < 0 or row > 23) then return false end
+    if direction and (type(direction) ~= "table" or type(direction[1]) ~= "number"
+        or type(direction[2]) ~= "number" or type(direction[3]) ~= "number") then return false end
+    local owner = sourceResource or getThisResource()
+    if cutscenePalette and cutscenePalette.owner ~= owner then return false end
+    cutscenePalette = {owner=owner, row=row or nil, direction=direction}
+    if running then update(true) end
+    return true
+end
+
+function clearCutsceneExtraColour()
+    if not cutscenePalette or cutscenePalette.owner ~= (sourceResource or getThisResource()) then return false end
+    cutscenePalette = nil
+    if running then update(true) end
+    return true
+end
+
+addEventHandler("onClientResourceStop", root, function(stopped)
+    if cutscenePalette and cutscenePalette.owner == stopped then
+        cutscenePalette = nil
+        if running then update(true) end
+    end
+end)
 
 local function validWeather(weather)
     return type(weather) == "number" and nativeWeathers[weather] ~= nil

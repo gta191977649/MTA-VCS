@@ -17,6 +17,8 @@ local previousRoute
 local transition
 local houseExit
 local passageSerial=0
+local FADE_OUT_MS = 300
+local LANDING_TIMEOUT_MS = 6000
 local cooldown = 0
 local blockedShape
 
@@ -126,7 +128,8 @@ local function travel(target, routeId, entering, shape, skipHouseMenu)
         routeId = routeId, entering = entering, sourceShape = shape,
     }
     if not transition.vehicle then setElementFrozen(localPlayer, true) end
-    fadeCamera(false, 0.3)
+    transition.fadeStarted = getTickCount()
+    fadeCamera(false, FADE_OUT_MS / 1000)
     passageSerial=passageSerial+1
     transition.serial,transition.target=passageSerial,target
     transition.timer=setTimer(function() finish(target,false) end,4000,1)
@@ -153,26 +156,35 @@ addEventHandler("enex:passageReady",resourceRoot,function(serial)
     transition.authorized=true
     local target=transition.target
     killTimer(transition.timer)
-    transition.timer = setTimer(function()
+    local function enter()
         setElementInterior(localPlayer, target.interior)
         setElementPosition(localPlayer, target.spawnX, target.spawnY, target.floorZ + 0.85)
         setElementRotation(localPlayer, 0, 0, target.heading)
-        if enginePreloadWorldArea then
-            enginePreloadWorldArea(target.spawnX, target.spawnY, target.floorZ, "collisions")
-        end
-        local attempts = 0
-        transition.timer = setTimer(function()
-            attempts = attempts + 1
-            local landingX, landingY, landingZ = findLanding(target)
-            if landingX then
-                setElementPosition(localPlayer, landingX, landingY, landingZ)
-                triggerServerEvent("enex:landed",resourceRoot,serial,landingX,landingY,landingZ)
+        local started = getTickCount()
+        local function checkLanding()
+            local x, y, z = findLanding(target)
+            if x then
+                setElementPosition(localPlayer, x, y, z)
+                triggerServerEvent("enex:landed", resourceRoot, serial, x, y, z)
                 finish(target, true)
-            elseif attempts >= 24 then
+            elseif (getTickCount() - started) % 4294967296 >= LANDING_TIMEOUT_MS then
                 finish(target, false)
             end
-        end, 250, 24)
-    end, 350, 1)
+        end
+        checkLanding()
+        if not transition then return end
+        if enginePreloadWorldArea then
+            enginePreloadWorldArea(target.spawnX, target.spawnY, target.floorZ, "collisions")
+            checkLanding()
+        end
+        if transition then transition.timer = setTimer(checkLanding, 100, 0) end
+    end
+    local elapsed = (getTickCount() - transition.fadeStarted) % 4294967296
+    if elapsed >= FADE_OUT_MS then
+        enter()
+    else
+        transition.timer = setTimer(enter, FADE_OUT_MS - elapsed, 1)
+    end
 end,false)
 
 local function parsePortal(xml, name, label)

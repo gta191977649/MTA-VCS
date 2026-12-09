@@ -50,7 +50,7 @@ function clearMenu(menu)
     if visible==menu then selected=1 end
     return true
 end
-function isMenuVisible() return visible~=nil end
+function isMenuVisible() return visible~=nil or (Hud.movieMenuActive and Hud.movieMenuActive()) or false end
 function getVisibleMenu() return visible or false end
 function hideMenuForPlayer(menu)
     if visible~=menu then return false end

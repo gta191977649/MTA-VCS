@@ -63,8 +63,9 @@ local function polePosition(m, ahead, paired, exclude)
     local x,y,z = unpack(m[4])
     local fx,fy = x+m[2][1]*ahead,y+m[2][2]*ahead
     local best, bestDist, bestPole
-    for _,obj in ipairs(getElementsWithinRange(fx,fy,z,50,"building",0,getElementDimension(localPlayer))) do
-        local bounds = poles[string.lower(getElementID(obj) or "")]
+    for _,obj in ipairs(getElementsWithinRange(fx,fy,z,50,nil,0,getElementDimension(localPlayer))) do
+        local id = string.lower(getElementID(obj) or "")
+        local bounds = poles[(id:gsub("_%x%x%x%x%x$", ""))]
         if bounds and obj ~= exclude then
             local t = getElementMatrix(obj)
             local dist = (x-t[4][1])^2+(y-t[4][2])^2

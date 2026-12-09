@@ -28,6 +28,11 @@ resourceDefinedProperties = {}
 mapLoadGenerations  = {}   -- invalidates queued Async work when a map stops
 mapLoadStartTicks   = {}
 unloadingResources  = {}
+
+function isMapLoaded(name)
+    return mapElements[name] ~= nil and not unloadingResources[name]
+end
+
 imgLinkedDFFModels  = {}   -- resource -> model IDs linked with engineImageLinkDFF
 requestedTXDModels  = {}   -- resource -> model IDs assigned with engineSetModelTXDID
 nativeModelOwners   = {}   -- stock model ID -> owning resource/logical definition

@@ -32,13 +32,17 @@ end
 
 -- MAIN.SCM 0156 assigns the gang cars. 002B3CA0 scans from GANG1 upwards,
 -- so GANG7 has priority over GANG9 for their shared vehicle, model 171.
-local gangCarGroup = {[267]=1, [265]=2, [269]=3, [209]=4, [174]=5, [231]=6, [171]=7, [184]=8}
+-- Older graphs only carry gangModels. These are their original bootstrap assignments.
+local legacyGangVehicles = {267, 265, 269, 209, 174, 231, 171, 184, 171}
 
 function PedWeapons.gangOccupant(originalVehicle, population, loaded)
-    local group = gangCarGroup[originalVehicle]
-    local pair = group and population and population.gangModels and population.gangModels[group]
-    if not pair then return end
-    local model = pair[math.random(1, 2)]
-    if loaded(model) then return model, group + 6 end
-    return 14 -- The native occupant factory uses the ordinary street ped here.
+    if not population or not population.gangModels then return end
+    for group, vehicle in ipairs(population.gangVehicles or legacyGangVehicles) do
+        if vehicle == originalVehicle then
+            local pair = population.gangModels[group]
+            local model = pair[math.random(1, 2)]
+            if loaded(model) then return model, group + 6 end
+            return 14 -- The native occupant factory uses the ordinary street ped here.
+        end
+    end
 end

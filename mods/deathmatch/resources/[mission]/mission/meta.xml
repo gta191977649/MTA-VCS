@@ -8,6 +8,9 @@
     <include resource="server_coldata" />
     <include resource="wanted" />
     <script src="main.lua" type="server" />
+    <export function="beginPoolActivity" type="server" />
+    <export function="endPoolActivity" type="server" />
+    <export function="isPlayerOnMission" type="server" />
     <file src="assets/service_animations.ifp" />
     <script src="service_poses.lua" type="server" />
     <script src="service_poses_c.lua" type="client" cache="false" />

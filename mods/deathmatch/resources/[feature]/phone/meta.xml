@@ -1,0 +1,47 @@
+<meta>
+    <info name="Phone" type="script" description="Handset, mechanic and personal vehicle locator" />
+    <include resource="account" />
+    <include resource="radio" />
+    <include resource="frontend" />
+    <include resource="mradar" />
+    <include resource="marker" />
+    <include resource="personal_vehicle" />
+    <include resource="npchlc_traffic" />
+    <script src="server.lua" type="server" />
+    <script src="settings.lua" type="client" cache="false" />
+    <script src="apps/apps.lua" type="shared" cache="false" />
+    <script src="apps/snake.lua" type="shared" cache="false" />
+    <script src="apps/maze.lua" type="shared" cache="false" />
+    <script src="apps/minesweeper.lua" type="shared" cache="false" />
+    <script src="apps/go.lua" type="shared" cache="false" />
+    <script src="apps/tetris.lua" type="shared" cache="false" />
+    <script src="games_server.lua" type="server" />
+    <script src="display.lua" type="client" cache="false" />
+    <script src="client.lua" type="client" cache="false" />
+    <file src="sfx/select.wav" />
+    <file src="sfx/back.wav" />
+    <file src="icon/net.png" />
+    <file src="sfx/ringtones/109.wav" />
+    <file src="sfx/ringtones/COOLROOM.wav" />
+    <file src="sfx/ringtones/CREDITCHECK.wav" />
+    <file src="sfx/ringtones/default.mp3" />
+    <file src="sfx/ringtones/DRIVE.wav" />
+    <file src="sfx/ringtones/FUNKINTIME.wav" />
+    <file src="sfx/ringtones/GETDOWN.wav" />
+    <file src="sfx/ringtones/INTOSOMETHING.wav" />
+    <file src="sfx/ringtones/KATJASWALTZ.wav" />
+    <file src="sfx/ringtones/SOLO.wav" />
+    <file src="sfx/ringtones/SWINGIT.wav" />
+    <file src="sfx/ringtones/THEONEFORME.wav" />
+    <file src="theme/bugershot.png" />
+    <file src="theme/cluckin.png" />
+    <file src="theme/princess_1.png" />
+    <file src="theme/princess_2.png" />
+    <file src="theme/rusty.png" />
+    <file src="theme/sprunk.png" />
+    <file src="theme/whiz.png" />
+    <export function="openPhone" type="client" />
+    <export function="closePhone" type="client" />
+    <export function="isPhoneVisible" type="client" />
+    <export function="pushNotification" type="shared" />
+</meta>

@@ -723,6 +723,13 @@ local function drawAltimeter()
 	return true
 end
 
+function getRadarFramePosition()
+    local x, y, diameter = getVcsRadarRect(guiGetScreenSize())
+    -- radardisc has a two-texel transparent margin on its 64px square.
+    local inset = RADAR_RECTANGLE and 0 or math.floor(diameter * 2 / 64 + 0.5)
+    return x + inset, y + inset
+end
+
 local function drawRadarShader()
 
 	-- TODO: move scaling by speed into shader (?)

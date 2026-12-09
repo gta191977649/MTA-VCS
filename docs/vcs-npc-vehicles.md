@@ -2,6 +2,16 @@
 
 US PS2 `SLUS_215.90`. D is the original driver, J the jacker, V the vehicle and P a passenger. The current objective lives at ped+0x8A4 and body state at +0x8C4. Record both even when their numeric values coincide.
 
+## Population groups
+
+The US disc stores 71 pedestrian groups of 16 slots and 13 civilian vehicle groups in `PS2/GAME.DTZ`. Groups 0 through 8 cover road traffic and 9 through 12 cover boats. The 168 zones reference 335 population records. The importer applies the freeroam setup commands in `MAIN.SCM` before exporting those records. The zone chooses the vehicle class by cumulative thresholds. The streamed vehicle model supplies its frequency within the class (`0x00432888`, `0x00432A38`, `0x00432B38`).
+
+For ambient road traffic the server samples the confirmed road surface at the spawn coordinates. When a proposal crosses a zone boundary, the destination supplies the vehicle group and can close its roads to ambient traffic at that hour. For example, GOLF1 admits the Caddy (184) during the day and has zero vehicle density at night.
+
+The nine `0155` and nine `0156` commands at SCM offsets `0xF659..0xF6DD` assign each gang its pedestrian pair and vehicle. A territory draw requires both pedestrian models and the assigned vehicle (`0x00432E20`). The occupant factory searches gangs in script order, so the Admiral shared by two gangs takes its crew from the first matching entry.
+
+For the Cabbie (183) and Taxi (226), `CPopulation::AddPedInCar` at `0x002B3CA0` branches to `0x002B3EE0` for the driver. It selects HMOCA (35), pedestrian type 4, with stat 31 (`STAT_TAXIDRIVER`). Passengers use ordinary group selection. A Benson, Mule or Yankee takes its driver from the observer's day or night pedestrian group. The factory checks up to 16 slots against the vehicle class bit in the pedestrian model's mask at `+0x3C`, then uses model 14 if it exhausts the group.
+
 ## Jacking an occupied car
 
 `0x002FD838` takes an animation association and J. Read V from J+0x480 and D from V+0x384. This diagram begins after the ordinary driver-dispute branch's entry and door checks.

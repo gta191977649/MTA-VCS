@@ -16,7 +16,7 @@ import zlib
 
 from lupa.lua51 import LuaRuntime
 
-from import_vcs_traffic import ROAD_MAP, assemble, encode_json
+from import_vcs_traffic import ROAD_MAP, assemble, encode_json, read_population
 from vehicle_impact_import import export as export_collision_handling, export_decisions, export_service_sound
 from ped_services_check import main as check_ped_services
 from vcs_model_assets import chunks, vehicle_material_textures
@@ -1845,7 +1845,7 @@ def check_gang_weapons(disc):
         for sample, original in zip((49, 50), pair):
             check(model, index, sample, original, host[original])
     lua.execute("""
-        local pop = {gangModels = {}}
+        local pop = {gangModels = {}, gangVehicles = {267,265,269,209,174,231,171,184,171}}
         for i = 1, 9 do pop.gangModels[i] = {200+i, 300+i} end
         local ids = {267, 265, 269, 209, 174, 231, 171, 184}
         for group, car in ipairs(ids) do
@@ -1855,6 +1855,10 @@ def check_gang_weapons(disc):
             assert(model == 14 and role == nil)
         end
         assert(PedWeapons.gangOccupant(207, pop) == nil)
+        pop.gangVehicles[1] = 230
+        assert(PedWeapons.gangOccupant(267, pop) == nil)
+        local model, role = PedWeapons.gangOccupant(230, pop, function() return true end)
+        assert(model == 201 and role == 7)
         local golfer = PedAI.attach(element("ped"), 105)
         assert(golfer.profile.pedType == 4 and golfer.tasks.originalWeapon == nil)
     """)
@@ -1904,6 +1908,18 @@ def check_ped_personalities(disc):
         assert(bindTrafficPedestrianModel(48, 46))
         assert(PedAI.attach(hot, 34).profile == profile and profile.temper == 70)
         assert(TrafficAmbient.getPedestrianModel(48) == 46)
+        local thief = element("player")
+        for _, entry in ipairs({{35,80,16,"reclaim"}, {19,10,40,"flee"}, {58,10,56,"flee"}}) do
+            local ped = element("ped")
+            TrafficModelBindings.tag(ped, entry[1])
+            local before = PedAI.attach(ped, entry[1]).profile
+            assert(before.temper == entry[2] and before.fear == entry[3])
+            assert(PedCarjack.decide(before, 0, false, thief, thief, true) == entry[4])
+            ped.syncer = thief
+            assert(PedAI.attach(ped).profile == before)
+        end
+        local golfer = PedAIRules.profile(106, 14)
+        assert(golfer.pedType == 14 and golfer.statId == 14 and golfer.temper == 60 and golfer.fear == 35)
         local native = element("ped")
         function getValidPedModels() return {48} end
         TrafficModelBindings.load({modelIdSpace="mta"})
@@ -2003,8 +2019,8 @@ def check_assets(disc, vcs_pc):
     if ped_archive.is_file():
         check_pedestrian_jaw(read_archive(ped_archive), 75)
     street_assets = read_archive(RUNTIME / "ped_models/street.img")
-    assert {"ped_123.dff", "ped_152.dff"} <= street_assets.keys()
-    check_pedestrian_jaw(street_assets, 100)
+    assert {"ped_35.dff", "ped_123.dff", "ped_152.dff"} <= street_assets.keys()
+    check_pedestrian_jaw(street_assets, 101)
     police_assets = read_archive(RUNTIME / "ped_models/police.img")
     assert set(police_assets) == {f"ped_{model}.dff" for model in (9, 10, 11, 117, 118, 119)}
     check_pedestrian_jaw(police_assets, 6)
@@ -2287,12 +2303,104 @@ def check_reaction_latency():
     print("80-ped crowd: same-tick punch dispatch, same-tick flee probe and reply dispatch, staggered hearing passed")
 
 
+def check_population_groups(disc):
+    path = RUNTIME / "paths/generated/vcs_traffic.json"
+    if path.is_file():
+        graph = json.loads(path.read_bytes())
+    elif disc:
+        graph, _ = assemble(disc)
+    else:
+        print("Full population table check requires the generated traffic graph or --disc")
+        return
+    population = graph["population"]
+    if disc:
+        extracted, _, _ = read_population(zlib.decompress((disc / "PS2/GAME.DTZ").read_bytes()),
+                                          (disc / "MAIN.SCM").read_bytes())
+        assert encode_json(extracted) == encode_json(population)
+    lua = LuaRuntime()
+    load(lua, RUNTIME, ["traffic_population.lua"])
+    api = lua.globals().TrafficPopulation
+    index = api.build(lua.table_from(population, recursive=True), lambda: None)
+    lua.execute(SERVER_MOCK)
+    lua.execute("""
+        exports = {npc_hlc={}}
+        TrafficVisibility = {pedestrianRange=65, pedestrianMaxScale=1.5}
+        TrafficModelBindings = {get=function(id) return id end, getPedestrian=function(id) return id end}
+    """)
+    load(lua, RUNTIME, ["traffic_ambient.lua"])
+    lua.globals().TrafficAmbient.start(lua.table_from({
+        "population": index, "vehicleModelRules": lua.table_from(graph["vehicleModelRules"], recursive=True),
+    }), lambda _: 1)
+    check_draw = lua.eval("""
+        function(x, y, z, hour, water, category, within, class, expected)
+            local draws = {category, within, 0}
+            math.random = function(low, high)
+                local roll = table.remove(draws, 1)
+                assert(low <= roll and roll <= high)
+                return roll
+            end
+            local model, original, picked = chooseTrafficCivilianVehicle(x, y, z, water, hour)
+            if expected == "police" then
+                assert(not model and original == expected)
+            else
+                assert(model and model == original and picked == class)
+                if expected then assert(original == expected) end
+            end
+            return original
+        end
+    """)
+    for rule in graph["vehicleModelRules"]:
+        group = rule["trafficClass"]
+        if 0 <= group < 13:
+            assert index.vehicleGroupByModel[rule["originalId"]] == group
+    zones = population["zones"]
+    tested_zones = set()
+    for zone in zones:
+        xyz = [(zone["min" + axis] + zone["max" + axis]) / 2 for axis in "XYZ"]
+        if zone is zones[0]:
+            xyz[2] = zone["minZ"]
+        expected = next((other for other in zones[1:] if all(
+            other["min" + axis] <= v <= other["max" + axis] for axis, v in zip("XYZ", xyz))), zones[0])
+        tested_zones.add(expected["id"])
+        for hour, period in ((5, "day"), (19, "night")):
+            group_id = population["records"][expected[period]]["values"][35]
+            for slot, model in enumerate(population["pedGroups"][group_id]):
+                sample = api.sample(index, *xyz, hour, slot)
+                assert sample.zoneId == expected["id"] and sample.pedestrianGroupId == group_id
+                assert sample.originalModelId == (model if model >= 0 else False)
+        for hour, period in ((7, "night"), (8, "day"), (18, "day"), (19, "night")):
+            values = population["records"][expected[period]]["values"]
+            police = values[23]
+            if police:
+                check_draw(*xyz, hour, False, police - 1, 0, None, "police")
+            lower = police
+            for gang, upper in enumerate(values[14:23]):
+                if upper > lower:
+                    check_draw(*xyz, hour, False, lower, 0, 14 + gang, population["gangVehicles"][gang])
+                lower = upper
+            for water, start, end in ((False, 0, 9), (True, 9, 13)):
+                if not water and lower >= 1000:
+                    continue
+                base = values[start] if water else 0
+                previous = base
+                for group in range(start, end):
+                    upper = values[group + 1]
+                    if upper > previous:
+                        for roll in (previous - base, upper - base - 1):
+                            model = check_draw(*xyz, hour, water, 999, roll, group, None)
+                            assert model in population["vehicleGroups"][group]
+                    previous = upper
+    assert tested_zones == {zone["id"] for zone in zones}
+    print(f"Verified day/night pedestrian slots, civilian car and boat groups, police and gang intervals in {len(tested_zones)} zones")
+
+
 def check_ambient():
     lua = LuaRuntime()
     lua.execute(SERVER_MOCK)
     lua.execute('exports = {npc_hlc = {}}')
     load(lua, RUNTIME, ["traffic_visibility.lua", "traffic_visibility_s.lua", "traffic_model_bindings.lua", "ped_ai_profiles.lua",
-                        "ped_social.lua", "ped_ambient_wait.lua", "ped_mugging.lua", "ped_theft.lua", "traffic_ambient.lua"])
+                        "ped_social.lua", "ped_ambient_wait.lua", "ped_mugging.lua", "ped_theft.lua",
+                        "traffic_road_population.lua", "traffic_ambient.lua"])
     lua.execute("""
     local function noop() end
     local attached, damage, jacker = {}, {}, {}
@@ -2332,6 +2440,8 @@ def check_ambient():
     local function all() return true end
     assert(ambient.pickVehicleModel(rules, 0, all, function() return 2 end) == 171)
     assert(ambient.pickVehicleModel(rules, 0, all, function() return 3 end) == 172)
+    assert(ambient.pickVehicleModel(rules, 0, all, zero, {[172]=0}) == 172)
+    assert(not ambient.pickVehicleModel(rules, 0, all, zero, {[171]=1}))
 
     local player = element("player")
     local driver, car = element("ped"), element("vehicle")
@@ -2396,20 +2506,36 @@ def check_ambient():
     ambient.start(graph, function() return 1 end)
     do
         local sample, resolve = TrafficPopulation.sample, TrafficModelBindings.get
+        local waterDensity = 1
         TrafficPopulation.sample = function(_,x,y,z)
             assert(x==11 and y==22 and z==3)
-            return {dayProfileId=0}
+            return {dayProfileId=0, vehicleDensity=waterDensity}
         end
-        TrafficModelBindings.get = function(id) return ({[247]=473,[219]=430})[id] end
+        TrafficModelBindings.get = function(id) return ({[247]=473,[219]=430,[184]=457})[id] end
         graph.population.records = {{values=row}}
         graph.vehicleModelRules = {{originalId=247,trafficClass=9,frequency=1}}
         row[24]=0
         local model, id, class = ambient.chooseBoat(11,22,3,0,false)
         assert(model==473 and id==247 and class==9)
+        waterDensity = 0
+        assert(not ambient.chooseBoat(11,22,3,0,false))
         model,id,class = ambient.chooseBoat(11,22,3,3,true)
         assert(model==430 and id==219)
+        waterDensity = 1
         graph.vehicleModelRules = {}
         assert(not ambient.chooseBoat(11,22,3,0,false))
+        -- The police threshold occupies the first interval, followed by the nine gangs.
+        local oldRoll, oldPedModel = math.random, ambient.getPedestrianModel
+        graph.population.gangModels, graph.population.gangVehicles = {[8]={105,106}}, {[8]=184}
+        row[22], row[24] = 1000, 0
+        math.random = function() return 900 end
+        ambient.getPedestrianModel = function(id) return id == 105 or id == 106 end
+        model, id, class = chooseTrafficCivilianVehicle(11,22,3,false,12)
+        assert(model == 457 and id == 184 and class == 21)
+        ambient.getPedestrianModel = function(id) return id == 105 end
+        assert(not chooseTrafficCivilianVehicle(11,22,3,false,12))
+        graph.population.gangModels, graph.population.gangVehicles = nil, nil
+        math.random, ambient.getPedestrianModel, row[22] = oldRoll, oldPedModel, 12
         row[24],TrafficPopulation.sample,TrafficModelBindings.get = 4,sample,resolve
     end
     driver.vehicle = nil
@@ -2506,7 +2632,31 @@ def check_ambient():
     assert(ambient.adoptDriver(driver, player, car, 34))
     assert(ambient.isManagedPed(driver) and jacker[driver] == player)
     assert(getTrafficAmbientStatus().pedestrians == 1)
+    assert(driver.syncer == player)
+    -- The first on-foot sample can still describe a distant position.
+    driver.vehicle, driver.x = nil, player.x + 200
+    tick()
+    assert(ambient.isManagedPed(driver) and not driver.destroyed)
+    -- A visible driver with no reachable sidewalk survives the wander timeout.
+    local nearby = getElementsWithinRange
+    local second = element("player", player.x)
+    getElementsWithinRange = function(x, y, z, radius, kind, ...)
+        if kind == "player" then return {second} end
+        return nearby(x, y, z, radius, kind, ...)
+    end
+    driver.x, driver.syncer, reachResult = player.x, nil, {}
+    now = now + 9000
+    tick()
+    assert(ambient.isManagedPed(driver) and not getElementData(driver, TrafficVisibility.retiringKey))
+    assert(driver.syncer == second)
+    getElementsWithinRange = nearby
+    -- Ordinary distance cleanup resumes once the handoff has completed.
+    driver.x = player.x + 200
+    tick()
+    assert(driver.destroyed)
     deliver("onElementDestroy", driver)
+    driver = element("ped")
+    driver.vehicle, reachResult = car, {1}
     ambient.stop()
     assert(getTrafficAmbientStatus().pedestrians == 0 and created[1].destroyed)
 
@@ -2819,10 +2969,56 @@ def check_vehicle_pursuit():
     print("Vehicle pursuit passes, braking, native exit gates and bounded rerouting passed")
 
 
+def check_parked_placement():
+    lua = LuaRuntime()
+    lua.execute(SERVER_MOCK)
+    load(lua, ROOT / "mods/deathmatch/resources/[feature]/placement/car_park", ["client.lua"])
+    lua.execute("""
+    localPlayer, car = element("player"), element("vehicle")
+    local ground, grade, bank, roof = 10, 0.15, -0.1, 12
+    local ready, solid, kind = false, true, "Automobile"
+    exports = {eagleLoader={isMapLoaded=function() return ready end},
+        vcs_model={HasModelLoaded=function() return true end,
+        getVcsVehicleGroundGeometry=function() return {{2,-0.5,0.4},{-2,-0.5,0.4}} end}}
+    function getElementsByType() return {car} end
+    function isElementStreamedIn() return true end
+    function getVehicleType() return kind end
+    function getWaterLevel() return 10 end
+    function getElementBoundingBox() return -1,-2.5,-0.7,1,2.5,1 end
+    function processLineOfSight(x,y,top,_,__,bottom)
+        local floor=ground+x*bank+y*grade
+        if roof<=top and roof>=bottom then return true,x,y,roof,nil,0,0,1 end
+        if solid and floor<=top and floor>=bottom then return true,x,y,floor,nil,0,0,1 end
+        return false
+    end
+    local commits=0
+    function triggerServerEvent(name,_,vehicle,serial,height,clearance,pitch,roll)
+        assert(name=="placement:placeOnRoad" and vehicle==car and serial==5 and height==ground)
+        if kind=="Boat" then assert(clearance==0.05 and pitch==0 and roll==0)
+        else assert(math.abs(clearance-.9)<.001 and math.abs(pitch-math.deg(math.atan(grade)))<.001
+            and math.abs(roll+math.deg(math.atan(bank)))<.001) end
+        commits=commits+1
+    end
+    setElementData(car,"placement:parking",{0,0,10,5,0})
+    timers[500]()
+    assert(commits==0)
+    ready=true
+    timers[500]()
+    assert(commits==1)
+    now=now+3000
+    solid,roof=false,100
+    timers[500]()
+    assert(commits==1)
+    kind="Boat"
+    timers[500]()
+    assert(commits==2)
+    """)
+
+
 def check_road(disc=None, vcs_pc=None):
     client = LuaRuntime()
     client.execute(SERVER_MOCK)
-    load(client, RUNTIME, ["traffic_visibility.lua", "traffic_world_c.lua"])
+    load(client, RUNTIME, ["traffic_visibility.lua", "traffic_impact.lua", "traffic_world_c.lua"])
     client.execute("""
     localPlayer = element("player")
     local mine, victim = element("vehicle"), element("vehicle")
@@ -2850,6 +3046,34 @@ def check_road(disc=None, vcs_pc=None):
     assert(#impulses == 3 and impulses[3] == 80)
     timers[350]()
     assert(not getElementData(victim,"npchlc_traffic:impactPending"))
+    -- A new rail generation resolves the missing impulse before the network event.
+    setElementData(victim,"npchlc_traffic:impactGeneration",2)
+    setElementData(victim,"npchlc_traffic:rail",true)
+    mine.vx=0.8
+    now=now+500
+    function getVehicleHandling() return {mass=1000,turnMass=2000} end
+    function setElementVelocity(v,x,y,z) v.vx,v.vy,v.vz=x,y,z end
+    function getElementAngularVelocity() return 0,0,0 end
+    function setElementAngularVelocity(v,x,y,z) v.spin=z end
+    function triggerServerEvent(_,_,v,other,x,y,z,nx,ny,nz,force,ride,generation,resolved)
+        assert(v==victim and generation==2 and resolved and math.abs(v.vx-.54)<.0001)
+    end
+    deliver("onClientVehicleCollision",victim,mine,50,0,0,1,0,1,0,0,120)
+    assert(victim.spin < 0)
+    applyVehicleCollision(victim,mine,0,1,1,0,0,victim.vx,0,0,0,.8)
+    assert(math.abs(victim.vx-.54)<.0001)
+    -- The striking driver can predict against a target owned by a spectator.
+    -- Only the owner's report may suppress the server fallback.
+    local remote=element("vehicle",2)
+    setElementData(remote,TrafficVisibility.profileKey,"road")
+    setElementData(remote,"npchlc_traffic:impactGeneration",3)
+    setElementData(remote,"npchlc_traffic:rail",true)
+    function triggerServerEvent(_,_,v,other,x,y,z,nx,ny,nz,force,ride,generation,resolved)
+        assert(v==remote and other==mine and generation==3 and not resolved)
+        assert(math.abs(v.vx-.54)<.0001)
+    end
+    deliver("onClientVehicleCollision",mine,remote,120,0,1,0,0,-1,0,0,50)
+    mine.vx=0
     local walker=element("ped")
     setElementData(walker,TrafficVisibility.profileKey,"pedestrian")
     function getVehicleHandling() return {mass=1400} end
@@ -2934,6 +3158,19 @@ def check_road(disc=None, vcs_pc=None):
     deliver("npchlc_traffic:worldProbe",resourceRoot,44,"road",
         {{1,0,0,"boat"},{2,0,0,"boat"},{3,0,0,"boat"},{4,0,0,"boat"},{2,0,0}})
     assert(not reply[1] and reply[2][1]==0 and reply[3][1]==7 and not reply[4] and not reply[5])
+    local point = {{2,0,0,"boat"}}
+    deliver("npchlc_traffic:worldProbe",resourceRoot,44,"road",point,true)
+    assert(not next(reply))
+    local loaded = false
+    function getResourceFromName(name) return name == "eagleLoader" and {} end
+    function getResourceState() return "running" end
+    exports = {eagleLoader={isMapLoaded=function(_, name) return name == "vcs" and loaded end}}
+    deliver("npchlc_traffic:worldProbe",resourceRoot,44,"road",point,true)
+    assert(not next(reply))
+    loaded = true
+    surfaces[2] = 6
+    deliver("npchlc_traffic:worldProbe",resourceRoot,44,"road",point,true)
+    assert(reply[1][1] == 6)
 
     """)
     load(client, RUNTIME, ["traffic_passengers_c.lua"])
@@ -2974,7 +3211,7 @@ def check_road(disc=None, vcs_pc=None):
                         "traffic_graph.lua", "traffic_world.lua", "traffic_road_population.lua",
                         "ped_ai_profiles.lua", "ped_ai_rules.lua", "ped_weapons.lua", "ped_objectives.lua", "ped_ai_tasks.lua", "ped_ai.lua",
                         "ped_carjack.lua", "traffic_passengers.lua", "traffic_collision_handling.lua", "traffic_crash_decisions.lua",
-                        "traffic_vehicle_collision.lua", "traffic_vehicle_pursuit.lua", "ped_road_injury.lua", "traffic_road.lua"])
+                        "traffic_impact.lua", "traffic_vehicle_collision.lua", "traffic_vehicle_pursuit.lua", "ped_road_injury.lua", "traffic_road.lua"])
     lua.execute("""
     local response = TrafficRoad.sirenResponse
     -- Siren travels north. The target's forward vector and its velocity are independent.
@@ -3030,6 +3267,7 @@ def check_road(disc=None, vcs_pc=None):
     end
     function setElementDimension(e, dimension) e.dimension = dimension end
     function getTime() return 12, 59 end
+    function getVehicleVariant() return 0, 255 end
     function getVehicleType() return "Automobile" end
     function isVehicleLocked() return false end
     function getVehicleDoorState() return 0 end
@@ -3191,13 +3429,16 @@ def check_road(disc=None, vcs_pc=None):
             return (model==473 or model==493 or model==484) and "Boat" or "Automobile"
         end
         function getPlayerWantedLevel() return 0 end
+        local waterPoint
         function TrafficAmbient.chooseBoat(x,y,z,wanted,available)
-            assert(x==player.x and y==player.y and wanted==0 and not available)
+            assert(waterPoint and x==waterPoint[1] and y==waterPoint[2] and z==0)
+            assert(x~=player.x and wanted==0 and not available)
             return 473,233,9
         end
         local function waterOnly(kind) return kind=="boats" and 1 or 0 end
         local function waterProbe(z)
             local packet = assert(packets[#packets],"water path did not reach the production probe")
+            waterPoint = packet[1][3][1]
             local values = {}
             for i,point in ipairs(packet[1][3]) do
                 assert(point[4]=="boat")
@@ -3400,7 +3641,10 @@ def check_road(disc=None, vcs_pc=None):
     -- already has forward motion and a partial lateral collision response.
     timers[150]()
     vehicle.vx, vehicle.vy, vehicle.vz = -0.22, 0.1, 0.03
-    deliver("npchlc_traffic:railImpact", resourceRoot, vehicle, collider, vehicle.x - 1, -1, vehicle.z, 0, 1, 0)
+    local generation = assert(getElementData(vehicle,"npchlc_traffic:impactGeneration"))
+    deliver("npchlc_traffic:railImpact", resourceRoot, vehicle, collider, vehicle.x - 1, -1, vehicle.z, 0, 1, 0,20,nil,generation-1,true)
+    assert(vehicle.vy==0.1)
+    deliver("npchlc_traffic:railImpact", resourceRoot, vehicle, collider, vehicle.x - 1, -1, vehicle.z, 0, 1, 0,20,nil,generation,false)
     assert(not vehicle.frozen and vehicle.vx == -0.22 and vehicle.vz == 0.03
         and math.abs(vehicle.vy - 1.35 * 0.4 * 2 / 3) < 0.0001)
     assert(vehicle.spin < 0)
@@ -3432,7 +3676,11 @@ def check_road(disc=None, vcs_pc=None):
     assert(lost.syncer == distant)
     lost.syncer = nil
     tick()
+    assert(not lost.destroyed and lost.syncer == distant)
+    distant.x, lost.syncer = 1000, nil
+    tick()
     assert(lost.destroyed and lost.driver.destroyed and getTrafficRoadStatus().despawnNoSyncer == 1)
+    distant.x = 500
     vehicle.driver, driver.vehicle = player, nil
     deliver("onVehicleEnter", vehicle, player, 0, driver)
     deliver("onVehicleExit", vehicle, driver, 0, player)
@@ -3484,6 +3732,47 @@ def check_road(disc=None, vcs_pc=None):
         for index in ipairs(packet[1][3]) do values[index] = {0, false} end
         client = packet.owner
         deliver("npchlc_traffic:worldProbeResult", resourceRoot, packet[1][1], {values, 0, 1})
+    end
+
+    do
+        local sample = TrafficPopulation.sample
+        TrafficPopulation.sample = function(population, x, ...)
+            local profile = sample(population, x, ...)
+            if x > player.x + 20 then profile.vehicleDensity = 0 end
+            return profile
+        end
+        players, created, packets = {player}, {}, {}
+        TrafficRoad.start(graph, function() return 1 end)
+        tick()
+        answerProbe(assert(packets[1]))
+        tick()
+        assert(#created == 0 and (getTrafficRoadStatus().zoneClosed or 0) > 0,
+            ("spawned %d vehicles, rejected %s closed-zone points"):format(#created, tostring(getTrafficRoadStatus().zoneClosed)))
+        TrafficRoad.stop()
+        TrafficPopulation.sample = sample
+    end
+
+    do
+        local picker, resolve = chooseTrafficCivilianVehicle, TrafficAmbient.getPedestrianModel
+        local group, masks = graph.population.pedGroups[1], graph.pedestrianDriverMasks
+        graph.edition = "SLUS-21590 USA v1.00"
+        graph.population.pedGroups[1] = {34, 19}
+        graph.pedestrianDriverMasks = {["34"]=1, ["19"]=0x33}
+        TrafficAmbient.getPedestrianModel = function(id)
+            return (id == 35 or id == 19) and 7 or resolve(id)
+        end
+        for _, row in ipairs({{183,6,35}, {226,6,35}, {236,4,19}, {216,5,19}}) do
+            chooseTrafficCivilianVehicle = function() return 400, row[1], row[2] end
+            players, created, packets = {player}, {}, {}
+            TrafficRoad.start(graph, function() return 1 end)
+            tick()
+            answerProbe(assert(packets[1]))
+            tick()
+            assert(getElementData(created[1].driver, "npchlc_traffic:originalModel") == row[3])
+            TrafficRoad.stop()
+        end
+        graph.edition, graph.population.pedGroups[1], graph.pedestrianDriverMasks = nil, group, masks
+        chooseTrafficCivilianVehicle, TrafficAmbient.getPedestrianModel = picker, resolve
     end
 
     do
@@ -5900,11 +6189,13 @@ def main():
     check_hlc()
     check_race_overtaking()
     check_reaction_latency()
+    check_population_groups(args.disc)
     check_ambient()
     check_car_service()
     check_ped_services()
     check_vehicle_pursuit()
     check_gang_weapons(args.disc)
+    check_parked_placement()
     check_road(args.disc, args.vcs_pc_dir)
     check_road_injuries()
     check_pedestrian_avoidance()

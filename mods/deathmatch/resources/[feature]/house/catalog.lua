@@ -18,6 +18,7 @@ Houses = {
         buy={544.4,-196.4,13.637}, save={580.006470,-358.399292,41.837502},
         spawn={577,-360,41.688,90}, interior=212, dimension=0},
     clymenus = {name="The Clymenus Suite", price=50000, route="SAFE_BEACH", garage=915, exit={251.3438,-162.0632,28.76318},
+        radio={speaker={248.29,-176.33,33.35}, interaction={248.53,-175.67,33.36}, defaultStation=6},
         buy={261.8,-172.0,11.44189}, save={255.6124,-176.7641,28.76318},
         spawn={254.6124,-176.7641,28.76318,237.9043}, interior=27, dimension=0},
 }

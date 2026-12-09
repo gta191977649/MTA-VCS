@@ -72,10 +72,11 @@ end
 
 -- 0x003C8CD8 registers each streamed model's class and frequency at 0x00432E90.
 -- 0x00432A38 uses the first cumulative frequency greater than or equal to the roll.
-function TrafficAmbient.pickVehicleModel(rules, class, available, rollWithinClass)
+function TrafficAmbient.pickVehicleModel(rules, class, available, rollWithinClass, membership)
     local eligible, total = {}, 0
     for _, rule in ipairs(rules or {}) do
-        if rule.trafficClass == class and available(rule.originalId) then
+        if rule.trafficClass == class and (not membership or membership[rule.originalId] == class)
+            and available(rule.originalId) then
             total = total + rule.frequency
             eligible[#eligible + 1] = {id = rule.originalId, upper = total}
         end
@@ -135,19 +136,28 @@ function chooseTrafficCivilianVehicle(x, y, z, water, hour)
     if not graph or not TrafficModelBindings or type(water) ~= "boolean" then return false end
     local values = currentPopulationRecord(x, y, z, hour or getTime())
     if not values then return false end
-    local class, reserved = TrafficAmbient.vehicleClass(values, water, rollBelow(1000), rollBelow)
+    local class, reserved, gang = TrafficAmbient.vehicleClass(values, water, rollBelow(1000), rollBelow)
+    if reserved == "territory" and graph.population.gangVehicles then
+        -- 00432E20 requires both gang pedestrians before returning their car.
+        local index = gang + 1
+        local pair, id = graph.population.gangModels[index], graph.population.gangVehicles[index]
+        if TrafficAmbient.getPedestrianModel(pair[1]) and TrafficAmbient.getPedestrianModel(pair[2]) then
+            return TrafficModelBindings.get(id), id, 14 + gang
+        end
+    end
     if not class then return false, reserved end
     local originalId = TrafficAmbient.pickVehicleModel(graph.vehicleModelRules, class,
-        TrafficModelBindings.get, rollBelow)
+        TrafficModelBindings.get, rollBelow, graph.population.vehicleGroupByModel)
     return originalId and TrafficModelBindings.get(originalId) or false, originalId, class
 end
 
--- 00430290 keeps the observer's zone record when a candidate lands on a water edge.
+-- Use the confirmed water surface for multiplayer population boundaries.
 function TrafficAmbient.chooseBoat(x, y, z, wanted, pursuitAvailable)
-    local values = currentPopulationRecord(x, y, z, (getTime()))
+    local values, profile = currentPopulationRecord(x, y, z, (getTime()))
     if not values then return false end
     local police = wanted >= 2 and pursuitAvailable and (wanted > 2 or rollBelow(31) > 15)
     if not police then
+        if TrafficRoadPopulation.zoneTarget(profile, density("boats")) == 0 then return false end
         for attempt = 1, (wanted > 0 and 5 or 1) do
             police = rollBelow(1000) < values[24]
             if not police then break end
@@ -157,7 +167,8 @@ function TrafficAmbient.chooseBoat(x, y, z, wanted, pursuitAvailable)
     for attempt = 1, 10 do
         local class = TrafficAmbient.vehicleClass(values, true, 0, rollBelow)
         if not class then return false end
-        local original = TrafficAmbient.pickVehicleModel(graph.vehicleModelRules, class, TrafficModelBindings.get, rollBelow)
+        local original = TrafficAmbient.pickVehicleModel(graph.vehicleModelRules, class,
+            TrafficModelBindings.get, rollBelow, graph.population.vehicleGroupByModel)
         if original then
             -- The native predecremented counter expires even on a tenth successful draw.
             if attempt < 10 then return TrafficModelBindings.get(original), original, class end
@@ -481,8 +492,27 @@ function TrafficAmbient.adoptDriver(ped, player, vehicle, originalModelId, roadS
     if not hlc:isHLCEnabled(ped) and not hlc:enableHLCForNPC(ped,"walk") then return false end
     PedAI.attach(ped, graph.modelIdSpace ~= "mta" and originalModelId or nil)
     local _, _, rotation = getElementRotation(ped)
-    trackActor(ped,{owner = player or getElementSyncer(ped), queued = 0, rejoining = true, blockedSince = getTickCount(),
-        hitAt = recoveryMs and getTickCount(), recoveryMs = recoveryMs,
+    local now = getTickCount()
+    local owner = getElementSyncer(ped)
+    local exitPosition
+    if isElement(vehicle) then
+        exitPosition = {getElementPosition(vehicle)}
+        if not owner then
+            local x, y, z = unpack(exitPosition)
+            local nearby = getElementsWithinRange(x, y, z, TrafficVisibility.pedestrianRange,
+                "player", getElementInterior(ped), getElementDimension(ped)) or {}
+            local vehicleOwner = getElementSyncer(vehicle)
+            local witness = nearby[1]
+            for _, observer in ipairs(nearby) do
+                if observer == player then witness = player break end
+                if observer == vehicleOwner then witness = vehicleOwner end
+            end
+            if witness and setElementSyncer(ped, witness, false) then owner = witness end
+        end
+    end
+    trackActor(ped,{owner = owner or player, queued = 0, rejoining = true, blockedSince = now,
+        formerOccupant = exitPosition ~= nil, exitPosition = exitPosition, exitAt = now,
+        hitAt = recoveryMs and now, recoveryMs = recoveryMs,
         originalModelId = originalModelId, heading = math.floor(-rotation / 45 + 0.5) % 8})
     hlc:clearNPCTasks(ped)
     hlc:setNPCWalkSpeed(ped, "walk")
@@ -528,7 +558,7 @@ local function advancePedestrian(ped, state)
         or getElementInterior(ped) ~= getElementInterior(player) then
         local nearby = getElementsWithinRange(x, y, z, 80, "player", getElementInterior(ped), getElementDimension(ped))
         player = nearby and nearby[1]
-        if not player then removeActor(ped) return end
+        if not player then return false end
         state.owner = player
     end
     if state.rejoining then
@@ -613,7 +643,7 @@ local function onDamage(loss)
     PedAI.damaged(source, loss)
 end
 
-local function hasNearbyObserver(ped, x, y, z)
+local function nearbyObserver(ped, x, y, z)
     local observers = getElementsWithinRange(x, y, z, maxPedestrianRange,
         "player", getElementInterior(ped), getElementDimension(ped)) or {}
     for _, player in ipairs(observers) do
@@ -621,7 +651,7 @@ local function hasNearbyObserver(ped, x, y, z)
         local horizontal = (px - x) ^ 2 + (py - y) ^ 2
         local radius = TrafficVisibility.pedestrianRange * TrafficVisibility.pedestrianScale(player)
         if horizontal <= radius ^ 2 and horizontal + (pz - z) ^ 2 <= maxPedestrianRange ^ 2 then
-            return true
+            return player
         end
     end
     return false
@@ -746,7 +776,14 @@ local function updateWander(ped,state,x,y,now)
         end
     end
     if state.blockedSince and (now - state.blockedSince) % 4294967296 > blockedRouteTimeout then
-        removeActor(ped, true)
+        -- updateActors already checked for a nearby observer. A yard may
+        -- have no reachable sidewalk after a driver leaves its vehicle.
+        if state.formerOccupant then
+            state.failedAnchor, state.blockedSince, state.retryAt = nil, now, now
+            state.rejoining = true
+        else
+            removeActor(ped, true)
+        end
     elseif state.queued < 2 and (not state.retryAt or (now - state.retryAt) % 4294967296 >= 250) then
         if advancePedestrian(ped, state) == false then state.retryAt = now end
     end
@@ -770,10 +807,24 @@ local function updateActors()
         else
             PedAI.sampleHealth(ped)
             local x, y, z = getElementPosition(ped)
-            if not hasNearbyObserver(ped, x, y, z) then
-                removeActor(ped)
-            elseif not updateBehavior(ped,state,now) and actors[ped]==state and not isPedInVehicle(ped) then
-                updateWander(ped,state,x,y,now)
+            -- Seat ownership can clear before the first on-foot position packet.
+            if state.exitPosition and (now - state.exitAt) % 4294967296 >= 3000 then
+                state.exitPosition = nil
+            end
+            local observer = nearbyObserver(ped, x, y, z)
+            if not observer then
+                if not state.exitPosition or not nearbyObserver(ped, unpack(state.exitPosition)) then
+                    removeActor(ped)
+                end
+            else
+                if state.formerOccupant and not getElementSyncer(ped)
+                    and (not state.syncAttempt or (now - state.syncAttempt) % 4294967296 >= 500) then
+                    state.syncAttempt = now
+                    if setElementSyncer(ped, observer, false) then state.owner = observer end
+                end
+                if not updateBehavior(ped,state,now) and actors[ped]==state and not isPedInVehicle(ped) then
+                    updateWander(ped,state,x,y,now)
+                end
             end
         end
     end

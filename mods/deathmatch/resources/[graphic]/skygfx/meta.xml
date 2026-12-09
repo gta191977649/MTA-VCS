@@ -136,6 +136,8 @@
     <export function="getVcsRenderedSun" type="client"/>
     <export function="getVcsSunDirection" type="client"/>
     <export function="getTimeCycleValue" type="client"/>
+    <export function="setCutsceneExtraColour" type="client"/>
+    <export function="clearCutsceneExtraColour" type="client"/>
     <export function="createVcsMarkerMaterial" type="client"/>
     <export function="getVcsMarkerLighting" type="client"/>
     <export function="getVcsWeather" type="client"/>

@@ -32,6 +32,7 @@
 	<script src="traffic_actors.lua" type="server" />
 	<script src="traffic_world.lua" type="server" />
 	<script src="traffic_pursuit_exit_c.lua" type="client" />
+	<script src="traffic_impact.lua" type="shared" />
 	<script src="traffic_world_c.lua" type="client" />
 	<script src="traffic_stinger_c.lua" type="client" />
 	<script src="traffic_debug.lua" type="server" />
