@@ -380,7 +380,8 @@ end
 local function requestDefinitionModelID(resourceName, data)
     local nativeValue = definitionNativeModel(data)
     if nativeValue == nil then
-        return requestModelID(data.id, resourceName)
+        local timed = tonumber(data.timeIn) and tonumber(data.timeOut)
+        return requestModelID(data.id, resourceName, timed and "timed-object" or "object")
     end
 
     local modelID = resolveSAModelID(nativeValue)
@@ -755,7 +756,20 @@ function loadMapDefinitions(resourceName, mapDefinitions, last, onDefinitionsRea
     end
 
     local failedDefinitions = 0
-    Async:foreach(mapDefinitions, function(data)
+    -- Allocate the timed models (including LODs) before ordinary scenery
+    -- consumes the custom ID budget and starts using stock fallback slots.
+    local orderedDefinitions = {}
+    for _, data in ipairs(mapDefinitions) do
+        if tonumber(data.timeIn) and tonumber(data.timeOut) then
+            orderedDefinitions[#orderedDefinitions + 1] = data
+        end
+    end
+    for _, data in ipairs(mapDefinitions) do
+        if not (tonumber(data.timeIn) and tonumber(data.timeOut)) then
+            orderedDefinitions[#orderedDefinitions + 1] = data
+        end
+    end
+    Async:foreach(orderedDefinitions, function(data)
         if mapLoadGenerations[resourceName] ~= loadGeneration or not resourceElements[resourceName] then
             return
         end

@@ -16,6 +16,7 @@
     <script src="service_poses_c.lua" type="client" cache="false" />
     <script src="sling.lua" type="server" />
     <script src="profile.lua" type="server" />
+    <export function="restorePlayerArmour" type="server" />
     <script src="main_c.lua" type="client" cache="false" />
     <script src="golf_data.lua" type="shared" cache="false" />
     <script src="golf.lua" type="server" />

@@ -25,6 +25,7 @@
     <script type="client" src="client/debug_helper.lua" />
     <script type="client" src="client/cache_helper.lua" />
     <script type="client" src="client/asset_loader.lua" />
+    <script type="client" src="client/moving_things.lua" />
     <script type="client" src="client/element_stream.lua" />
     <script type="client" src="client/map_loader.lua" />
     <script type="client" src="client/water_loader.lua" />

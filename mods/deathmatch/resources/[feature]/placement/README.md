@@ -15,9 +15,26 @@ white primary paint (255, 255, 255) and dark red secondary paint (176, 0, 0).
 The vehicle factory resolves this default when creating original model 189.
 Placement retains the remaining generator colour, alarm and lock fields as data.
 
-`pickups/weapons.lua` contains the 52 fixed INITPU weapon locations. Compatible
-SA weapons are used as approximations; unsupported VCS-only weapons are logged.
-Mission, shop and unlockable weapon pickups are not included. Respawn is 30 s.
+The US PS2 `MAIN.SCM` initialization thread `INITPU` creates 123 permanent
+pickups in the exterior world. They comprise 52 weapons with explicit ammunition,
+33 health pickups, 26 armour pickups and 12 police bribes. Each pickup uses the
+scripted XYZ. Run `python tools/import_vcs_pickups.py "<US disc directory>" --check`
+to compare the positions, weapon identities and ammunition against the disc.
+
+Health and armour refill to the player's current cap. Full players leave the
+pickup available. Bribes remove one wanted star on foot or in a vehicle. Weapons,
+health and armour become available again after six minutes, bribes after five.
+For a shared pickup, players in its interior and dimension must also leave a
+ten-unit horizontal radius before it reappears.
+
+The client displays the original world models from `pickups/models.img`.
+Run `python tools/import_pickup_models.py "<US disc directory>" --check` to
+verify the converted meshes and textures. The inventory mappings in
+`pickups/weapons.lua` use MTA weapon slots. For example, binoculars use the
+camera's zoom and the M249 shares the M4 inventory weapon with the M16.
+Freeroam keeps the INITPU rocket launcher and sniper rifle available. The
+original story's SAFEHOU thread can temporarily remove those two. Shops,
+safehouse rewards and mission-created objects have separate activation rules.
 
 `collectables/balloons.lua` contains all 99 coordinates from 99RED. It is data
 only: object rendering, shooting, persistent per-player progress and rewards

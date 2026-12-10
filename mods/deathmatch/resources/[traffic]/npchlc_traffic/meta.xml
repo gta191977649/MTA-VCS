@@ -162,6 +162,7 @@
     <script src="interiors/native_shop_staff.lua" type="client" />
     <script src="interiors/shop_staff_c.lua" type="client" />
     <script src="interiors/shopkeepers_c.lua" type="client" />
+    <script src="interiors/club.lua" type="shared" />
     <script src="interiors/club_c.lua" type="client" />
     <script src="interiors/club_s.lua" type="server" />
     <file src="interiors/audio/Malibu.mp3" />

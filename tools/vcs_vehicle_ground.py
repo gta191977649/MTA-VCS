@@ -97,9 +97,16 @@ def read_archive(path):
             if name.endswith(".dff"):
                 stream.seek(sector * 2048)
                 container, length, _ = struct.unpack("<III", stream.read(12))
-                if container != 0x10 or length + 12 > size * 2048:
+                offset = sector * 2048
+                available = size * 2048
+                if container == 0x2B and length + 24 <= available:
+                    offset += length + 12
+                    available -= length + 12
+                    stream.seek(offset)
+                    container, length, _ = struct.unpack("<III", stream.read(12))
+                if container != 0x10 or length + 12 > available:
                     raise ValueError(f"Invalid IMG entry {name}")
-                stream.seek(sector * 2048)
+                stream.seek(offset)
                 models[name] = stream.read(length + 12)
     return models
 

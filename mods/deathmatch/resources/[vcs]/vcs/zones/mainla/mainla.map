@@ -75,7 +75,7 @@
     <building posX="-695.052246" posY="-1567.966064" posZ="3.068882" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="lodks31" uniqueID="10866" />
     <building posX="-679.522766" posY="-1514.014404" posZ="2.907372" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="lodks32" uniqueID="10871" />
     <building posX="-1036.319214" posY="-1466.532471" posZ="18.590202" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="lodkfuel02" uniqueID="11607" />
-    <object posX="-877.837769" posY="-1478.923828" posZ="113.204697" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="lodnetopa0" lowLOD="true" lodNear="100.00" lodBounds="-915.805 -1483.233 -766.777 -1472.390" />
+    <object posX="-877.837769" posY="-1478.923828" posZ="113.204697" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="lodnetopa0" lowLOD="true" />
     <building posX="-876.956177" posY="-1478.082520" posZ="77.110733" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="lodnebasea0" uniqueID="11608" />
     <building posX="-903.693298" posY="-1266.180542" posZ="15.087031" rotX="-0.000002" rotY="0.000004" rotZ="67.000013" interior="0" dimension="0" id="lodpaynspray" uniqueID="10994" />
     <building posX="-838.049622" posY="-1498.138794" posZ="14.337869" rotX="0.000002" rotY="0.000000" rotZ="-22.000004" interior="0" dimension="0" id="lodwaretank" uniqueID="11609" />
@@ -138,7 +138,7 @@
     <building posX="-1185.485596" posY="-661.410767" posZ="16.082018" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="lodmiland179" uniqueID="11695" />
     <building posX="-849.924133" posY="-866.697388" posZ="18.620007" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="loduild034" uniqueID="11088" />
     <object posX="-865.875793" posY="-36.583496" posZ="43.191864" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="vcs_model_2198" uniqueID="11288" forceObject="true" />
-    <object posX="-849.924133" posY="-866.697388" posZ="18.620007" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="lodha_winb" forceObject="true" lowLOD="true" />
+    <object posX="-849.924133" posY="-866.697388" posZ="18.620007" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="lodha_winb" forceObject="true" uniqueID="window_1865" />
     <building posX="-732.352966" posY="-925.798645" posZ="9.586668" rotX="0.000000" rotY="-0.000000" rotZ="-4.000000" interior="0" dimension="0" id="lodbridgesupp01" uniqueID="11051" />
     <building posX="-802.967041" posY="-775.927307" posZ="-6.205070" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="lodtlehabroad" uniqueID="11086" />
     <building posX="-871.023254" posY="-786.260498" posZ="12.020935" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="lodhawaste2" uniqueID="11134" />

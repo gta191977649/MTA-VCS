@@ -80,13 +80,13 @@ local function moveWorldPlacements(dimension)
     playerX, playerY = getElementPosition(localPlayer)
     cameraX, cameraY = getCameraMatrix()
     for element, interior in pairs(worldPlacements) do
-        if isElement(element) and getElementDimension(element) ~= dimension then
+        if isElement(element) and getPlacementDimension(element) ~= dimension then
             local x, y = getElementPosition(element)
             local radius = getElementRadius(element)
             local near = radius and (100 + radius)^2 or math.huge
             if interior ~= 0 or getElementType(element) ~= "building"
                 or (x-playerX)^2 + (y-playerY)^2 <= near or (x-cameraX)^2 + (y-cameraY)^2 <= near then
-                setElementDimension(element, dimension)
+                setPlacementDimension(element, dimension)
             elseif withinViewDistance(element, cameraX, cameraY) then
                 visibleBuildings[#visibleBuildings + 1] = element
             else
@@ -112,7 +112,7 @@ addEventHandler("onClientPreRender", root, function()
     while #visibleBuildings + #distantBuildings > 0 do
         local queue = #visibleBuildings > 0 and visibleBuildings or distantBuildings
         local element = table.remove(queue)
-        if isElement(element) then setElementDimension(element, dimension) end
+        if isElement(element) then setPlacementDimension(element, dimension) end
         if getTickCount() - started >= 2 then break end
     end
 end, false, "high+110")
@@ -907,8 +907,10 @@ function streamElement(
             physicsRoot = streetLight == 1295 and overrides and overrides.physicsRoot or nil,
         }
     end
-    local worldBuilding = worldPlacement and not streetLight
-    local isBuilding = worldBuilding or (not streetLight and dimension == 0 and inWorldBounds and not forceObject
+    local definition = resourceDefinitions[ownerResource] and resourceDefinitions[ownerResource][id]
+    local moving = definition and definition.rootAnimation == "heading"
+    local worldBuilding = worldPlacement and not streetLight and not moving
+    local isBuilding = worldBuilding or (not moving and not streetLight and dimension == 0 and inWorldBounds and not forceObject
         and not requiresObjectPhysics and (elementType == 'building' or (preferStaticBuildings and preferBuilding)))
     local resolvedModel = getResourceModelID(ownerResource, id)
         or defaultIDs[id]
@@ -952,6 +954,10 @@ function streamElement(
     if not element then
         outputDebugString2(string.format("Error: Failed to create element for ID %s.", tostring(id)))
         return
+    end
+
+    if moving then
+        registerMovingThing(element, ownerResource, definition, xr, yr, zr)
     end
 
     if interior ~= 0 then setElementInterior(element, interior) end

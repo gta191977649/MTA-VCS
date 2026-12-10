@@ -1,6 +1,36 @@
 VCSGraphics = {}
 local world, prop, propAlpha, foliage, threshold, blurCross, blurDiagonal, compose
-local solidProp, shopProp, shopShadow
+local solidProp, shopProp, shopShadow, additiveWorld
+local bulbStrip, marquee
+local streetFixture
+local fixtureBindings = setmetatable({}, {__mode="k"})
+-- Native SA fixtures used by Eagle. Metal and signal-case textures are
+-- shared with other models, so bind them to individual objects.
+local signalMaterials = {"lamppost", "Tafficlights"}
+local poleMaterials = {"lampost_16clr"}
+local fixtureMaterials = {
+    [1283]=signalMaterials, [1284]=signalMaterials, [1297]={"Metal1_128"},
+    [1290]=poleMaterials, [1226]=poleMaterials, [1294]={"lamppost"},
+    [1232]=poleMaterials, [1231]=poleMaterials, [1215]={"Alumox64"}, [1295]=poleMaterials,
+}
+
+local function bindStreetFixture(element)
+    if getElementType(element) ~= "object" then return end
+    local materials = fixtureMaterials[getElementModel(element)]
+    local previous = fixtureBindings[element]
+    if previous == materials then return end
+    for _, name in ipairs(previous or {}) do
+        engineRemoveShaderFromWorldTexture(streetFixture, name, element)
+    end
+    for _, name in ipairs(materials or {}) do
+        engineApplyShaderToWorldTexture(streetFixture, name, element, false)
+    end
+    fixtureBindings[element] = materials
+end
+
+local function updateStreetFixture()
+    bindStreetFixture(source)
+end
 local thresholdUsesDepth
 local scene, bloomA, bloomB, historyA, historyB
 local width, height, bloomWidth, bloomHeight
@@ -24,6 +54,19 @@ local solidPropTextures = {
 -- Glass inherits its native blend and depth state.
 local propTextures = {"taed6cbc2a90c9328", "t05d769aae6ec4f43"}
 local foliageTextures = {"t74b33c6b1464e0e7", "tc83ca87425fa0a90", "t6ff82561bbf6cdfa"}
+-- DFF material rasters used by additive IDE definitions, including their LODs.
+local additiveTextures = {
+    "t04b63069e2496c16", "t101cda792f655b8f", "t15f89af94a369c83", "t2482a9c495a38667",
+    "t326bc67583894696", "t36d997f1503e75ea", "t39ac1d823a76230b", "t39fa1a2847adb15f",
+    "t40f01bb31221ca84", "t44b2b404603085fe", "t50fc63f0160ee5a3", "t5a80c72d45b640da",
+    "t75d9bb4642376af8", "t76a6776fd810fce2", "t7a5abcf6ed225f57", "t928c68f33cb5b39b",
+    "t964d95061f3f3f82", "t97e62aa74504e870", "t98725145e467af0d", "ta339fdde6d3a458d",
+    "ta48a73372ff08fcd", "ta8070bc3e74409e0", "tb32f897efae2c2f7",
+    "tbb5b6ea45f598452", "tc62ef45dc0fd6824", "td58718f4f1227a06", "tdab301bc3db19940",
+    "tdf2b8266ab151faf", "te02cd15f90f03e63", "te8b24a535c609e21", "tea17a59682f3b9a4",
+    "tf93ab2c7274c83b1", "tfbd45a528b24c0a4", "vcsw_t75d9bb4642376af8",
+    "vcsw_tfbd45a528b24c0a4",
+}
 local propAlphaTextures = {
     "tba7ab4be6c600554", "t54995f7792f61092", "t6f8c48ce1384d18c", "tc1fbb27d3adc2df1",
     "te90727e269978d30", "t149f8253748a40b1", "t164e69046a26c760", "tae568bc58333b1f1",
@@ -144,6 +187,22 @@ local function updateWorld(v)
     if not v or v == lastValues then return end
     lastValues = v
     updateWorldShader(world, v)
+    updateWorldShader(marquee, v)
+    if streetFixture then
+        dxSetShaderValue(streetFixture, "ObjectAmbient", v[4]/255, v[5]/255, v[6]/255)
+        dxSetShaderValue(streetFixture, "PrelightOffset", v[10]/255, v[11]/255, v[12]/255)
+        dxSetShaderValue(streetFixture, "FogColor", (v[16]+2*v[19])/765, (v[17]+2*v[20])/765, (v[18]+2*v[21])/765)
+        dxSetShaderValue(streetFixture, "FogRange", getFogDistance(), getFarClipDistance())
+        CPointLights.Register(streetFixture)
+    end
+    if additiveWorld or bulbStrip then
+        -- Emissive skyline meshes have a longer visibility range than the
+        -- surrounding walls. Fade their light near the outer viewing range.
+        local far = getFarClipDistance()
+        local near = math.max(getFogDistance(), far * 0.8)
+        if additiveWorld then dxSetShaderValue(additiveWorld, "FogRange", near, far) end
+        if bulbStrip then dxSetShaderValue(bulbStrip, "FogRange", near, far) end
+    end
     updateWorldShader(shopShadow, v)
     updateWorldShader(prop, v, true)
     updateWorldShader(shopProp, v, true)
@@ -332,6 +391,19 @@ function VCSGraphics.start()
         world = nil
     end
     startShopProps()
+    streetFixture = dxCreateShader("shader/vcsWorld.fx", {VCS_STREET_FIXTURE="1"}, 12, 0, false, "object")
+    if streetFixture then
+        addEventHandler("onClientElementStreamIn", root, updateStreetFixture)
+        addEventHandler("onClientElementModelChange", root, updateStreetFixture)
+        for _, element in ipairs(getElementsByType("object", root, true)) do bindStreetFixture(element) end
+    else
+        outputDebugString("SkyGfx VCS: street fixture shader unavailable", 2)
+    end
+    additiveWorld = createMaterialShader(additiveTextures, {VCS_WORLD_ADDITIVE="1"})
+    bulbStrip = createMaterialShader({"tb750d4dd7eb5dd7c", "vcsw_tb750d4dd7eb5dd7c"},
+        {VCS_WORLD_ADDITIVE="1", VCS_BULB_STRIP="1"})
+    marquee = createMaterialShader({"vcsw_clintz_marquee"}, {VCS_BULB_STRIP="1"})
+    if not additiveWorld then outputDebugString("SkyGfx VCS: additive world shader unavailable", 2) end
     -- Shared 64x64 black raster with a continuous alpha ramp beneath shop fittings.
     shopShadow = createMaterialShader({"vcsw_t6d91d95942d6f547"}, {VCS_SHOP_SHADOW="1"})
     prop = createMaterialShader(propTextures, {VCS_WORLD_PROP="1"})
@@ -403,6 +475,19 @@ function VCSGraphics.stop(reloading)
     CParticle.Shutdown()
     VCSWater.stop()
     release(world)
+    if streetFixture then
+        removeEventHandler("onClientElementStreamIn", root, updateStreetFixture)
+        removeEventHandler("onClientElementModelChange", root, updateStreetFixture)
+        release(streetFixture)
+        streetFixture = nil
+        fixtureBindings = setmetatable({}, {__mode="k"})
+    end
+    release(additiveWorld)
+    additiveWorld = nil
+    release(bulbStrip)
+    bulbStrip = nil
+    release(marquee)
+    marquee = nil
     release(prop)
     release(shopProp)
     release(shopShadow)

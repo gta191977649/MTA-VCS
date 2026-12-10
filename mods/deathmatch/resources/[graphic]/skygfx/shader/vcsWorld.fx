@@ -3,6 +3,7 @@
 
 float3 PrelightScale = float3(0.5, 0.5, 0.5);
 float3 PrelightOffset = 0;
+float3 ObjectAmbient = 1;
 float3 FogColor = 0;
 float2 FogRange = float2(0, 2000);
 
@@ -10,6 +11,8 @@ float2 FogRange = float2(0, 2000);
 // factor stage instead of D3D lighting. This includes native distance fades
 // on vegetation and street furniture; gMaterialDiffuse can be stale here.
 float4 TextureFactor < string renderState="TEXTUREFACTOR"; >;
+int TextureTransformFlags0 < string stageState="0,TEXTURETRANSFORMFLAGS"; >;
+float4x4 TextureTransform0 < string transformState="TEXTURE0"; >;
 int ColorOp1 < string stageState="1,COLOROP"; >;
 int AlphaOp1 < string stageState="1,ALPHAOP"; >;
 int AlphaArg1 < string stageState="1,ALPHAARG1"; >;
@@ -54,7 +57,21 @@ VertexOut worldVertex(VertexIn input) {
     VertexOut output;
     output.position = mul(input.position, gWorldViewProjection);
     output.uv = input.uv;
+    if (TextureTransformFlags0 == 2)
+        output.uv = mul(float3(input.uv, 1.0), (float3x3)TextureTransform0).xy;
+#ifdef VCS_BULB_STRIP
+    // The direct DFF replacement path can skip the leading UV dictionary.
+    else
+        output.uv.y += frac(gTime);
+#endif
     output.worldPosition = mul(input.position, gWorld).xyz;
+#ifdef VCS_STREET_FIXTURE
+    // The stock DFF already carries full-range prelight on the pole and case.
+    output.color = float4(saturate(input.color.rgb * ObjectAmbient + PrelightOffset), CalculateBuildingAlpha(input.color));
+#elif defined(VCS_WORLD_ADDITIVE)
+    // Neon and lit-window meshes carry their emitted color in the prelight.
+    output.color = float4(input.color.rgb, CalculateBuildingAlpha(input.color));
+#else
 #ifdef VCS_WORLD_PROP
     // The VCS converter bakes material tint into the expanded vertex colors.
     // The current D3D material state can belong to an earlier draw.
@@ -66,22 +83,37 @@ VertexOut worldVertex(VertexIn input) {
     float3 lit = floor(clamp(prelight * PrelightScale + PrelightOffset, 0.0, 255.0));
 #endif
     output.color = float4(lit / 255.0, CalculateBuildingAlpha(input.color));
+#endif
     output.fog = saturate((output.position.w - FogRange.x) / max(FogRange.y - FogRange.x, 1.0));
     return output;
 }
 
 float4 worldPixel(VertexOut input) : COLOR0 {
     float4 texel = tex2D(WorldSampler, input.uv);
+#ifdef VCS_WORLD_ADDITIVE
+    return float4(texel.rgb * input.color.rgb, texel.a * input.color.a * (1.0 - input.fog));
+#else
+#ifdef VCS_STREET_FIXTURE
+    float3 surface = saturate(texel.rgb * (input.color.rgb + GetFireLighting(input.worldPosition)));
+#else
     float3 surface = saturate(texel.rgb * (input.color.rgb * (255.0 / 128.0) + GetFireLighting(input.worldPosition)));
+#endif
     float alpha = texel.a * input.color.a;
     return float4(lerp(surface, FogColor, input.fog), alpha);
+#endif
 }
 
-// GTA owns alpha testing, blending (including additive materials), depth and
-// culling for each draw. Only replace lighting and fog; preserve those states
-// for opaque, transparent and distance-faded entities alike.
+// Ordinary world materials inherit the native render states.
 technique vcs_leeds {
     pass P0 {
+#ifdef VCS_WORLD_ADDITIVE
+        AlphaTestEnable = false;
+        AlphaBlendEnable = true;
+        BlendOp = ADD;
+        SrcBlend = SRCALPHA;
+        DestBlend = ONE;
+        ZWriteEnable = false;
+#endif
 #ifdef VCS_SHOP_SHADOW
         AlphaTestEnable = false;
         AlphaBlendEnable = true;

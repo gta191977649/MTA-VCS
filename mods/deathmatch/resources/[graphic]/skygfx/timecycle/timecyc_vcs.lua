@@ -20,6 +20,7 @@ local lastSample, blendStart, lastMinute
 local interiorWeather, colour, streetView
 local cutscenePalette
 local lastCameraInterior, outdoorClouds
+local rainFogSuppressed
 local customSun = false
 local worldProperties = {"AmbientColor", "AmbientObjColor", "DirectionalColor", "Illumination",
     "SpriteSize", "SpriteBrightness", "LightsOnGround", "PoleShadowStrength", "ShadowStrength",
@@ -75,7 +76,9 @@ local function weatherEffects(clock, indoors)
             and progress < 0.5 and clock >= 420 and clock < 1260 then
         rainbow = (fromWeights[1] or 0) * (1 - math.abs(progress - 0.25) * 4)
     end
-    if indoors then return 0, 0, 0, 0 end
+    -- Indoor palettes suppress the atmosphere. Native 2DFX lights still
+    -- sample the weather blend when their authored fog mode is weather-only.
+    if indoors then return 0, fog, 0, 0 end
     -- 0018CE80 uses alpha 160 * (1 - max(extra sunnyness, foggyness)).
     return wet, fog, rainbow, 160 * (1 - math.max(extraSunny, fog))
 end
@@ -218,8 +221,17 @@ local function update(force)
     setWorldProperty("CloudsAlpha", math.floor(cloudsAlpha + 0.5))
     setWorldProperty("WetRoads", wetRoads)
     setWorldProperty("Foggyness", fogginess)
-    setWorldProperty("Fog", fogginess)
-    setWorldProperty("RainFog", 0)
+    setWorldProperty("Fog", indoors and 0 or fogginess)
+    -- The native rain effect fades with the rain level applied below.
+    -- Release the override once on returning outside so that fade can run.
+    if rainFogSuppressed ~= indoors then
+        if indoors then
+            setWorldProperty("RainFog", 0)
+        else
+            resetWorldProperty("RainFog")
+        end
+        rainFogSuppressed = indoors
+    end
     setWorldProperty("WaterFog", 0)
     setWorldProperty("Rainbow", rainbow)
     setWorldProperty("Sandstorm", 0)
@@ -340,6 +352,7 @@ function VCSWeather.start()
     -- Zero makes the native shadow polygons fight the road's depth buffer.
     resetWorldProperty("ShadowsOffset")
     restore = {}
+    rainFogSuppressed = nil
     lastSample, lastMinute, minuteTick, minuteFraction = nil, nil, nil, nil
     snapshot(nativeGetWeather, nativeSetWeather, previous)
     snapshot(getSkyGradient, setSkyGradient, previous)

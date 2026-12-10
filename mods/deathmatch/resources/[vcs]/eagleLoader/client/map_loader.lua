@@ -516,13 +516,13 @@ function onResourceStartTimer(resourceThatStarted)
 
 
     local lowLODObjects = {}
-    if resourceName ~= "vcs" then
-        for _, placement in ipairs(elementList) do
-            if (placement.type == "object" or forceObject)
-                and (isTrueAttribute(placement.lowLOD) or resourceLODIDs[placement.id]) then
-                lowLODObjects[placement.id] = true
-            end
+    for _, placement in ipairs(elementList) do
+        if (placement.type == "object" or forceObject)
+            and (isTrueAttribute(placement.lowLOD) or resourceLODIDs[placement.id]) then
+            lowLODObjects[placement.id] = true
         end
+    end
+    if resourceName ~= "vcs" then
         -- GTA stores draw distance on the model, not the placement. When one
         -- copy uses the low-LOD object distance multiplier, every pair sharing
         -- that target model must use the same object path. MTA also requires
@@ -547,7 +547,7 @@ function onResourceStartTimer(resourceThatStarted)
         end
         for _, v in ipairs(definitions) do
             if not (resourceName == "vcs" and getStreetLightModel(v.id)) and not (resourceLODIDs[v.id] and highDefLODs) then
-                v.eagleLowLODObject = lowLODObjects[v.id]
+                v.eagleLowLODObject = (resourceName ~= "vcs" or v.rootAnimation == "heading") and lowLODObjects[v.id]
                 table.insert(definitionList, v)
             end
         end

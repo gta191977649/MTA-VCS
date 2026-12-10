@@ -19,6 +19,7 @@ function getCameraMatrix() return cameraX, cameraY, 0 end
 function getElementAlpha(e) return e.alpha end
 function setElementAlpha(e, a) e.alpha = a return true end
 function getElementType(e) return e.kind or 'object' end
+function getElementModel(e) return e.model end
 function getElementDimension(e) return e.dimension end
 function setElementDimension(e, d) e.dimension = d end
 function getElementCollisionsEnabled(e) return e.collisions end
@@ -67,10 +68,41 @@ local long = {alpha=255, dimension=0, collisions=true}
 cameraX=306; registerRangeLOD(long,300,-1,-1,1,1)
 assert(long.alpha==127, 'long-range LODs must use the extended SA fade band')
 local building = {kind="building", alpha=255, dimension=73, collisions=true}
-hour=23; prepTime(building,'test')
-assert(building.alpha==0 and not building.collisions and building.dimension==73)
-hour=12; timers[2]()
-assert(building.alpha==255 and building.collisions and building.dimension==73)
+setModelStreamTime(nil,'neon',19,5)
+hour=5; prepTime(building,'neon')
+assert(building.alpha==0 and not building.collisions and building.dimension==65534)
+localPlayer.dimension=65534
+setPlacementDimension(building,65534)
+handlers.onClientElementDimensionChange()
+assert(building.dimension==65533 and getPlacementDimension(building)==65534)
+hour=18; timers[2]()
+assert(building.dimension==65533)
+hour=19; timers[2]()
+assert(building.alpha==255 and building.collisions and building.dimension==65534)
+hour=0; timers[2]()
+assert(building.dimension==localPlayer.dimension)
+local high = {kind="building", model=19001, alpha=128, dimension=0, collisions=true}
+local low = {kind="building", model=19002, alpha=220, dimension=0, collisions=false}
+allocatedModelIDs = {[high.model]=true, [low.model]=true}
+local nativeHours = {}
+function engineSetModelVisibleTime(model, first, last)
+    nativeHours[model]={first,last}
+    return true
+end
+for _,b in ipairs({high,low}) do
+    setModelStreamTime(b.model,'native'..b.model,18,5)
+    assert(nativeHours[b.model][1]==18 and nativeHours[b.model][2]==5)
+    prepTime(b,b.model)
+end
+for cycle=1,6 do
+    hour=5; timers[2]()
+    setPlacementDimension(high,cycle)
+    assert(high.dimension==cycle and high.alpha==128 and not high.collisions)
+    assert(low.dimension==0 and low.alpha==220 and not low.collisions)
+    hour=18; timers[2]()
+    assert(high.dimension==cycle and high.alpha==128 and high.collisions)
+    assert(low.dimension==0 and low.alpha==220 and not low.collisions)
+end
 local ordinary = {alpha=255}
 setPlacementAlpha(ordinary,128)
 assert(ordinary.alpha==128, 'ordinary entities must retain native opacity ownership')

@@ -1244,7 +1244,6 @@
     <file src="zones/interiors/txd/vi_wshstripint.txd" />
     <file src="zones/interiors/portals.xml" />
     <script src="zones/interiors/passages.lua" type="server" />
-    <script src="zones/interiors/fans.lua" type="client" />
     <export function="getInteriorPassages" type="server" />
     <file src="zones/garage/col/coastal_workshop.col" type="client" />
     <file src="zones/garage/dff/coastal_workshop.dff" type="client" />

@@ -1489,7 +1489,7 @@
     <building posX="-732.352966" posY="-925.798645" posZ="9.586668" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="dk_bridgesupp01" lodParent="lodbridgesupp01" uniqueID="11051" />
     <building posX="-598.284424" posY="-930.467041" posZ="10.377578" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="dk_bridgesupp03" lodParent="lodbridgesupp03" uniqueID="11052" />
     <building posX="-738.595886" posY="-925.891907" posZ="18.560543" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="dk_rdsignsbr" />
-    <object posX="-849.924133" posY="-866.697388" posZ="18.620007" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="dr_lha_winb" forceObject="true" lowLOD="true" />
+    <object posX="-849.924133" posY="-866.697388" posZ="18.620007" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="dr_lha_winb" forceObject="true" lodParent="lodha_winb" uniqueID="window_1865" />
     <object posX="-755.107910" posY="-805.061401" posZ="11.064146" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="dr_boatneon" lodParent="lodboatneon" uniqueID="11053" forceObject="true" />
     <building posX="-415.130249" posY="-928.799805" posZ="13.606592" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="dk_dockbridge" lodParent="loddockbridge" uniqueID="11054" />
     <building posX="-370.724915" posY="-934.123169" posZ="10.915752" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="0" id="dk_bridgesupp04" lodParent="lodbridgesupp04" uniqueID="11055" />

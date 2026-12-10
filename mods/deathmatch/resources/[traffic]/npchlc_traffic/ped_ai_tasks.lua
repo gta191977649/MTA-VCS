@@ -22,8 +22,8 @@ local function fleeDestination(ped, graph, event, origin)
     local x, y, z = getElementPosition(ped)
     if origin then x,y,z=origin.x,origin.y,origin.z end
     local owner = getElementSyncer(ped)
-    if not isElement(owner) or not graph then return end
-    local anchor = origin and origin.id and origin.id>=0 and origin.id or TrafficGraph.pedestrianAnchor(graph, x, y, z)
+    if not isElement(owner) then return end
+    local anchor = graph and (origin and origin.id and origin.id>=0 and origin.id or TrafficGraph.pedestrianAnchor(graph, x, y, z))
     local node = anchor and graph.nodes[anchor + 1]
     local tx, ty
     if event.origin then tx, ty = event.origin[1], event.origin[2]

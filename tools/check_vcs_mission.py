@@ -270,6 +270,8 @@ def check():
         p.armor=70
         pulse(100)
         assert(p.armor==100 and p["mission:extraArmour"]==20)
+        assert(restorePlayerArmour(p) and p.armor==100 and p["mission:extraArmour"]==50)
+        assert(not restorePlayerArmour(p))
         assert(p.cash==5000+250+45*100+500)
         fire("onPlayerQuit",p)
         local fresh=player("qa")
@@ -277,6 +279,9 @@ def check():
         fresh.account="account-a"
         fire("onPlayerLogin",fresh)
         assert(Mission.profile(fresh).taxiFares==50 and fresh["mission:maxArmour"]==100)
+        fresh.armor=15
+        assert(restorePlayerArmour(fresh) and fresh.armor==100)
+        assert(not restorePlayerArmour(fresh))
         local legacy=Mission.profile(player("legacy"))
         assert(legacy.taxiFares==9 and legacy.vigilante==10 and legacy.beachpatrol==0)
         for id,model in pairs(models) do

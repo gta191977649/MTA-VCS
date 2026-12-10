@@ -100,6 +100,18 @@ local function publish(player, key, value)
     if getElementData(player,key,false) ~= value then setElementData(player,key,value,"broadcast","deny") end
 end
 
+function restorePlayerArmour(player)
+    if not isElement(player) or getElementType(player) ~= "player" or isPedDead(player) then return false end
+    local state = armour[player]
+    local total = getPedArmor(player) + (state and state.extra or 0)
+    if total > (state and 150 or 100) - 0.2 or not setPedArmor(player,100) then return false end
+    if state then
+        state.last, state.health, state.extra = 100, getElementHealth(player), 50
+        publish(player,"mission:extraArmour",state.extra)
+    end
+    return true
+end
+
 local function applyRewards(player)
     local p = Mission.profile(player)
     if not p then return end
@@ -201,9 +213,7 @@ function Mission.finishLevel(run, amount)
                 amount = (amount or 0)+500
                 setElementHealth(run.player,getPedStat(run.player,24)*0.176)
             elseif run.id == "vigilante" then
-                setPedArmor(run.player,100)
-                armour[run.player] = {last=100,health=getElementHealth(run.player),extra=50}
-                publish(run.player,"mission:extraArmour",50)
+                restorePlayerArmour(run.player)
             end
         end
         Mission.notify(run,"mission:help",run.token,firstCompletion and rewardText[run.id]
@@ -257,15 +267,20 @@ addEventHandler("onPlayerWasted",root,function()
     publish(source,"mission:extraArmour",0)
 end)
 
-addEventHandler("onPlayerPickupHit",root,function(pickup)
-    if armour[source] and getPickupType(pickup)==1 then
-        local player=source
+addEventHandler("onPlayerPickupUse",root,function(pickup)
+    local player, state = source, armour[source]
+    if state and getPickupType(pickup)==1 then
+        local before = getPedArmor(player) + state.extra
+        -- MTA fires the use event before applying the pickup and honours cancellation.
         setTimer(function()
-            if isElement(player) and armour[player] and getPedArmor(player)>=99.9 then
-                armour[player].extra=50
-                updateArmour(player,armour[player])
+            if isElement(player) and armour[player] == state then
+                local current = getPedArmor(player)
+                if current >= 99.9 and current + state.extra > before then
+                    state.extra = 50
+                    updateArmour(player,state)
+                end
             end
-        end,100,1)
+        end,50,1)
     end
 end)
 

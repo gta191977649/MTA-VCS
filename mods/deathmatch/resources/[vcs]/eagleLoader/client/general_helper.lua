@@ -120,7 +120,7 @@ end)
 local function restoreTimedElement(element)
     local state = streamTimeObj[element]
     if state then
-        setPlacementAlpha(element, state.alpha)
+        if state.alpha ~= nil then setPlacementAlpha(element, state.alpha) end
         setPlacementCollisionsEnabled(element, state.collisions)
         if state.dimension ~= nil then setElementDimension(element, state.dimension) end
     end
@@ -132,10 +132,26 @@ function getPlacementDimension(element)
     return state and state.dimension or getElementDimension(element)
 end
 
+-- A hidden placement follows world dimension changes when its window reopens.
+function setPlacementDimension(element, dimension)
+    local state = streamTimeObj[element]
+    if state and state.dimension ~= nil then
+        state.dimension = dimension
+    else
+        setElementDimension(element, dimension)
+    end
+end
+
 -- Set streaming time for a model or by name
 function setModelStreamTime(model, name, sIn, sOut)
-    if model then streamTimes[model] = {sIn, sOut} end
-    streamTimes[name] = {sIn, sOut}
+    local window = {sIn, sOut}
+    if model then
+        if allocatedModelIDs[model] and sIn and sOut then
+            window.native = engineSetModelVisibleTime(model, sIn, sOut)
+        end
+        streamTimes[model] = window
+    end
+    streamTimes[name] = window
 end
 
 -- Remove a stored streaming-time entry (called during map unload)
@@ -159,17 +175,19 @@ local function applyTimedVisibility(element, window, hour, hiddenDimension)
     local state = streamTimeObj[element]
     if not state then
         state = {
-            alpha = getPlacementAlpha(element),
             collisions = getPlacementCollisionsEnabled(element),
-            dimension = getElementType(element) == "object" and getElementDimension(element) or nil
         }
         streamTimeObj[element] = state
-        setPlacementAlpha(element, 0)
+        if not window.native or getElementType(element) ~= "building" then
+            state.alpha = getPlacementAlpha(element)
+            state.dimension = getElementDimension(element)
+            setPlacementAlpha(element, 0)
+        end
     end
     if getPlacementCollisionsEnabled(element) then
         setPlacementCollisionsEnabled(element, false)
     end
-    -- Building alpha can be lost on a native stream-in. Objects outside
+    -- Building alpha can be lost on a native stream-in. Placements outside
     -- the viewer's dimension have no native render or collision instance.
     if state.dimension ~= nil and getElementDimension(element) ~= hiddenDimension then
         setElementDimension(element, hiddenDimension)
@@ -195,7 +213,7 @@ setTimer(updateTimedElements, 100, 0)
 addEventHandler("onClientElementDimensionChange", localPlayer, updateTimedElements, false)
 
 function prepTime(element, id)
-    local time = streamTimes[id]
+    local time = streamTimes[getElementModel(element)] or streamTimes[id]
     if time and time[1] and time[2] then
         timeTable[element] = time
         applyTimedVisibility(element, time, getTime(), inactiveDimension())

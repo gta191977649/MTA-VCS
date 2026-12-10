@@ -149,7 +149,7 @@ function refreshSharedModelID(modelID, removedID)
     end
 end
 
-function requestModelID(modelID, resourceName)
+function requestModelID(modelID, resourceName, modelType)
     if not modelID then return false end
 
     if resourceName then
@@ -166,7 +166,7 @@ function requestModelID(modelID, resourceName)
 
     local newID
     for _ = 1, 8 do
-        newID = engineRequestModel('object')
+        newID = engineRequestModel(modelType or "object")
         if isSkippedSAID(newID) then
             outputDebugString2(string.format("Skipping reserved SA model ID %s for logical ID %s", tostring(newID), tostring(modelID)))
             reserveSkippedSAID(newID)

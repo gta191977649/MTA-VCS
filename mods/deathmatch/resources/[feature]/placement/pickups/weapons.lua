@@ -1,3 +1,16 @@
+-- MTA inventory equivalents. Distinct VCS models sharing an inventory weapon
+-- keep their original mesh on the world pickup. BOMB's model record at
+-- GAME.DTZ +0x510CBC selects remote grenades (13) in its pickup field +0x3C.
+WEAPON_PICKUP_IDS = {
+    BRASSKNUCKLE=1, BUTT_KNIFE=4, GOLFCLUB=2, NITESTICK=3, KNIFECUR=4,
+    BAT=5, HANDAXE=5, GAFF=4, MACHETE=8, KATANA=8, CHNSAW=9,
+    GRENADE=16, MOLOTOV=18, BERETTA=22, PYTHON=24,
+    CHROMEGUN=25, SHOTGSPA=27, BUDDYSHOT=26, SKORPION=32,
+    UZI=28, INGRAMSL=28, MPLNG=29, M16=31, AK47=30,
+    SNIPER=34, LASER=34, ROCKETLA=35, FLAME=37, M249=31,
+    BOMB=39, BINOCULARS=43,
+}
+
 -- MAIN.txt INITPU: line, model name, ammunition, x, y, z.
 WEAPON_PICKUPS = {
     {40578, "UZI", 100, -906.2, 1512.0, 16.9},
