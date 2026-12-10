@@ -409,4 +409,19 @@
     <object posX="379.354858" posY="1025.537476" posZ="-200.139676" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="3090" id="veg_palmbig14" />
     <object posX="414.090637" posY="1049.233643" posZ="-199.879104" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="3090" id="veg_palmbig14" />
     <object posX="448.706696" posY="1227.638428" posZ="-200.133059" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="3090" id="veg_palmbig14" />
+    <object id="bc_front0" interior="0" dimension="3090" posX="430.331039" posY="999.106039" posZ="-193.140000" rotX="0" rotY="0" rotZ="135" collisions="true" />
+    <object id="bc_room0" interior="0" dimension="3090" posX="430.331039" posY="999.106039" posZ="-193.140000" rotX="0" rotY="0" rotZ="135" collisions="true" />
+    <object id="bc_room1" interior="0" dimension="3090" posX="430.331039" posY="999.106039" posZ="-193.140000" rotX="0" rotY="0" rotZ="135" collisions="true" />
+    <object id="bc_room2" interior="0" dimension="3090" posX="430.331039" posY="999.106039" posZ="-193.140000" rotX="0" rotY="0" rotZ="135" collisions="true" />
+    <object id="bc_room3" interior="0" dimension="3090" posX="430.331039" posY="999.106039" posZ="-193.140000" rotX="0" rotY="0" rotZ="135" collisions="true" />
+    <object id="bc_room4" interior="0" dimension="3090" posX="430.331039" posY="999.106039" posZ="-193.140000" rotX="0" rotY="0" rotZ="135" collisions="false" />
+    <object id="bc_cues0" interior="0" dimension="3090" posX="430.331039" posY="999.106039" posZ="-193.140000" rotX="0" rotY="0" rotZ="135" collisions="false" />
+    <object id="bc_table1" interior="0" dimension="3090" posX="434.312054" posY="998.165532" posZ="-194.640000" rotX="0" rotY="0" rotZ="135" collisions="true" forceObject="true" />
+    <object id="bc_table2" interior="0" dimension="3090" posX="429.390575" posY="1003.087054" posZ="-194.640000" rotX="0" rotY="0" rotZ="135" collisions="true" forceObject="true" />
+    <object id="bc_table3" interior="0" dimension="3090" posX="430.776477" posY="994.630084" posZ="-194.640000" rotX="0" rotY="0" rotZ="135" collisions="true" forceObject="true" />
+    <object id="bc_table4" interior="0" dimension="3090" posX="425.855041" posY="999.551520" posZ="-194.640000" rotX="0" rotY="0" rotZ="135" collisions="true" forceObject="true" />
+    <object id="bc_table5" interior="0" dimension="3090" posX="427.240986" posY="991.094550" posZ="-194.640000" rotX="0" rotY="0" rotZ="135" collisions="true" forceObject="true" />
+    <object id="bc_table6" interior="0" dimension="3090" posX="422.319507" posY="996.015986" posZ="-194.640000" rotX="0" rotY="0" rotZ="135" collisions="true" forceObject="true" />
+    <object id="bc_desk0" interior="0" dimension="3090" posX="430.331039" posY="999.106039" posZ="-193.140000" rotX="0" rotY="0" rotZ="135" collisions="true" />
+    <object id="bc_wc0" interior="0" dimension="3090" posX="430.331039" posY="999.106039" posZ="-193.140000" rotX="0" rotY="0" rotZ="135" collisions="true" />
 </map>

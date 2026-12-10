@@ -3,7 +3,7 @@ local theme = getHudTheme()
 local gold = {220, 172, 2}
 -- VCSPC CDraw.cpp BaseColors and CHud's area, vehicle and radio drawing routines.
 local nameWhite, radioBlue, radioTuningBlue = {248, 248, 248}, {75, 152, 207}, {0, 100, 150}
--- SLUS vehicle and zone routines (0x320338 / 0x320710) draw FancyText at 1.0.
+-- SLUS vehicle and zone routines (0x320710 / 0x320338) draw FancyText at 1.0.
 local title = {face = "fancytext", y = 210, nativeScale = 1, color = nameWhite,
     align = "right", fadeIn = 200, fadeDelay = 500, fadeOut = 500}
 local location = {face = "fancytext", y = 234, nativeScale = 1, color = nameWhite,
@@ -50,10 +50,61 @@ function showGameTextForPlayer(text, styleId, timer)
     return Hud.set(style.slot, text, math.max(0, Hud.number(timer, 1000)), style)
 end
 
+-- CHud::DrawAreaName / DrawVehicleName. The fade accumulator runs from
+-- 0 to 1000 ms. Only the area-name routine passes it to the glyph renderer.
+local function sampleName(entry, elapsed)
+    if elapsed < entry.switchDelay then
+        entry.fade = entry.switchDelay - elapsed
+    elseif entry.ending then
+        return
+    else
+        if entry.text ~= entry.nextText then
+            entry.text, entry.width = entry.nextText, nil
+        end
+        entry.fade = math.min(1000, elapsed - entry.switchDelay, entry.fadeAt + 1000 - elapsed)
+        if elapsed >= entry.fadeAt + 1000 then return end
+    end
+    return entry.style == title and 1 or entry.fade / 1000
+end
+
+local function setName(text, style)
+    local now = getTickCount()
+    local current = Hud.message(style.slot, now)
+    local replacing = current and current.sample == sampleName
+    local delay = replacing and current.fade or 0
+    -- The zone renderer assigns the new text immediately. The vehicle
+    -- renderer keeps the old text until its fade accumulator reaches zero.
+    local initial = replacing and style == title and current.text or text
+    if not Hud.set(style.slot, initial, nil, style) then return false end
+    local entry = Hud.message(style.slot, now)
+    entry.started, entry.sample = now, sampleName
+    entry.nextText, entry.switchDelay = text, delay
+    entry.fadeAt = 10000
+    if replacing then
+        entry.fadeAt = style == title and delay + 10000 or 9995
+    else
+        -- Starting an idle slot interrupts the other name only while that
+        -- name is fading in or holding. Finish its remaining fade.
+        local otherSlot = style == title and "location" or "vehicle"
+        local other = Hud.message(otherSlot, now)
+        if other and other.sample == sampleName and not other.ending then
+            local elapsed = (now - other.started) % 4294967296
+            if elapsed >= other.switchDelay and elapsed < other.fadeAt then
+                other.started, other.switchDelay, other.ending = now, other.fade, true
+            end
+        end
+    end
+    return true
+end
+
 function showGameText(text, styleName, duration)
     if type(styleName) ~= "string" then return false end
     local style = styles[styleName]
     if not style then return false end
+    if duration == nil and (style == title or style == location) then
+        if type(text) ~= "string" or text == "" then return false end
+        return setName(text, style)
+    end
     duration = Hud.number(duration, 3000)
     if duration < 0 then return false end
     if duration == 0 then duration = nil end

@@ -100,6 +100,12 @@ function CMessages:get(slot, now)
     local entry = messages[slot]
     if not entry then return end
     local elapsed = (now - entry.started) % 4294967296
+    if entry.sample then
+        local opacity = entry:sample(elapsed)
+        if opacity then return entry, opacity end
+        messages[slot] = nil
+        return
+    end
     local fadeIn, fadeOut = entry.style.fadeIn or 0, entry.style.fadeOut or 0
     local fadeAt = entry.duration and (entry.style.fadeDelay or fadeIn) + entry.duration
     if fadeAt and elapsed >= fadeAt + fadeOut then

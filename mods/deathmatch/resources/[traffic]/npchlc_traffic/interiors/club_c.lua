@@ -8,11 +8,6 @@ local function currentRoom()
     for key in pairs(clubs) do if getElementInterior(localPlayer)==exports.vcs:resolveInteriorScope(1,key) then return key end end
 end
 
-local function place(element)
-    setElementInterior(element, scene.interior)
-    setElementDimension(element, scene.dimension)
-end
-
 local function bindDancer(ped, motion, slot)
     -- Reproduce the wait-state's 3-8 second repeats and finish at a clip boundary.
     -- A shared sequence allows a newly arrived player to seek directly into the set.
@@ -39,12 +34,6 @@ end
 local function updateShow()
     if not scene or not scene.start then return end
     local elapsed = (getTickCount() - scene.start) % 4294967296
-    if scene.seekAudio and isElement(scene.music) then
-        local duration = getSoundLength(scene.music)
-        if duration and duration > 0 then
-            scene.seekAudio = not setSoundPosition(scene.music, elapsed / 1000 % duration)
-        end
-    end
     if not scene.scan or elapsed - scene.scan >= 500 then
         scene.scan = elapsed
         for _, ped in ipairs(getElementsByType("ped", resourceRoot, true)) do
@@ -93,7 +82,6 @@ local function stopShow()
     for ped, actor in pairs(scene.dancers) do
         if isElement(ped) and getPedAnimation(ped) == "npchlc_traffic." .. actor.motion.bank then setPedAnimation(ped) end
     end
-    if isElement(scene.music) then destroyElement(scene.music) end
     scene = nil
 end
 
@@ -120,18 +108,10 @@ addEventHandler("npchlc_traffic:clubClock", resourceRoot, function(elapsed, dime
     local now = getTickCount()
     local travel = ((now - scene.requested) % 4294967296) / 2
     scene.start = now - elapsed - travel
-    local club = clubs[dimension]
     for _, bank in ipairs(dimension == 4005 and {"strip","riot"} or {"strip"}) do
         if not isElement(banks[bank]) then
             banks[bank] = engineLoadIFP("interiors/animations/"..bank..".ifp", "npchlc_traffic."..bank)
         end
-    end
-    scene.music = playSound3D("interiors/audio/"..club.music, club.speaker[1], club.speaker[2], club.speaker[3], true, false)
-    if scene.music then
-        place(scene.music)
-        setSoundMinDistance(scene.music, 5)
-        setSoundMaxDistance(scene.music, 80)
-        scene.seekAudio = true
     end
     updateShow()
 end)

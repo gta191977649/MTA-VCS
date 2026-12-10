@@ -79,10 +79,10 @@ function PedServices.initializeOfficer(ped,model)
     if not enabled then return end
     if model==8 or model==119 then
         giveWeapon(ped,3,1000,false)
-        giveWeapon(ped,22,1000,false)
+        PedWeapons.giveServiceFirearm(ped,22,1000,false)
         setPedWeaponSlot(ped,0)
     elseif officerGun[model] then
-        giveWeapon(ped,officerGun[model],1000,true)
+        PedWeapons.giveServiceFirearm(ped,officerGun[model],1000,true)
         setPedArmor(ped,model==9 and 50 or 100)
     end
 end

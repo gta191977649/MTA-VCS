@@ -119,6 +119,7 @@ local function threaten(sourcePed,ped)
     local yaw = math.rad(getPedRotation(ped))
     if length > 15 or length > 0 and (-math.sin(yaw)*dx+math.cos(yaw)*dy)/length <= -0.5 then return end
     local old = brain.event
+    if old and old.kind == "guard" then return end
     local sourceProfile = PedAI.profile(sourcePed) or PedAIRules.profile(0)
     local pose, remember = PedAIRules.gunpointWait(brain.profile, sourceProfile, player, old, sourcePed)
     if remember then PedAI.rememberHostility(ped,sourcePed) end

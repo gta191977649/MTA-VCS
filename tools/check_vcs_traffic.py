@@ -2044,6 +2044,12 @@ def check_assets(disc, vcs_pc):
         profile = population.sample(graph.population, x, y, z, hour)
         assert road_population.zoneTarget(profile, 1) == cars
         assert math.floor(pedestrian_budget(profile, rain)) == peds
+    for hour, pedestrian_density, car_density, group in ((12, 50, 12, 33), (0, 12, 9, 34)):
+        profile = population.sample(graph.population, 379.938, 1246.216, -199.866, hour)
+        assert (profile.pedestrianDensity, profile.vehicleDensity, profile.pedestrianGroupId) == (pedestrian_density, car_density, group)
+        for rain in (0, 1):
+            assert pedestrian_budget(profile, rain, True) == 30
+        assert math.floor(pedestrian_budget(profile, 0, False)) == (24 if hour == 12 else 8)
     assert road_population.resolveMode(graph, "auto") == "zone"
     screenshot = population.sample(graph.population, -674.375793, 572.030518, 11.033458, 16)
     assert screenshot.zoneId == 24 and road_population.zoneTarget(screenshot, 1) == 14
@@ -2448,6 +2454,7 @@ def check_ambient():
     driver.vehicle = car
     TrafficRoad = {isManagedPed=function(ped) return ped == driver end}
     local created, probe = {}, nil
+    local inMall = false
     local probeCount = 0
     local resumedTasks, reachResult = {}, nil
     local headingRoll, positionRoll, blockedEndpoint = 0, 0, nil
@@ -2474,7 +2481,7 @@ def check_ambient():
     function call(_, method, player, x, y, z, model, endpoints)
         if method == "getTrafficPedestrianReachable" then return reachResult end
         if method == "getTrafficPedestrianContext" then
-            return {cap=1, streamingDistanceScale=1, groupChance=0, policeChance=0}
+            return {cap=1, streamingDistanceScale=1, groupChance=0, policeChance=0,inMall=inMall}
         end
         if method == "probeTrafficPedestrianSpawn" then
             probeCount = probeCount + 1
@@ -2680,6 +2687,19 @@ def check_ambient():
     function setElementDimension(e,d) e.dimension=d end
     checkSpawn(2,nil,from.x)
     assert(created[1].dimension==3090 and math.abs(created[1].z+199.3)<0.001)
+    -- The PS2 area-4 stationary-group path consumes the attempt. A normal
+    -- civilian placement on the same edge keeps its walking task.
+    graph.edition,inMall="SLUS-21590 USA v1.00",true
+    local draw=math.random
+    math.random=function(lo,hi) if lo==nil then return 0.75 end return draw(lo,hi) end
+    created={}
+    ambient.start(graph,function() return 1 end)
+    tick();tick()
+    assert(#created==0)
+    ambient.stop()
+    math.random=draw
+    checkSpawn(2,nil,from.x)
+    graph.edition,inMall=nil,false
     -- The same XY coordinates on the street must not use the mall graph.
     player.z,player.dimension=17,0
     created={}

@@ -219,19 +219,28 @@ local blockCars, strips, nextObserver = 0, 0, 0
 local deployedStrips = {}
 local stripKey = "npchlc_traffic:stinger"
 
-function police.footCandidate(player)
+function police.footCandidate(player,inMall)
     local _,response=police.response(player)
     if not police.enabled(response) then return false end
-    if getPedOccupiedVehicle(player) then
+    if not inMall and getPedOccupiedVehicle(player) then
         local draw = math.random(0,31)==0
         return draw,draw
     end
     local r=rosters[player]
-    if not response or not (r and r.cars>=response.pursuitVehicleLimit or TrafficRoad.policePopulationFull(player)) then return false end
+    if not inMall and not (r and r.cars>=response.pursuitVehicleLimit or TrafficRoad.policePopulationFull(player)) then return false end
     local x,y,z=getElementPosition(player)
     local count=0
     for _,ped in ipairs(getElementsWithinRange(x,y,z,90,"ped",getElementInterior(player),getElementDimension(player)) or {}) do
-        if TrafficActors.isPolicePed(ped) and not isPedDead(ped) then count=count+1 end
+        if TrafficActors.isPolicePed(ped) and not isPedDead(ped) then
+            if not inMall or officerOwner[ped]==player then
+                count=count+1
+            elseif not officerOwner[ped] and not PedAI.isScriptControlled(ped) and not isPedInVehicle(ped)
+                and getDistanceBetweenPoints3D(x,y,z,getElementPosition(ped))<50 then
+                -- Nearby free officers acquire suspects within 50 units in PedServices.
+                -- Count them while a reaction temporarily releases their pursuit slot.
+                count=count+1
+            end
+        end
     end
     return count<response.pursuitPedLimit,false
 end

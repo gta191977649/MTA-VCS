@@ -1,0 +1,6 @@
+<meta>
+    <info author="rasheed" type="script" name="Vehicle name" version="1.1" showInResourceBrowser="false"/>
+    <include resource="frontend"/>
+    <script src="models.lua" type="client" cache="false"/>
+    <script src="source_c.lua" type="client" cache="false"/>
+</meta>

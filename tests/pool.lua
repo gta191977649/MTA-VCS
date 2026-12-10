@@ -4,7 +4,8 @@ local dir="mods/deathmatch/resources/[minigames]/pool/"
 local events,sent={},{}
 local now=1000
 root,resourceRoot={},{}
-exports={vcs={getInteriorId=function(_,scene) return scene=="VC_BIKER" and 191 or 84 end},mission={}}
+local interiors={VC_BIKER=191,BAR_GAYCLUB=84,MALL1=20}
+exports={vcs={getInteriorId=function(_,scene) return assert(interiors[scene]) end},mission={}}
 local function player() return {cash=1000} end
 local a,b=player(),player()
 function getTickCount() return now end
@@ -44,7 +45,9 @@ function addEventHandler(name,_,fn)
     local previous=events[name]
     events[name]=function(...) if previous then previous(...) end fn(...) end
 end
-function setTimer(fn) events.tick=fn end
+local timers={}
+function setTimer(fn) timers[#timers+1]=fn end
+function events.tick() for _,fn in ipairs(timers) do fn() end end
 function triggerClientEvent(to,name,_,...) sent[name]={...} end
 local function send(p,name,...)
     client,source=p,resourceRoot
@@ -207,7 +210,8 @@ events.onResourceStop()
 assert(not c.token and c.cash==1000)
 
 -- A hit closes only its own table, voids a multiplayer rack and starts retaliation.
-assert(#spawned==3)
+local originalCount=#Pool.bars
+assert(#spawned==originalCount)
 local side=Pool.bars[3]
 local d,e=player(),player()
 d.site,e.site=side,side
@@ -250,14 +254,51 @@ assert(not old.destroyed)
 now=now+400
 send(e,"houseVisible",old,false)
 events.tick()
-assert(old.destroyed and #spawned==4)
+assert(old.destroyed and #spawned==originalCount+1)
 send(e,"request",false,0)
 assert(e.token)
 send(e,"leave",last("start"))
-local replacement=spawned[4]
+local replacement=spawned[originalCount+1]
 replacement.dead=true
 source=replacement
 events.onPedWasted()
 roomPlayers={}
 events.tick()
-assert(replacement.destroyed and #spawned==5)
+-- With no witnesses both the biker and stage tables can reopen.
+assert(replacement.destroyed and #spawned==originalCount+3)
+
+-- All six mall tables can host a separate rack in the same interior.
+local visitors={}
+local mapFile=assert(io.open("mods/deathmatch/resources/[vcs]/vcs/zones/mall/mall.map"))
+local mallMap=mapFile:read("*a")
+mapFile:close()
+for i=1,6 do
+    local tableSite=Pool.bars[3+i]
+    assert(tableSite.id=="bc_table"..i and tableSite.interior==20)
+    local placement=assert(mallMap:match('<object [^>]*id="'..tableSite.id..'"[^>]*/>'))
+    local function attribute(name) return tonumber(placement:match(name..'="([^"]+)"')) end
+    local x,y,z=tableSite:world(-.0075,-.0115,-.897621)
+    assert(math.abs(x-attribute("posX"))<.001 and math.abs(y-attribute("posY"))<.001)
+    assert(math.abs(z-attribute("posZ"))<.001 and tableSite.yaw==attribute("rotZ"))
+    local guest=player()
+    guest.site,guest.interior=tableSite,20
+    assert(Pool.forPlayer(guest)==tableSite and not tableSite:nearJukebox(guest))
+    if i==1 then
+        local friend=player()
+        friend.site,friend.interior=tableSite,20
+        send(guest,"request",friend,0)
+        send(friend,"answer",last("invite"),true)
+        assert(friend.token)
+    else
+        send(guest,"request",false,0)
+    end
+    assert(guest.token and sent["pool:start"][4]==spawned[3+i])
+    visitors[i]={guest,last("start")}
+end
+for i,entry in ipairs(visitors) do
+    -- A nearby table must not take over the original rack's events.
+    entry[1].site=Pool.bars[4+i%6]
+    send(entry[1],"leave",entry[2])
+    assert(not entry[1].token)
+end
+print("Six mall racks, invitations and individual house opponents passed")

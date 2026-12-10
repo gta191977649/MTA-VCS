@@ -2,6 +2,7 @@ local zonesByScope = {}
 local mapResource
 local activeZone, activeScope, trackIndex, entry
 local sound, soundPath, soundVolume
+local waterSound, pendingSeek, clockRequest, serverOffset
 
 local function scope(interior, dimension)
     return interior
@@ -30,11 +31,14 @@ end
 
 local function loadZones(mapStopping)
     zonesByScope = {}
+    if mapStopping then return end
     local config = xmlLoadFile("zones.xml", true)
     if not config then return end
     local portalPath = xmlNodeGetAttribute(config, "portals") or ""
     mapResource = portalPath:match("^:([^/]+)/")
-    local portals = not mapStopping and portalPath ~= "" and xmlLoadFile(portalPath, true)
+    local map = mapResource and getResourceFromName(mapResource)
+    if not map or getResourceState(map) ~= "running" then xmlUnloadFile(config) return end
+    local portals = portalPath ~= "" and xmlLoadFile(portalPath, true)
 
     local playlists = {}
     local nodes = xmlNodeGetChildren(config)
@@ -83,6 +87,17 @@ local function loadZones(mapStopping)
                     local kind = xmlNodeGetName(child)
                     if kind == "box" then
                         zone.box = readBox(child)
+                    elseif kind == "speaker" then
+                        local speaker = {}
+                        for i, name in ipairs({"x","y","z","minDistance","maxDistance"}) do
+                            speaker[i] = tonumber(xmlNodeGetAttribute(child, name))
+                        end
+                        if speaker[1] and speaker[2] and speaker[3] and speaker[4] and speaker[5]
+                            and speaker[4] >= 0 and speaker[5] > speaker[4] then zone.speaker = speaker end
+                    elseif kind == "water" then
+                        local range = tonumber(xmlNodeGetAttribute(child, "range"))
+                        local layer = playlists[xmlNodeGetAttribute(child, "playlist")]
+                        if range and range > 0 and layer then zone.water, zone.waterRange = layer, range end
                     elseif kind == "scope" then
                         local interior = tonumber(xmlNodeGetAttribute(child, "interior"))
                         local dimension = tonumber(xmlNodeGetAttribute(child, "dimension"))
@@ -106,6 +121,47 @@ local function loadZones(mapStopping)
     xmlUnloadFile(config)
 end
 
+local function stopWater()
+    if isElement(waterSound) then destroyElement(waterSound) end
+    waterSound = nil
+end
+
+local function mixWater(zone, x, y, z)
+    local distance = exports.vcs:getVcsWaterDistance(x,y,z)
+    local weight = distance and math.max(0, 1 - distance / zone.waterRange) or 0
+    if weight > 0 then
+        if not isElement(waterSound) then waterSound = playSound(zone.water.tracks[1], true) end
+        if isElement(waterSound) then setSoundVolume(waterSound, zone.water.gain * weight / 127) end
+    else
+        stopWater()
+    end
+    return 1 - weight
+end
+
+addEvent("audiozone:clock", true)
+addEventHandler("audiozone:clock", resourceRoot, function(serverTick)
+    if clockRequest then
+        local now = getTickCount()
+        serverOffset = serverTick + ((now-clockRequest) % 4294967296)/2 - now
+        clockRequest = nil
+    end
+end)
+
+local function syncSpeaker()
+    if not serverOffset then
+        local now = getTickCount()
+        if not clockRequest or (now-clockRequest) % 4294967296 > 2000 then
+            clockRequest = now
+            triggerServerEvent("audiozone:requestClock",resourceRoot)
+        end
+    elseif pendingSeek then
+        local length = getSoundLength(sound)
+        if length and length > 0 then
+            pendingSeek = not setSoundPosition(sound, ((getTickCount()+serverOffset) % 4294967296)/1000 % length)
+        end
+    end
+end
+
 local function refresh()
     local playerScope = scope(getElementInterior(localPlayer), getElementDimension(localPlayer))
     local zones = zonesByScope[playerScope]
@@ -123,6 +179,8 @@ local function refresh()
         end
     end
     if zone ~= activeZone or playerScope ~= activeScope then
+        stopSound()
+        stopWater()
         activeZone, activeScope = zone, playerScope
         trackIndex, entry = nil, nil
         if zone then
@@ -138,7 +196,8 @@ local function refresh()
 
     local path, gain = zone.playlist.tracks[trackIndex], zone.playlist.gain
     local cameraX, cameraY, cameraZ = getCameraMatrix()
-    local ambient = not zone.radius
+    local ambient = not zone.radius and not zone.speaker
+    if zone.water then gain = gain * mixWater(zone,cameraX,cameraY,cameraZ) end
     if zone.radius then
         local distance = getDistanceBetweenPoints3D(cameraX, cameraY, cameraZ, unpack(entry))
         if distance < zone.radius then
@@ -156,12 +215,28 @@ local function refresh()
     end
 
     local volume = math.floor(gain) / 127
-    if path ~= soundPath then
+    if path ~= soundPath or not isElement(sound) then
         stopSound()
         soundPath = path
         local looped = path ~= zone.playlist.tracks[trackIndex] or #zone.playlist.tracks == 1
-        sound = playSound(path, looped)
+        local speaker = zone.speaker
+        if speaker then
+            sound = playSound3D(path,speaker[1],speaker[2],speaker[3],looped,false)
+            if sound then
+                setElementInterior(sound,playerScope)
+                setSoundMinDistance(sound,speaker[4])
+                setSoundMaxDistance(sound,speaker[5])
+                pendingSeek = true
+            end
+        else
+            sound = playSound(path, looped)
+        end
         if not sound then outputDebugString("Audio zones: could not play " .. path, 2) end
+    end
+    if zone.speaker and isElement(sound) then
+        local dimension = getElementDimension(localPlayer)
+        if getElementDimension(sound) ~= dimension then setElementDimension(sound,dimension) end
+        syncSpeaker()
     end
     if isElement(sound) and volume ~= soundVolume then
         setSoundVolume(sound, volume)
@@ -178,7 +253,8 @@ addEventHandler("onClientSoundStopped", root, function(reason)
     refresh()
 end)
 
-addEventHandler("onClientInteriorChanged", localPlayer, refresh, false)
+addEventHandler("onClientElementDimensionChange", localPlayer, refresh, false)
+addEventHandler("onClientElementInteriorChange", localPlayer, refresh, false)
 addEventHandler("onClientPlayerWasted", localPlayer, refresh, false)
 addEventHandler("onClientResourceStart", root, function(resource)
     if resource == getThisResource() or getResourceName(resource) == mapResource then
@@ -188,6 +264,7 @@ addEventHandler("onClientResourceStart", root, function(resource)
 end)
 addEventHandler("onClientResourceStop", root, function(resource)
     if resource == getThisResource() then
+        stopWater()
         stopSound()
     elseif getResourceName(resource) == mapResource then
         loadZones(true)

@@ -13,6 +13,27 @@
         <track file="audio/mall_4.ogg" />
         <track file="audio/mall_5.ogg" />
     </playlist>
+    <playlist id="water" gain="24">
+        <track file="audio/water.ogg" />
+    </playlist>
+    <playlist id="malibu" gain="127">
+        <track file="audio/Malibu.mp3" />
+    </playlist>
+    <playlist id="polePosition" gain="127">
+        <track file="audio/Strip.mp3" />
+    </playlist>
+    <zone playlist="malibu">
+        <scope interior="1" dimension="4017" />
+        <speaker x="471.5617" y="-70.9095" z="12.79447" minDistance="5" maxDistance="80" />
+    </zone>
+    <zone playlist="polePosition">
+        <scope interior="1" dimension="4005" />
+        <speaker x="82.4084" y="-1458.7494" z="13.4882" minDistance="5" maxDistance="80" />
+    </zone>
+    <zone playlist="city">
+        <scope interior="0" dimension="0" />
+        <water playlist="water" range="50" />
+    </zone>
     <!-- The dedicated mall scope covers every floor and entrance uniformly. -->
     <zone playlist="shops">
         <portal prefix="MALL" />

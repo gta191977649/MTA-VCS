@@ -20,11 +20,13 @@ def check_spawn_inventory():
         function giveWeapon(ped, weapon, ammo, equip)
             ped.ammo[weapon]=(ped.ammo[weapon] or 0)+ammo
             if equip then ped.selected=weapon end
+            return true
         end
+        function setPedStat(ped, stat, value) ped[stat]=value;return true end
         function setPedWeaponSlot(ped, slot) ped.selected=slot end
         function setPedArmor(ped, armor) ped.armor=armor end
     """)
-    for name in ("ped_ai_profiles", "ped_ai_rules", "ped_objectives", "ped_ai_tasks", "ped_services", "ped_ai"):
+    for name in ("ped_ai_profiles", "ped_ai_rules", "ped_objectives", "ped_ai_tasks", "ped_weapons", "ped_services", "ped_ai"):
         vm.execute((RESOURCE / (name + ".lua")).read_text(encoding="utf-8-sig"))
     vm.execute("""
         PedServices.start({edition="SLUS-21590 USA v1.00"})
@@ -43,10 +45,12 @@ def check_spawn_inventory():
         for _,model in ipairs({8,119}) do
             local ped=spawn(model,6)
             assert(ped.ammo[3]==1000 and ped.ammo[22]==1000 and ped.selected==0 and ped.armor==0)
+            assert(ped[69]==1000)
         end
         for model,weapon in pairs({[9]=28,[10]=29,[11]=29,[117]=28,[118]=28}) do
             local ped=spawn(model,6)
             assert(ped.selected==weapon and ped.ammo[weapon]==1000)
+            assert(ped[weapon==28 and 75 or 76]==1000)
             assert(ped.armor==(model==9 and 50 or 100))
         end
     """)
@@ -86,7 +90,9 @@ def main():
         function giveWeapon(p,id,ammo,equip)
             p[id]=ammo
             if equip then p.armed=id end
+            return true
         end
+        function setPedStat(p,stat,value) p[stat]=value;return true end
         exports={npc_hlc={
             setNPCWalkSpeed=function() end,
             setNPCTask=function(_,p,task) p.task=task;return true end,
@@ -100,7 +106,8 @@ def main():
         PedVoice={emit=function(e,k) e[k]=(e[k] or 0)+1 end}
         function actor(x,z,role,hp) return {x=x,z=z,role=role,hp=hp or 100} end
     """)
-    vm.execute((RESOURCE / "ped_services.lua").read_text(encoding="utf-8"))
+    for name in ("ped_weapons.lua", "ped_services.lua"):
+        vm.execute((RESOURCE / name).read_text(encoding="utf-8"))
     vm.execute("""
         PedServices.start({edition="SLUS-21590 USA v1.00"})
         local officer=actor(0,0,6)

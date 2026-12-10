@@ -1,4 +1,4 @@
 <meta>
-    <script src="vehicle_name.lua" type="client"/>
-    <include resource="frontend"/>
+    <!-- Compatibility entry point for server configurations using the old name. -->
+    <include resource="vehiclename"/>
 </meta>

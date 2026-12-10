@@ -9,10 +9,11 @@ end
 addEvent("pool:houseHit",true)
 addEvent("pool:houseVisible",true)
 local registered={}
+local activeTable={}
 local function receive(bar,name,fn)
     if not registered[name] then addEvent("pool:"..name,true) registered[name]=true end
     addEventHandler("pool:"..name,resourceRoot,function(...)
-        if client and source==resourceRoot and Pool.forPlayer(client)==bar then fn(client,...) end
+        if client and source==resourceRoot and (activeTable[client] or Pool.forPlayer(client))==bar then fn(client,...) end
     end,false)
 end
 
@@ -69,6 +70,7 @@ local function registerTable(bar)
             returnOpponent()
         end
         for i,p in ipairs(r.players) do
+            activeTable[p]=nil
             if isElement(p) then
                 if r.frozen[i]~=nil then setElementFrozen(p,r.frozen[i]) end
                 local paid=r.paid[i] or 0
@@ -166,6 +168,7 @@ local function registerTable(bar)
             setElementFrozen(p,true)
         end
         r.started=true
+        for _,p in ipairs(players) do activeTable[p]=bar end
         if #players==1 then setElementData(resourceRoot,"pool:opponentPlaying:"..bar.id,true,"broadcast","deny") end
         for i,p in ipairs(players) do emit(p,"start",r.id,i,players,opponent) end
         turn("Break shot.")

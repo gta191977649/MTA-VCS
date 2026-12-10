@@ -77,11 +77,12 @@ local speakerEffects = {
     {"parameq", {center=1450, bandwidth=26, gain=11}},
     {"reverb", {reverbMix=-15, reverbTime=420}},
 }
--- Handset speaker: limited treble, attenuated bass and no room reverb.
+-- Leave headroom before the DX8 speaker filter. Zero edge and reduced output
+-- gain keep its midrange resonance clean on loud broadcast material.
 local handsetEffects = {
-    {"distortion", {edge=1, gain=-3, preLowpassCutoff=3400, postEQCenterFrequency=1550, postEQBandwidth=1600}},
-    {"parameq", {center=230, bandwidth=30, gain=-15}},
-    {"compressor", {ratio=3, threshold=-18, gain=2}},
+    {"compressor", {ratio=1, threshold=0, gain=-24, predelay=0}},
+    {"distortion", {edge=0, gain=-12, preLowpassCutoff=8000, postEQCenterFrequency=2400, postEQBandwidth=500}},
+    {"parameq", {center=1400, bandwidth=36, gain=15}},
 }
 local speakers = {}
 
@@ -438,7 +439,7 @@ end
 
 addEventHandler("onClientResourceStart", resourceRoot, function()
     local reason
-    pack, reason = RadioPack.open()
+    pack, reason = RadioPack.open("audio/radio.bin")
     if not pack then outputDebugString("radio: " .. reason, 1) end
     local previous = getElementData(localPlayer, reloadSnapshot, false)
     if previous then

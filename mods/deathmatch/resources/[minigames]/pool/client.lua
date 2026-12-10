@@ -483,6 +483,7 @@ setTimer(reportHouseVisibility,400,0)
 local function updateReceiver()
     local room=Pool.forPlayer(localPlayer)
     room=room and (room.venue or room)
+    if room and not room.jukebox then room=nil end
     if isPedDead(localPlayer) or isPedInVehicle(localPlayer) then room=nil end
     if receiver~=room then
         if receiver then exports.radio:stopRadioReceiver() end

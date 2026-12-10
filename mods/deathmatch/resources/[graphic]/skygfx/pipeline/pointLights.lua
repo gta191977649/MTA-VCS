@@ -35,10 +35,12 @@ local function apply()
 end
 
 function CPointLights.Initialise()
+    CPointLights.StartFog()
     addEventHandler("onClientPreRender",root,apply,true,"low-10")
 end
 
 function CPointLights.Shutdown()
+    CPointLights.StopFog()
     removeEventHandler("onClientPreRender",root,apply)
     pending,registered,lastCount={},setmetatable({}, {__mode="k"}),0
 end

@@ -5,7 +5,7 @@ Intelligence.__index = Intelligence
 local rules = PedAIRules
 local playerProfile = rules.profile(0)
 local priorities = {serviceDuty = 1, gunpoint = 1,approach = 0, gunshot = 0, nearMiss = 1, witness = 1, ally = 1, passenger = 1, carjack = 2,
-    vehicleThreat = 2, roadRage = 2, returnCar = 0, damage = 3}
+    vehicleThreat = 2, roadRage = 2, returnCar = 0, damage = 3, guard = 4}
 local witnessSerial, poolSerial = 0, 0
 
 local function elapsed(now, thenTick)
@@ -124,6 +124,9 @@ function Intelligence:react(kind, attacker, weapon, intent, pace, duration)
         or self.ped == attacker or isPedDead(attacker) then return false end
     local now = getTickCount()
     local old = self.event
+    if old and old.kind == "guard" and sameWorld(self.ped, old.target) and not isPedDead(old.target) then
+        return false
+    end
     if old and old.committed then
         if old.target == attacker and (kind == "damage" or kind == "roadRage") then old.lastSeen = now end
         return false
@@ -291,6 +294,7 @@ local function confirmReaction(brain, report)
         and TrafficAmbient and TrafficAmbient.wakeReaction then
         TrafficAmbient.wakeReaction(brain.ped,brain.event)
     end
+    if ClubPopulation then ClubPopulation.reportAssault(brain.ped, report.attacker, report.weapon) end
     notifyWitnesses(brain, report.attacker, report.weapon)
 end
 
@@ -557,6 +561,7 @@ function PedAI.gunfire(shooter, weapon, ex, ey, ez, sx, sy, sz)
     if not isElement(shooter) or type(weapon) ~= "number" or not (weapon >= 22 and weapon <= 34 or weapon == 38) then return end
     local kind = getElementType(shooter)
     if kind ~= "ped" and kind ~= "player" or isPedDead(shooter) then return end
+    if kind == "player" and ClubPopulation then ClubPopulation.reportMallCrime(shooter) end
     local x, y, z = getElementPosition(shooter)
     -- Single-handed fire while looking backwards can produce map-centre trace
     -- coordinates in MTA. The audible source is still the verified shooter.

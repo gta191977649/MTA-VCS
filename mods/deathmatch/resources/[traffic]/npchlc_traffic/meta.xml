@@ -165,8 +165,6 @@
     <script src="interiors/club.lua" type="shared" />
     <script src="interiors/club_c.lua" type="client" />
     <script src="interiors/club_s.lua" type="server" />
-    <file src="interiors/audio/Malibu.mp3" />
-    <file src="interiors/audio/Strip.mp3" />
     <file src="interiors/animations/riot.ifp" />
     <file src="interiors/animations/strip.ifp" />
 </meta>

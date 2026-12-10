@@ -98,6 +98,12 @@ Run `python -B tools/ped_activity_check.py` to check the full seating animation 
 
 ### Mall pedestrian spawning and floor checks
 
-See portals MALL1 through MALL7 in `vcs/portals.xml`. The mall interior uses interior 0, dimension 3090, with entry points around Z −201. `enex/server.lua` validates the departure position against the portal ID. After the client confirms the floor has loaded, it synchronizes the destination and dimension with the server. Use the portal data to locate the mall. The old enex.ipl height or the interior number alone is insufficient.
+Portals MALL1 through MALL7 in `vcs/portals.xml` share the original import scope (0, 3090), with ground-floor entrances around Z −201. At runtime, `exports.vcs:getInteriorId("MALL1")` resolves the room independently of the player's multiplayer dimension.
+
+The PS2 mall entry script selects area 4 and sets the pedestrian density multiplier to 100. On exit it restores the multiplier to 1 (`MAIN.SCM`, opcode 0264 after the two `SH_MALL` strings at offsets 0x1E573 and 0x1E58C). Population update 0x002B17A8 applies the multiplier before the area's ceiling of 30. The MALL zone selects pedestrian group 33 from 05:00 until 19:00 and group 34 overnight. The 16 slots in each group retain duplicate models as weights. Police and territory draws precede the civilian draw.
+
+Ordinary walkers receive a wander heading. Eligible couples can walk together. The area-4 branch also diverts half of male civilian, female civilian and criminal placements into a stationary-group attempt. In the US PS2 executable, 0x002B52E8 requests three to six members and the instruction at 0x002B57E0 requires seven to keep them. Traffic discards that attempt before creating networked actors. Other ambient encounters can still start a conversation between walkers.
+
+Mall security uses the PIG models GANG5A and GANG5B (99 and 100). The four guard posts and ambient PIGs carry pistols. A player assault alerts the guards in that instance. The multiplayer mall response raises the player to at least one star for an assault or firearm discharge. The traffic spawner sends foot officers through its existing ground and clearance checks, up to the wanted level's officer limit. Officers use the normal pursuit and arrest tasks.
 
 The spawn entry point is `collectCandidate` in `traffic_ambient.lua`. Underground segments are intersected at the player's actual elevation and filtered by floor. Day and night population tables come from the PS2 MALL zone. On the client, `traffic_world_c.lua` checks that spawn points and walking targets have a physical floor in the current interior and dimension. Rooms without usable pedestrian paths do not borrow nodes from another floor.

@@ -128,6 +128,23 @@ def check_existing_patrol(resources):
         TrafficPassengers={policeExit=function() end,
             requestExit=function(p,car,seat) p.exitCar=car;return true end}
         local suspect=element("player");suspect.stars=0
+        do
+            local g, nearby = TrafficGroundPolice, {}
+            suspect.interior,suspect.dimension=20,84
+            TrafficActors={isPolicePed=function(p) return p.cop==true end}
+            PedAI={isScriptControlled=function(p) return p.scripted end}
+            function getElementsWithinRange(_,_,_,_,kind,int,dim)
+                assert(kind=="ped" and int==20 and dim==84);return nearby
+            end
+            assert(not g.footCandidate(suspect,true))
+            suspect.stars=1
+            assert(g.footCandidate(suspect,true))
+            for i=1,2 do nearby[i]=element("ped",3*i);nearby[i].cop=true end
+            assert(not g.footCandidate(suspect,true))
+            nearby[2].scripted=true
+            assert(g.footCandidate(suspect,true))
+            suspect.interior,suspect.dimension,suspect.stars=0,0,0
+        end
         local car,driver=element("vehicle"),element("ped")
         local state={vehicle=car,driver=driver,dimension=0,lawEnforcer=true,rail=true,cruiseSpeed=20,drivingStyle=0}
         vehicles[car]=state

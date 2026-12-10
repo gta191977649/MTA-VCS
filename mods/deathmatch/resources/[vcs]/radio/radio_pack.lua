@@ -4,7 +4,6 @@ RadioPack = {
     overlap = 0.1,
 }
 
-local path = "audio/radio.bin"
 local maxSegmentBytes = 2 * 1024 * 1024
 local headerBytes, recordBytes = 24, 16
 
@@ -83,7 +82,7 @@ local function parse(file)
     return {file = file, stations = stations, clips = clips}
 end
 
-function RadioPack.open()
+function RadioPack.open(path)
     local file = fileOpen(path, true)
     if not file then return nil, "audio pack unavailable" end
     local pack, reason = parse(file)

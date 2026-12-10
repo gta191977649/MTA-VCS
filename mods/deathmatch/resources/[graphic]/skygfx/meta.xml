@@ -32,6 +32,8 @@
     <script src="pipeline/nativeFire.lua" type="client" cache="false"/>
     <file src="shader/fireParticles.fx"/>
     <script src="pipeline/pointLights.lua" type="client" cache="false"/>
+    <script src="pipeline/lightFogData.lua" type="client" cache="false"/>
+    <script src="pipeline/lightFog.lua" type="client" cache="false"/>
     <file src="shader/pointLights.fx"/>
     <export function="AddLight" type="client"/>
     <script src="pipeline/particleObjects.lua" type="client" cache="false"/>

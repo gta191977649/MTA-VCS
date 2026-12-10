@@ -9,10 +9,11 @@
     <min_mta_version client="1.6.0-9.22676" />
     <file src="eagleZones.txt" type="client" />
     <file src="eagleLoader-imgs.xml" type="client" />
-    <script src="water_s.lua" type="server" />
+    <script src="water_s.lua" type="shared" />
     <script src="zones/mall/escalators.lua" type="client" cache="false" />
     <script src="exterior_views.lua" type="client" cache="false" />
     <script src="zones/standing_vice_point/room.lua" type="server" />
+    <export function="getVcsWaterDistance" type="client" />
     <export function="getVcsWaterQuadLevel" type="server" />
     <file src="water.dat" type="client" />
     <file src="zones/beach/beach.definition" type="client" />
@@ -279,6 +280,40 @@
     <file src="zones/mainla/mainla.map" type="client" />
     <file src="zones/mall/mall.definition" type="client" />
     <file src="zones/mall/mall.map" type="client" />
+    <file src="zones/mall/col/bc_cut16.col" type="client" />
+    <file src="zones/mall/col/bc_cut24.col" type="client" />
+    <file src="zones/mall/col/bc_cut36.col" type="client" />
+    <file src="zones/mall/col/bc_desk0.col" type="client" />
+    <file src="zones/mall/col/bc_front0.col" type="client" />
+    <file src="zones/mall/col/bc_room0.col" type="client" />
+    <file src="zones/mall/col/bc_room1.col" type="client" />
+    <file src="zones/mall/col/bc_room2.col" type="client" />
+    <file src="zones/mall/col/bc_room3.col" type="client" />
+    <file src="zones/mall/col/bc_table1.col" type="client" />
+    <file src="zones/mall/col/bc_table2.col" type="client" />
+    <file src="zones/mall/col/bc_table3.col" type="client" />
+    <file src="zones/mall/col/bc_table4.col" type="client" />
+    <file src="zones/mall/col/bc_table5.col" type="client" />
+    <file src="zones/mall/col/bc_table6.col" type="client" />
+    <file src="zones/mall/col/bc_wc0.col" type="client" />
+    <file src="zones/mall/txd/mallclub.txd" type="client" />
+    <file src="zones/mall/dff/bc_cues0.dff" type="client" />
+    <file src="zones/mall/dff/bc_cut16.dff" type="client" />
+    <file src="zones/mall/dff/bc_cut36.dff" type="client" />
+    <file src="zones/mall/dff/bc_desk0.dff" type="client" />
+    <file src="zones/mall/dff/bc_front0.dff" type="client" />
+    <file src="zones/mall/dff/bc_room0.dff" type="client" />
+    <file src="zones/mall/dff/bc_room1.dff" type="client" />
+    <file src="zones/mall/dff/bc_room2.dff" type="client" />
+    <file src="zones/mall/dff/bc_room3.dff" type="client" />
+    <file src="zones/mall/dff/bc_room4.dff" type="client" />
+    <file src="zones/mall/dff/bc_table1.dff" type="client" />
+    <file src="zones/mall/dff/bc_table2.dff" type="client" />
+    <file src="zones/mall/dff/bc_table3.dff" type="client" />
+    <file src="zones/mall/dff/bc_table4.dff" type="client" />
+    <file src="zones/mall/dff/bc_table5.dff" type="client" />
+    <file src="zones/mall/dff/bc_table6.dff" type="client" />
+    <file src="zones/mall/dff/bc_wc0.dff" type="client" />
     <file src="zones/props/props.definition" type="client" />
     <file src="zones/props/props.map" type="client" />
     <file src="imgs/dff.img" type="client" />

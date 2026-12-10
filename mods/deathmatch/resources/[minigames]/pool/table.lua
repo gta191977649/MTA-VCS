@@ -16,6 +16,26 @@ for k,v in pairs(Pool.bars[1]) do second[k]=v end
 second.id,second.x,second.y,second.yaw="biker_stage",-597.38,634.17,6.5
 second.venue=Pool.bars[1]
 table.insert(Pool.bars,second)
+-- North Point Mall upper floor. The bay origin and 135-degree rotation are
+-- shared by the six separate SA table placements in zones/mall/mall.map.
+local mallHeading=math.rad(135)
+local mallSkins={46,248,60,101,122,24}
+for row=0,2 do
+    for side=0,1 do
+        local number=row*2+side+1
+        -- The cushion noses on model 2964 are offset from its model origin.
+        local x=-3.48+6.96*side+.0075
+        local y=6.85+5*row+.0115
+        table.insert(Pool.bars,{
+            id="bc_table"..number, scene="MALL1", skin=mallSkins[number],
+            x=436.695+x*math.cos(mallHeading)-y*math.sin(mallHeading),
+            y=1005.47+x*math.sin(mallHeading)+y*math.cos(mallHeading),
+            z=-194.64+.897621, yaw=135, length=.9685, width=.5195,
+            sideMouth=.080, cornerX=.095, cornerY=.096, standingHeight=.10,
+            overheadHeight=1.08, overheadFov=112, cueCameraHeight=.94
+        })
+    end
+end
 for _,bar in ipairs(Pool.bars) do
     setmetatable(bar,{__index=Pool})
     bar.interior=exports.vcs:getInteriorId(bar.scene)
@@ -39,6 +59,7 @@ function Pool.forPlayer(player)
     return nearest
 end
 function Pool:nearJukebox(player)
+    if not self.jukebox then return false end
     if getElementInterior(player)~=self.interior or getElementDimension(player)~=self.dimension then return false end
     local x,y,z=getElementPosition(player)
     return (x-self.jukebox[1])^2+(y-self.jukebox[2])^2+(z-self.jukebox[3])^2<=1.65^2

@@ -178,10 +178,13 @@ function TrafficAmbient.chooseBoat(x, y, z, wanted, pursuitAvailable)
     return false
 end
 
-function TrafficAmbient.zoneBudget(profile, rain)
-    -- Ordinary freeroam values at 0x00488004, 0x0048A67C and 0x00487FF8.
+function TrafficAmbient.zoneBudget(profile, rain, inMall)
+    -- PUHELP_2991 sets the density multiplier to 100 on mall entry.
+    -- 0x002B17A8 applies it before the area population ceiling (25 or 30).
     local weatherScale = 1 - math.sqrt(math.max(0, math.min(1, rain))) * 0.8
-    return math.min(25, (profile.vehicleDensity + profile.pedestrianDensity) * 0.4 * weatherScale)
+    local budget = (profile.vehicleDensity + profile.pedestrianDensity) * 0.4 * weatherScale
+    if inMall then return math.min(30, budget * 100) end
+    return math.min(25, budget)
 end
 
 local function defaultContext(player)
@@ -191,8 +194,12 @@ local function defaultContext(player)
     if not profile then return end
     local groupChance = 0
     for index = 26, 34 do groupChance = math.max(groupChance, values[index]) end
+    local interior = getElementInterior(player)
+    local map = interior ~= 0 and getResourceFromName("vcs")
+    local inMall = map and getResourceState(map) == "running" and interior == exports.vcs:getInteriorId("MALL1")
     return {
-        cap = TrafficAmbient.zoneBudget(profile, getRainLevel() or 0),
+        cap = TrafficAmbient.zoneBudget(profile, getRainLevel() or 0, inMall),
+        inMall = inMall,
         streamingDistanceScale = 1,
         groupChance = groupChance,
         policeChance = values[35],
@@ -301,7 +308,7 @@ local function collectCandidate(player, context, targeted, stinger)
                                 if not model then return end
                             end
                         end
-                        return {x = px, y = py, z = pz, from = from, to = to, model = model,
+                        return {x = px, y = py, z = pz, from = from, to = to, model = model, inMall = context.inMall,
                             originalModelId = originalId, police = police, targeted = targeted, stinger = stinger, groupSize = groupSize,
                             gangModels = gangModels, formation = formation, populationType = populationType, started = getTickCount(),
                             visibleMin = visibleMin, visibleMax = visibleMax,
@@ -394,6 +401,7 @@ local function hasPedestrianSpace(x, y, z, interior, dimension, cap)
 end
 
 local function saveActor(player, candidate)
+    if candidate.inMall and candidate.targeted and not TrafficGroundPolice.footCandidate(player,true) then return end
     if not hasPedestrianSpace(candidate.playerX, candidate.playerY, candidate.playerZ,
         candidate.interior, candidate.dimension, candidate.cap) then return end
 
@@ -423,9 +431,13 @@ local function saveActor(player, candidate)
     if not walkToNode(ped, state, target, heading) then destroyElement(ped) return end
     trackActor(ped,state)
     TrafficVisibility.track(ped, "pedestrian")
-    PedAI.attach(ped, graph.modelIdSpace ~= "mta" and candidate.originalModelId or nil, candidate.populationType)
+    local brain = PedAI.attach(ped, graph.modelIdSpace ~= "mta" and candidate.originalModelId or nil, candidate.populationType)
+    if candidate.inMall and (candidate.originalModelId==99 or candidate.originalModelId==100) then
+        ClubPopulation.armGuard(ped,brain)
+    end
     if candidate.police then
         setTrafficPolicePed(ped, true)
+        if candidate.inMall and candidate.targeted then TrafficGroundPolice.enroll(ped,player) end
         if candidate.stinger and getPlayerWantedLevel(player)>2 then
             TrafficGroundPolice.prepareStinger(ped,player,candidate.from,candidate.to,target)
         end
@@ -843,7 +855,7 @@ local function continueCandidate(player, candidate)
     if (getTickCount() - candidate.started) % 4294967296 > attemptTimeout
         or candidate.interior ~= getElementInterior(player) or candidate.dimension ~= getElementDimension(player)
         or TrafficAmbient.getPedestrianModel(candidate.originalModelId) ~= candidate.model
-        or candidate.targeted and getPlayerWantedLevel(player)<3
+        or candidate.targeted and getPlayerWantedLevel(player)<(candidate.inMall and 1 or 3)
         or getDistanceBetweenPoints2D(x, y, candidate.playerX, candidate.playerY) > (candidate.stinger and 12 or 2) then
         cancelFormation(candidate)
         pending[player] = nil
@@ -859,6 +871,12 @@ local function continueCandidate(player, candidate)
                 if probe.destination == endpoint.id then
                     candidate.destination, candidate.groundZ = endpoint.id, probe.groundZ
                     local info = graph.edition == "SLUS-21590 USA v1.00" and PedAIModels[candidate.originalModelId]
+                    -- In area 4, 0x002B17A8 sends half of civilian male, female and criminal
+                    -- placements to 0x002B52E8. It tries 3–6 members, then removes the
+                    -- whole group if fewer than seven succeeded (0x002B57E0).
+                    local pedType = candidate.populationType or (info and info[1])
+                    if candidate.inMall and not candidate.leader and (pedType == 4 or pedType == 5 or pedType == 18)
+                        and math.random() > 0.5 then break end
                     if info and info[2] == 39 and not probe.skatable then break end
                     if candidate.leaderGround and candidate.formation == "follow"
                         and math.abs(candidate.groundZ-candidate.leaderGround) > 1 then break end
@@ -957,8 +975,9 @@ local function tick()
     local x, y, z = getElementPosition(player)
     local interior, dimension = getElementInterior(player), getElementDimension(player)
     local targeted,stinger
-    if graph.edition=="SLUS-21590 USA v1.00" and TrafficGroundPolice and getPlayerWantedLevel(player)>2 then
-        targeted,stinger=TrafficGroundPolice.footCandidate(player)
+    if graph.edition=="SLUS-21590 USA v1.00" and TrafficGroundPolice
+        and getPlayerWantedLevel(player)>=(context.inMall and 1 or 3) then
+        targeted,stinger=TrafficGroundPolice.footCandidate(player,context.inMall)
         if targeted then
             local _,response=TrafficGroundPolice.response(player)
             cap=cap+response.pursuitPedLimit

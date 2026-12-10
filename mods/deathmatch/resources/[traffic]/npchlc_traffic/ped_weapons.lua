@@ -17,6 +17,15 @@ local gangWeapons = {
 -- Both VCS compact SMGs use MTA's Micro Uzi. Keep the chosen VCS ID for weapon info.
 local hostWeapon = {[3]=2, [6]=5, [19]=22, [25]=28, [26]=28, [28]=31, [29]=30}
 
+-- MTA tracks marksmanship separately for the pistol, machine pistol and MP5.
+local firearmSkillStat = {[22]=69, [28]=75, [29]=76}
+
+function PedWeapons.giveServiceFirearm(ped, weapon, ammo, equip)
+    if not giveWeapon(ped, weapon, ammo, equip) then return false end
+    setPedStat(ped, firearmSkillStat[weapon], 1000)
+    return true
+end
+
 function PedWeapons.equipGang(ped, profile)
     local choices = profile and gangWeapons[profile.pedType]
     if not choices then return end
