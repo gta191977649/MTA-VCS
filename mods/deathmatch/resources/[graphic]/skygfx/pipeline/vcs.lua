@@ -1,7 +1,7 @@
 VCSGraphics = {}
 local world, prop, propAlpha, foliage, threshold, blurCross, blurDiagonal, compose
 local solidProp, shopProp, shopShadow, additiveWorld
-local bulbStrip, marquee
+local bulbStrip, marquee, theaterMarquee
 local streetFixture
 local fixtureBindings = setmetatable({}, {__mode="k"})
 -- Native SA fixtures used by Eagle. Metal and signal-case textures are
@@ -188,6 +188,7 @@ local function updateWorld(v)
     lastValues = v
     updateWorldShader(world, v)
     updateWorldShader(marquee, v)
+    updateWorldShader(theaterMarquee, v)
     if streetFixture then
         dxSetShaderValue(streetFixture, "ObjectAmbient", v[4]/255, v[5]/255, v[6]/255)
         dxSetShaderValue(streetFixture, "PrelightOffset", v[10]/255, v[11]/255, v[12]/255)
@@ -403,6 +404,7 @@ function VCSGraphics.start()
     bulbStrip = createMaterialShader({"tb750d4dd7eb5dd7c", "vcsw_tb750d4dd7eb5dd7c"},
         {VCS_WORLD_ADDITIVE="1", VCS_BULB_STRIP="1"})
     marquee = createMaterialShader({"vcsw_clintz_marquee"}, {VCS_BULB_STRIP="1"})
+    theaterMarquee = createMaterialShader({"vt_chase_80"}, {VCS_MARQUEE_RELAY="1"})
     if not additiveWorld then outputDebugString("SkyGfx VCS: additive world shader unavailable", 2) end
     -- Shared 64x64 black raster with a continuous alpha ramp beneath shop fittings.
     shopShadow = createMaterialShader({"vcsw_t6d91d95942d6f547"}, {VCS_SHOP_SHADOW="1"})
@@ -488,6 +490,8 @@ function VCSGraphics.stop(reloading)
     bulbStrip = nil
     release(marquee)
     marquee = nil
+    release(theaterMarquee)
+    theaterMarquee = nil
     release(prop)
     release(shopProp)
     release(shopShadow)

@@ -909,7 +909,9 @@ function streamElement(
     end
     local definition = resourceDefinitions[ownerResource] and resourceDefinitions[ownerResource][id]
     local moving = definition and definition.rootAnimation == "heading"
+    -- Hinged doors need a native object for their object.dat physics group.
     local worldBuilding = worldPlacement and not streetLight and not moving
+        and not (overrides and overrides.simulated == true)
     local isBuilding = worldBuilding or (not moving and not streetLight and dimension == 0 and inWorldBounds and not forceObject
         and not requiresObjectPhysics and (elementType == 'building' or (preferStaticBuildings and preferBuilding)))
     local resolvedModel = getResourceModelID(ownerResource, id)

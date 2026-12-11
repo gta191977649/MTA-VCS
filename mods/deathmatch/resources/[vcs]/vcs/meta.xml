@@ -10,6 +10,7 @@
     <file src="eagleZones.txt" type="client" />
     <file src="eagleLoader-imgs.xml" type="client" />
     <script src="water_s.lua" type="shared" />
+    <script src="zones/mall/theater.lua" type="server" />
     <script src="zones/mall/escalators.lua" type="client" cache="false" />
     <script src="exterior_views.lua" type="client" cache="false" />
     <script src="zones/standing_vice_point/room.lua" type="server" />
@@ -280,6 +281,41 @@
     <file src="zones/mainla/mainla.map" type="client" />
     <file src="zones/mall/mall.definition" type="client" />
     <file src="zones/mall/mall.map" type="client" />
+    <file src="zones/mall/dff/vt_exit_upper.dff" type="client" />
+    <file src="zones/mall/col/vt_cut16.col" type="client" />
+    <file src="zones/mall/col/vt_cut24.col" type="client" />
+    <file src="zones/mall/col/vt_jamb110.col" type="client" />
+    <file src="zones/mall/col/vt_jamb151.col" type="client" />
+    <file src="zones/mall/col/vt_jamb166.col" type="client" />
+    <file src="zones/mall/col/vt_jamb201.col" type="client" />
+    <file src="zones/mall/col/vt_jamb210.col" type="client" />
+    <file src="zones/mall/col/vt_jamb342.col" type="client" />
+    <file src="zones/mall/col/vt_jamb358.col" type="client" />
+    <file src="zones/mall/col/vt_leaf1491_1590.col" type="client" />
+    <file src="zones/mall/col/vt_leaf1494_1420.col" type="client" />
+    <file src="zones/mall/col/vt_leaf1502_1013.col" type="client" />
+    <file src="zones/mall/col/vt_leaf1502_1024.col" type="client" />
+    <file src="zones/mall/col/vt_leaf1523_1660.col" type="client" />
+    <file src="zones/mall/txd/vt_doors.txd" type="client" />
+    <file src="zones/mall/txd/vt_theater.txd" type="client" />
+    <file src="zones/mall/dff/vt_cut16.dff" type="client" />
+    <file src="zones/mall/dff/vt_cut24.dff" type="client" />
+    <file src="zones/mall/dff/vt_exit.dff" type="client" />
+    <file src="zones/mall/dff/vt_glass.dff" type="client" />
+    <file src="zones/mall/dff/vt_jamb110.dff" type="client" />
+    <file src="zones/mall/dff/vt_jamb151.dff" type="client" />
+    <file src="zones/mall/dff/vt_jamb166.dff" type="client" />
+    <file src="zones/mall/dff/vt_jamb201.dff" type="client" />
+    <file src="zones/mall/dff/vt_jamb210.dff" type="client" />
+    <file src="zones/mall/dff/vt_jamb342.dff" type="client" />
+    <file src="zones/mall/dff/vt_jamb358.dff" type="client" />
+    <file src="zones/mall/dff/vt_leaf1491_1590.dff" type="client" />
+    <file src="zones/mall/dff/vt_leaf1494_1420.dff" type="client" />
+    <file src="zones/mall/dff/vt_leaf1502_1013.dff" type="client" />
+    <file src="zones/mall/dff/vt_leaf1502_1024.dff" type="client" />
+    <file src="zones/mall/dff/vt_leaf1523_1660.dff" type="client" />
+    <file src="zones/mall/dff/vt_marquee.dff" type="client" />
+    <file src="zones/mall/dff/vt_screen.dff" type="client" />
     <file src="zones/mall/col/bc_cut16.col" type="client" />
     <file src="zones/mall/col/bc_cut24.col" type="client" />
     <file src="zones/mall/col/bc_cut36.col" type="client" />
@@ -1304,4 +1340,27 @@
     <file src="zones/standing_vice_point/txd/svp_propbarstuff.txd" type="client" />
     <script src="zones/standing_vice_point/population.lua" type="client" cache="false" />
     <file src="zones/standing_vice_point/population.json" type="client" />
+    <file src="zones/mall/col/vt_archive.col" type="client" />
+    <file src="zones/mall/col/vt_bal_seats.col" type="client" />
+    <file src="zones/mall/col/vt_booth.col" type="client" />
+    <file src="zones/mall/col/vt_front.col" type="client" />
+    <file src="zones/mall/col/vt_gallery.col" type="client" />
+    <file src="zones/mall/col/vt_glass.col" type="client" />
+    <file src="zones/mall/col/vt_house.col" type="client" />
+    <file src="zones/mall/col/vt_lobby.col" type="client" />
+    <file src="zones/mall/col/vt_shell.col" type="client" />
+    <file src="zones/mall/col/vt_stair.col" type="client" />
+    <file src="zones/mall/col/vt_stall_seats.col" type="client" />
+    <file src="zones/mall/col/vt_wc.col" type="client" />
+    <file src="zones/mall/dff/vt_archive.dff" type="client" />
+    <file src="zones/mall/dff/vt_bal_seats.dff" type="client" />
+    <file src="zones/mall/dff/vt_booth.dff" type="client" />
+    <file src="zones/mall/dff/vt_front.dff" type="client" />
+    <file src="zones/mall/dff/vt_gallery.dff" type="client" />
+    <file src="zones/mall/dff/vt_house.dff" type="client" />
+    <file src="zones/mall/dff/vt_lobby.dff" type="client" />
+    <file src="zones/mall/dff/vt_shell.dff" type="client" />
+    <file src="zones/mall/dff/vt_stair.dff" type="client" />
+    <file src="zones/mall/dff/vt_stall_seats.dff" type="client" />
+    <file src="zones/mall/dff/vt_wc.dff" type="client" />
 </meta>

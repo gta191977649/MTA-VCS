@@ -57,12 +57,17 @@ VertexOut worldVertex(VertexIn input) {
     VertexOut output;
     output.position = mul(input.position, gWorldViewProjection);
     output.uv = input.uv;
+#ifdef VCS_MARQUEE_RELAY
+    // The theater atlas has eight relay positions, each held for four frames at 24 fps.
+    output.uv.y -= floor(frac(gTime * 0.75) * 8.0) * 0.125;
+#else
     if (TextureTransformFlags0 == 2)
         output.uv = mul(float3(input.uv, 1.0), (float3x3)TextureTransform0).xy;
 #ifdef VCS_BULB_STRIP
     // The direct DFF replacement path can skip the leading UV dictionary.
     else
         output.uv.y += frac(gTime);
+#endif
 #endif
     output.worldPosition = mul(input.position, gWorld).xyz;
 #ifdef VCS_STREET_FIXTURE

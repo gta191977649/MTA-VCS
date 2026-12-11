@@ -156,7 +156,7 @@
     <object posX="448.437653" posY="1008.324463" posZ="-193.825928" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="3090" id="vcs_model_7082" />
     <object posX="430.526733" posY="1017.230652" posZ="-193.825928" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="3090" id="vcs_model_7082" />
     <object posX="430.421906" posY="1046.141357" posZ="-193.825928" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="3090" id="vcs_model_7082" />
-    <object posX="414.298187" posY="1046.141357" posZ="-193.825928" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="3090" id="vcs_model_7082" />
+    <object posX="409.898187" posY="1046.141357" posZ="-193.825928" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="3090" id="vcs_model_7082" />
     <object posX="398.036499" posY="1046.141357" posZ="-193.825928" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="3090" id="vcs_model_7082" />
     <object posX="374.939117" posY="1049.216553" posZ="-193.825928" rotX="0.000000" rotY="-0.000000" rotZ="-0.000000" interior="0" dimension="3090" id="vcs_model_7082" />
     <object posX="477.930359" posY="1046.106201" posZ="-200.926880" rotX="0.000000" rotY="-0.000000" rotZ="-0.000010" interior="0" dimension="3090" id="vcs_model_7068" />
@@ -424,4 +424,36 @@
     <object id="bc_table6" interior="0" dimension="3090" posX="422.319507" posY="996.015986" posZ="-194.640000" rotX="0" rotY="0" rotZ="135" collisions="true" forceObject="true" />
     <object id="bc_desk0" interior="0" dimension="3090" posX="430.331039" posY="999.106039" posZ="-193.140000" rotX="0" rotY="0" rotZ="135" collisions="true" />
     <object id="bc_wc0" interior="0" dimension="3090" posX="430.331039" posY="999.106039" posZ="-193.140000" rotX="0" rotY="0" rotZ="135" collisions="true" />
+    <object id="vt_leaf1502_1013" interior="0" dimension="3090" posX="415.22000" posY="1040.95000" posZ="-194.61500" rotX="0" rotY="0" rotZ="180" collisions="true" forceObject="true" simulated="true" physicsRoot="1502" frozen="false" />
+    <object id="vt_leaf1502_1013" interior="0" dimension="3090" posX="413.18000" posY="1040.95000" posZ="-194.61500" rotX="0" rotY="0" rotZ="0" collisions="true" forceObject="true" simulated="true" physicsRoot="1502" frozen="false" />
+    <object id="vt_leaf1502_1024" interior="0" dimension="3090" posX="412.19500" posY="1037.21800" posZ="-194.60800" rotX="0" rotY="0" rotZ="90" collisions="true" forceObject="true" simulated="true" physicsRoot="1502" frozen="false" />
+    <object id="vt_leaf1523_1660" interior="0" dimension="3090" posX="415.88000" posY="1040.96000" posZ="-200.84500" rotX="0" rotY="0" rotZ="180" collisions="true" forceObject="true" simulated="true" physicsRoot="1523" frozen="false" />
+    <object id="vt_leaf1523_1660" interior="0" dimension="3090" posX="412.52000" posY="1040.96000" posZ="-200.84500" rotX="0" rotY="0" rotZ="0" collisions="true" forceObject="true" simulated="true" physicsRoot="1523" frozen="false" />
+    <object id="vt_leaf1494_1420" interior="0" dimension="3090" posX="421.33000" posY="1038.29000" posZ="-200.80900" rotX="0" rotY="0" rotZ="180" collisions="true" forceObject="true" simulated="true" physicsRoot="1494" frozen="false" />
+    <object id="vt_leaf1491_1590" interior="0" dimension="3090" posX="424.08000" posY="1034.56000" posZ="-200.60500" rotX="0" rotY="0" rotZ="180" collisions="true" forceObject="true" simulated="true" physicsRoot="1491" frozen="false" />
+    <object id="vt_leaf1491_1590" interior="0" dimension="3090" posX="422.28000" posY="1034.56000" posZ="-200.60500" rotX="0" rotY="0" rotZ="180" collisions="true" forceObject="true" simulated="true" physicsRoot="1491" frozen="false" />
+    <object id="vt_jamb342" interior="0" dimension="3090" posX="415.91000" posY="1040.96000" posZ="-200.84500" rotX="0" rotY="0" rotZ="180" collisions="true" />
+    <object id="vt_jamb210" interior="0" dimension="3090" posX="415.25000" posY="1040.95000" posZ="-194.62500" rotX="0" rotY="0" rotZ="180" collisions="true" />
+    <object id="vt_jamb110" interior="0" dimension="3090" posX="412.19500" posY="1037.18400" posZ="-194.62000" rotX="0" rotY="0" rotZ="90" collisions="true" />
+    <object id="vt_jamb151" interior="0" dimension="3090" posX="421.37000" posY="1038.29000" posZ="-200.81700" rotX="0" rotY="0" rotZ="180" collisions="true" />
+    <object id="vt_jamb166" interior="0" dimension="3090" posX="424.10000" posY="1034.56000" posZ="-200.64700" rotX="0" rotY="0" rotZ="180" collisions="true" />
+    <object id="vt_jamb166" interior="0" dimension="3090" posX="422.30000" posY="1034.56000" posZ="-200.64700" rotX="0" rotY="0" rotZ="180" collisions="true" />
+    <object id="vt_jamb358" interior="0" dimension="3090" posX="411.07000" posY="1034.40000" posZ="-200.84500" rotX="0" rotY="0" rotZ="180" collisions="true" />
+    <object id="vt_jamb201" interior="0" dimension="3090" posX="410.78000" posY="1035.11000" posZ="-194.62000" rotX="0" rotY="0" rotZ="180" collisions="true" />
+    <object id="vt_front" interior="0" dimension="3090" posX="414.2" posY="1042.273195" posZ="-195.391755" rotX="0" rotY="0" rotZ="180" collisions="true" />
+    <object id="vt_glass" interior="0" dimension="3090" posX="414.2" posY="1038.652115" posZ="-196.075155" rotX="0" rotY="0" rotZ="180" collisions="true" />
+    <object id="vt_marquee" interior="0" dimension="3090" posX="414.2" posY="1043.72796" posZ="-190.75" rotX="0" rotY="0" rotZ="180" collisions="false" />
+    <object id="vt_shell" interior="0" dimension="3090" posX="414.2" posY="1037.65996" posZ="-196.005" rotX="0" rotY="0" rotZ="180" collisions="true" />
+    <object id="vt_house" interior="0" dimension="3090" posX="414.2" posY="1029.26" posZ="-195.9775" rotX="0" rotY="0" rotZ="180" collisions="true" />
+    <object id="vt_stair" interior="0" dimension="3090" posX="405.62249" posY="1029.27001" posZ="-195.925005" rotX="0" rotY="0" rotZ="180" collisions="true" />
+    <object id="vt_screen" interior="0" dimension="3090" posX="415.18001" posY="1018.44994" posZ="-196.69001" rotX="0" rotY="0" rotZ="180" collisions="false" />
+    <object id="vt_exit" interior="0" dimension="3090" posX="410.09999" posY="1032.65196" posZ="-198.12" rotX="0" rotY="0" rotZ="180" collisions="false" />
+    <object id="vt_exit_upper" interior="0" dimension="3090" posX="409.77999" posY="1034.863975" posZ="-191.86001" rotX="0" rotY="0" rotZ="180" collisions="false" />
+    <object id="vt_stall_seats" interior="0" dimension="3090" posX="415.18" posY="1026.54138" posZ="-199.287015" rotX="0" rotY="0" rotZ="180" collisions="true" />
+    <object id="vt_bal_seats" interior="0" dimension="3090" posX="415.18" posY="1032.9364" posZ="-193.90302" rotX="0" rotY="0" rotZ="180" collisions="true" />
+    <object id="vt_lobby" interior="0" dimension="3090" posX="414.2" posY="1037.554935" posZ="-198.13359" rotX="0" rotY="0" rotZ="180" collisions="true" />
+    <object id="vt_gallery" interior="0" dimension="3090" posX="414.935135" posY="1037.75397" posZ="-193.084" rotX="0" rotY="0" rotZ="180" collisions="true" />
+    <object id="vt_wc" interior="0" dimension="3090" posX="422.14" posY="1035.48323" posZ="-199.4" rotX="0" rotY="0" rotZ="180" collisions="true" />
+    <object id="vt_booth" interior="0" dimension="3090" posX="416.28" posY="1038.01245" posZ="-192.920005" rotX="0" rotY="0" rotZ="180" collisions="true" />
+    <object id="vt_archive" interior="0" dimension="3090" posX="422.7125" posY="1038.017435" posZ="-192.922505" rotX="0" rotY="0" rotZ="180" collisions="true" />
 </map>
