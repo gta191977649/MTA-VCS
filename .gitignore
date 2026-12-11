@@ -2,12 +2,9 @@ mods/deathmatch/backups/
 mods/deathmatch/resource-cache/
 mods/deathmatch/logs
 mods/deathmatch/databases/
-mods/deathmatch/internal.db
-mods/deathmatch/internal.db-journal
+mods/deathmatch/**/*.db
+mods/deathmatch/**/*.db-*
 dumps/private/README.txt
-mods/deathmatch/internal.db
-mods/deathmatch/registry.db
-mods/deathmatch/resources/\[mission\]/mission/vehicle_missions.db*
 mods/deathmatch/resources/\[hud\]/frontend/ps2/
 mods/deathmatch/resources/\[traffic\]/npchlc_traffic/paths/generated/
 mods/deathmatch/resources/\[traffic\]/vcs_traffic_models/
@@ -17,7 +14,6 @@ mods/deathmatch/resources/\[vcs\]/radio/audio/radio.bin
 /screens
 /.deploy-cache.json
 /.deploy-password
-mods/deathmatch/resources/\[module\]/account/accounts.db*
 mods/deathmatch/resources/\[module\]/account/auto-login.key
 /docs
 /tools

@@ -7,6 +7,12 @@ The goal of this project is to provide a boilerplate for your further gamemode d
 This resource includes VCS styled map, hud, vehicles, weapons, peds, weather, etc.
 Currently, many things are still working in progress, if you find any issue or you want to contribute, you're welcome!
 
+## Default databases
+
+Local account and gameplay databases are ignored by Git. A fresh installation
+can create empty databases with `python -B database/initialize.py`; existing
+databases are preserved. See [database setup](database/README.md).
+
 ## Reload VCS scripts
 
 The server starts `eagleLoader`, `vcs`, and then `leeds_engine`. After changing a VCS script, run `restart leeds_engine` in the server console. The engine stops the managed scripts in reverse dependency order, then starts them with the changes on disk. The map and Eagle Loader stay running.
