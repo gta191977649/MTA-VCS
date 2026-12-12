@@ -195,7 +195,7 @@ function VCSCreditScene.start()
     if scene then return false end
     scene = {
         camera = {getCameraMatrix()}, target = getCameraTarget(), interior = getCameraInterior(),
-        time = {getTime()}, anchor = {unpack(origin)}, index = 0, nextSearch = 3500,
+        anchor = {unpack(origin)}, index = 0, nextSearch = 3500,
         controls = {}, position = {getElementPosition(localPlayer)},
         alpha = getElementAlpha(localPlayer), frozen = isElementFrozen(localPlayer),
         collision = getElementCollisionsEnabled(localPlayer),
@@ -212,6 +212,7 @@ function VCSCreditScene.update(elapsed)
     if not scene or elapsed < 1000 then return end
     if not scene.ready then
         scene.ready = true
+        exports.datetime:setClockOverride(true)
         setTime(21,0)
         setCameraInterior(0)
         if scene.canMove then
@@ -281,7 +282,7 @@ function VCSCreditScene.stop()
             setElementAlpha(localPlayer,scene.alpha)
             setElementFrozen(localPlayer,scene.frozen)
         end
-        setTime(unpack(scene.time))
+        exports.datetime:setClockOverride(false)
         setCameraInterior(scene.interior)
         if isElement(scene.target) then setCameraTarget(scene.target)
         else setCameraMatrix(unpack(scene.camera)) end

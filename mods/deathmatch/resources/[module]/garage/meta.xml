@@ -7,8 +7,8 @@
     <include resource="marker"/>
     <include resource="personal_vehicle"/>
     <script src="catalog.lua" type="shared" cache="false"/>
-    <script src="server.lua" type="server"/>
-    <script src="hideout.lua" type="server"/>
+    <script src="server.lua" type="server" cache="false"/>
+    <script src="hideout.lua" type="server" cache="false"/>
     <script src="hideout_c.lua" type="client" cache="false"/>
     <script src="doors.lua" type="client" cache="false"/>
     <script src="camera.lua" type="client" cache="false"/>

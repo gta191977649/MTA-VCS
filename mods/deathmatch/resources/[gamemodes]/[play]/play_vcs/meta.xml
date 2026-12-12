@@ -5,7 +5,7 @@
     <include resource="house" />
     <include resource="cutscene" />
     <include resource="wasted" />
-    <script src="server.lua" type="server" />
+    <script src="server.lua" type="server" cache="false" />
     <script src="client.lua" type="client" cache="false" />
     <export function="spawnPlayerAtSafeHouse" type="server" />
 </meta>

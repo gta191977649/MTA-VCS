@@ -146,9 +146,6 @@ end
 function setModelStreamTime(model, name, sIn, sOut)
     local window = {sIn, sOut}
     if model then
-        if allocatedModelIDs[model] and sIn and sOut then
-            window.native = engineSetModelVisibleTime(model, sIn, sOut)
-        end
         streamTimes[model] = window
     end
     streamTimes[name] = window
@@ -176,11 +173,13 @@ local function applyTimedVisibility(element, window, hour, hiddenDimension)
     if not state then
         state = {
             collisions = getPlacementCollisionsEnabled(element),
+            dimension = getElementDimension(element),
         }
         streamTimeObj[element] = state
-        if not window.native or getElementType(element) ~= "building" then
+        -- Changing dimension removes the native building. Writing alpha 0
+        -- first can leave its streamed LOD material transparent on recreation.
+        if getElementType(element) ~= "building" then
             state.alpha = getPlacementAlpha(element)
-            state.dimension = getElementDimension(element)
             setPlacementAlpha(element, 0)
         end
     end

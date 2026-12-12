@@ -1,13 +1,13 @@
 <meta>
     <info name="Wasted" type="script" description="Hospital restarts and weapon recovery" />
     <include resource="frontend" />
-    <script src="restart.lua" type="server" />
-    <script src="buyback_s.lua" type="server" />
-    <script src="hospital.lua" type="server" />
-    <script src="buyback_c.lua" type="client" />
-    <script src="hospital_c.lua" type="client" />
-    <file src="assets/unlockableicon.dff" />
-    <file src="assets/unlockableicon.txd" />
+    <script src="restart.lua" type="server" cache="false" />
+    <script src="buyback_s.lua" type="server" cache="false" />
+    <script src="hospital.lua" type="server" cache="false" />
+    <script src="buyback_c.lua" type="client" cache="false" />
+    <script src="hospital_c.lua" type="client" cache="false" />
+    <file src="assets/unlockableicon.dff" cache="false" />
+    <file src="assets/unlockableicon.txd" cache="false" />
     <export function="GetLevelFromPosition" type="server" />
     <export function="FindClosestPoliceRestartPoint" type="server" />
     <export function="ActivateWeaponBuyback" type="server" />

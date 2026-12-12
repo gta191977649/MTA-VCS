@@ -39,6 +39,7 @@ local function createWindow()
 
     addEventHandler("onDgsElementScroll", timeSlider, function()
         local time = math.floor(dgs:dgsScrollBarGetScrollPosition(source))
+        exports.datetime:setClockOverride(true)
         setTime(math.floor(time / 60), time % 60)
     end, false)
     addEventHandler("onDgsElementScroll", blendSlider, function()
@@ -51,6 +52,7 @@ local function createWindow()
         setVcsWeatherBlended(tonumber(dgs:dgsGetText(source)))
     end, false)
     addEventHandler("onClientElementDestroy", window, function()
+        exports.datetime:setClockOverride(false)
         controls = nil
         if visible then showCursor(false) end
         visible = false
@@ -65,6 +67,7 @@ addCommandHandler("skygfx", function()
         if not createWindow() then return end
     end
     visible = not visible
+    if not visible then exports.datetime:setClockOverride(false) end
     dgs:dgsSetVisible(controls.window, visible)
     showCursor(visible)
 end)

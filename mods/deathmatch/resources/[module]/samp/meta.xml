@@ -1,8 +1,8 @@
 <meta>
     <info name="SA-MP dialogs" type="script" />
     <include resource="frontend" />
-    <script src="server.lua" type="server" />
-    <script src="client.lua" type="client" />
+    <script src="server.lua" type="server" cache="false" />
+    <script src="client.lua" type="client" cache="false" />
     <export function="ShowPlayerDialog" type="server" />
     <export function="HidePlayerDialog" type="server" />
     <export function="IsPlayerUsingDialog" type="server" />

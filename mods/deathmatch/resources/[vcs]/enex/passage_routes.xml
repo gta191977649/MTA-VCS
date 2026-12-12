@@ -232,4 +232,8 @@
         <portal x="-1059.84000" y="83.68000" z="10.44408" yaw="90.00000" width="2" depth="1.2" interior="0" dimension="0" spawnX="-1061.94150" spawnY="83.68390" floorZ="10.21869" heading="90.00000" />
         <portal x="-885.75000" y="797.02000" z="10.07910" yaw="90.00000" width="2" depth="1.2" interior="1" dimension="3031" spawnX="-887.34000" spawnY="797.55000" floorZ="10.07910" heading="90.00000" timecycle="0" />
     </pair>
+    <pair id="MIATA" name="MIATA" label="Miata Theater">
+        <portal x="-1026.34" y="-346.40" z="9.88" yaw="-39" width="2.25" depth="0.85" interior="0" dimension="0" spawnX="-1025.13" spawnY="-344.90" floorZ="9.88" heading="322" />
+        <portal x="-1027.23" y="-347.55" z="9.88" yaw="-39" width="2.25" depth="0.85" interior="1" dimension="4052" spawnX="-1028.42" spawnY="-349.09" floorZ="9.88" heading="142" timecycle="1" />
+    </pair>
 </portals>

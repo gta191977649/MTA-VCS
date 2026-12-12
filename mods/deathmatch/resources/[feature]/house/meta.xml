@@ -5,7 +5,7 @@
     <include resource="garage" />
     <include resource="enex" />
     <script src="catalog.lua" type="shared" cache="false" />
-    <script src="server.lua" type="server" />
+    <script src="server.lua" type="server" cache="false" />
     <script src="purchase_c.lua" type="client" cache="false" />
     <script src="client.lua" type="client" cache="false" />
     <script src="radio_c.lua" type="client" cache="false" />

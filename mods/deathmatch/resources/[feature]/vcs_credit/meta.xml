@@ -1,4 +1,5 @@
 <meta>
+    <include resource="datetime" />
     <info name="VCS end credits" type="script" />
     <include resource="frontend" />
     <script src="scene.lua" type="client" cache="false" />

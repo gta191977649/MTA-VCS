@@ -9,11 +9,11 @@
     <file src="fx/primitive3D_spotLight.fx" type="client" />
     <file src="fx/primitive3D_spotLight_normalGen.fx" type="client" />
     
-    <script src="c_common.lua" type="client" />
-    <script src="c_main.lua" type="client" />
-    <script src="c_exports.lua" type="client" />
-    <script src="c_attach.lua" type="client" />
-    <script src="c_test.lua" type="client" />
+    <script src="c_common.lua" type="client" cache="false" />
+    <script src="c_main.lua" type="client" cache="false" />
+    <script src="c_exports.lua" type="client" cache="false" />
+    <script src="c_attach.lua" type="client" cache="false" />
+    <script src="c_test.lua" type="client" cache="false" />
     
     <export function="createPointLight" type="client" />
     <export function="createSpotLight" type="client" />

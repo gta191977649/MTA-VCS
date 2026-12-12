@@ -224,7 +224,8 @@ local function startBroadcast(channel,id,gain)
     if not station then
         return false
     end
-    local time = getRealTime()
+    local time = exports.datetime:getDateTime()
+    if not time then return false end
     local seconds = time.hour * 3600 + time.minute * 60 + time.second
     local frame = (seconds * RadioPack.rate) % station.total
     local index = math.floor(frame / RadioPack.segmentFrames) + 1

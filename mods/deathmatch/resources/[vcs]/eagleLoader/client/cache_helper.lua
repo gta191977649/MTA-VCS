@@ -149,24 +149,10 @@ function refreshSharedModelID(modelID, removedID)
     end
 end
 
-function requestModelID(modelID, resourceName, modelType)
-    if not modelID then return false end
-
-    if resourceName then
-        resourceIDCache[resourceName] = resourceIDCache[resourceName] or {}
-    end
-    local scopedCache = resourceName and resourceIDCache[resourceName]
-    local cachedID = tonumber(scopedCache and scopedCache[modelID] or nil)
-    if not scopedCache then
-        cachedID = tonumber(idCache[modelID])
-    end
-    if cachedID then
-        return cachedID, false, allocatedModelIDs[cachedID] == true
-    end
-
+local function requestCustomModelID(modelID, modelType, rejectedAt)
     local newID
     for _ = 1, 8 do
-        newID = engineRequestModel(modelType or "object")
+        newID = engineRequestModel(modelType)
         if isSkippedSAID(newID) then
             outputDebugString2(string.format("Skipping reserved SA model ID %s for logical ID %s", tostring(newID), tostring(modelID)))
             reserveSkippedSAID(newID)
@@ -186,32 +172,44 @@ function requestModelID(modelID, resourceName, modelType)
             tostring(newID), limit, tostring(modelID)
         ))
         freeRejectedCustomModel(newID)
+        if rejectedAt then rejectedAt[modelType] = getTickCount() end
         newID = nil
     end
+    return newID
+end
 
-    -- engineRequestModel owns every accepted ID it successfully returns,
-    -- regardless of whether that number also exists in the stock SA catalog.
-    if newID then
-        if scopedCache then scopedCache[modelID] = newID end
-        idCache[modelID] = idCache[modelID] or newID
-        reverseID[newID] = modelID
-        allocatedModelIDs[newID] = true
-        return newID, true, true
+function requestModelID(modelID, resourceName, modelType, rejectedAt)
+    if not modelID then return false end
+
+    if resourceName then
+        resourceIDCache[resourceName] = resourceIDCache[resourceName] or {}
     end
+    local scopedCache = resourceName and resourceIDCache[resourceName]
+    local cachedID = tonumber(scopedCache and scopedCache[modelID] or nil)
+    if not scopedCache then cachedID = tonumber(idCache[modelID]) end
+    if cachedID then return cachedID, false, allocatedModelIDs[cachedID] == true end
 
-    -- Fallback: allocate a unique, in-range model from the curated SA pool.
-    newID = requestAvailableSAModel(modelID)
-    if newID then
-        if scopedCache then scopedCache[modelID] = newID end
-        idCache[modelID] = idCache[modelID] or newID
-        reverseID[newID] = modelID
-        -- This is a built-in SA model ID, not an engineRequestModel
-        -- allocation. It can be restored, but must never be passed to
-        -- engineFreeModel during map unload.
-        return newID, true, false
+    modelType = modelType or "object"
+    local newID
+    -- Adjacent definitions often get the same over-budget ID back immediately
+    -- after freeing it. Reuse the stock pool during this tick of this load.
+    if rejectedAt and rejectedAt[modelType] == getTickCount() and capAt19999 and allocateDefaultIDs then
+        newID = requestAvailableSAModel(modelID)
     end
+    local engineAllocated = false
+    if not newID then
+        newID = requestCustomModelID(modelID, modelType, rejectedAt)
+        engineAllocated = newID ~= nil
+        if not newID then newID = requestAvailableSAModel(modelID) end
+    end
+    if not newID then return false end
 
-    return false
+    if scopedCache then scopedCache[modelID] = newID end
+    idCache[modelID] = idCache[modelID] or newID
+    reverseID[newID] = modelID
+    -- Only allocations from engineRequestModel may be freed on unload.
+    if engineAllocated then allocatedModelIDs[newID] = true end
+    return newID, true, engineAllocated
 end
 
 -- ========================================

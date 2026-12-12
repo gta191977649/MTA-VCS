@@ -44,6 +44,7 @@ end
 local freezeTimeHour = false
 local freezeTimeMinute = false
 local freezeTimeWeather = false
+local previousMinuteDuration
 
 -- Settings are stored in meta.xml
 function freeroamSettings(settings)
@@ -1791,6 +1792,7 @@ end
 
 function applyTime()
 	local hours, minutes = getControlNumbers(wndTime, { 'hours', 'minutes' })
+	exports.datetime:setClockOverride(true)
 	setTime(hours, minutes)
 	closeWindow(wndTime)
 	freezeTimeHour, freezeTimeMinute = hours, minutes
@@ -1832,11 +1834,13 @@ wndTime = {
 
 function setTimeCommand(cmd, hours, minutes)
 	if not hours then
+		exports.datetime:setClockOverride(false)
 		return
 	end
 	local curHours, curMinutes = getTime()
 	hours = tonumber(hours) or curHours
 	minutes = minutes and tonumber(minutes) or curMinutes
+	exports.datetime:setClockOverride(true)
 	setTime(hours, minutes)
 end
 addCommandHandler('settime', setTimeCommand)
@@ -1860,6 +1864,8 @@ function setTimeFrozen(state)
 					WEA:setVcsWeather(freezeTimeWeather)
 				end
 			end, 5000, 0)
+			exports.datetime:setClockOverride(true)
+			previousMinuteDuration = getMinuteDuration()
 			setMinuteDuration(9001)
 		end
 	else
@@ -1867,7 +1873,11 @@ function setTimeFrozen(state)
 			killTimer(g_TimeFreezeTimer)
 			g_TimeFreezeTimer = nil
 		end
-		setMinuteDuration(1000)
+        if previousMinuteDuration then
+            setMinuteDuration(previousMinuteDuration)
+            previousMinuteDuration = nil
+            exports.datetime:setClockOverride(false)
+        end
 	end
 end
 

@@ -1,0 +1,23 @@
+<meta>
+    <include resource="datetime" />
+    <include resource="audiozone" />
+    <info name="Cinema" type="script" description="Scheduled multiplayer screenings and ticket offices"/>
+    <min_mta_version client="1.6.0-9.22676" server="1.6.0-9.22676"/>
+    <include resource="marker"/>
+    <include resource="frontend"/>
+    <include resource="skygfx"/>
+    <include resource="npc_hlc"/>
+    <include resource="npchlc_traffic"/>
+    <aclrequest><right name="function.fetchRemote" access="true"/></aclrequest>
+    <script src="config.lua" type="shared" cache="false"/>
+    <script src="durations.lua" type="server" cache="false"/>
+    <script src="venues.lua" type="shared" cache="false"/>
+    <script src="miata_layout.lua" type="shared" cache="false"/>
+    <script src="miata.lua" type="shared" cache="false"/>
+    <script src="program.lua" type="server" cache="false"/>
+    <script src="audience.lua" type="server" cache="false"/>
+    <script src="tickets.lua" type="server" cache="false"/>
+    <script src="projection.lua" type="client" cache="false"/>
+    <script src="camera.lua" type="client" cache="false"/>
+    <script src="cinema.lua" type="client" cache="false"/>
+</meta>

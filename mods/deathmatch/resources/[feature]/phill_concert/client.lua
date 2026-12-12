@@ -28,7 +28,7 @@ local function restore()
         if frontend and getResourceState(frontend) == "running" then exports.frontend:setGameplayUiVisible(true) end
         for component, visible in pairs(previous.hud) do setPlayerHudComponentVisible(component, visible) end
         showChat(previous.chat)
-        setTime(unpack(previous.worldTime))
+        exports.datetime:setClockOverride(false)
         if previous.vcsWeather and skygfxRunning() then
             exports.skygfx:setVcsWeather(previous.vcsWeather)
         else
@@ -225,7 +225,7 @@ onEvent("play", function(id)
     end
     if not session.debug then showChat(false) end
     setElementData(localPlayer, "phill_concert:weatherOverride", true, false)
-    session.worldTime = {getTime()}
+    exports.datetime:setClockOverride(true)
     session.weather = {exports.interior:getOutdoorWeather()}
     if skygfxRunning() then
         session.vcsWeather = exports.skygfx:getOutdoorWeather()

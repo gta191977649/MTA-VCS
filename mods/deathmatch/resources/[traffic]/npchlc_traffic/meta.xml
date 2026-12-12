@@ -7,95 +7,95 @@
 	<include resource="npc_hlc"/>
 	<include resource="server_coldata"/>
 
-	<script src="traffic_visibility.lua" type="shared" />
-	<script src="traffic_visibility_s.lua" type="server" />
-	<script src="traffic_visibility_c.lua" type="client" />
-	<script src="traffic_population.lua" type="server" />
-	<script src="traffic_road_population.lua" type="server" />
-	<script src="traffic_graph.lua" type="server" />
-	<script src="traffic_stinger.lua" type="shared" />
-	<file src="stinger/plc_stinger.dff" />
-	<file src="stinger/plc_stinger.txd" />
-	<script src="ped_models/models.lua" type="shared" />
-	<script src="ped_models/groups.lua" type="shared" />
-	<script src="ped_models/jaw_c.lua" type="client" />
-	<script src="ped_animation_banks_c.lua" type="client" />
-	<script src="street_models_c.lua" type="client" />
-	<file src="police_models.img" />
-	<file src="ped_models/police.img" />
-	<file src="ped_models/street.img" />
-	<file src="ped_models/street.ifp" />
-	<script src="traffic_model_bindings.lua" type="server" />
-	<script src="traffic_aircraft.lua" type="server" />
-	<script src="traffic_aircraft_c.lua" type="client" />
-	<script src="traffic_lights.lua" type="server" />
-	<script src="traffic_actors.lua" type="server" />
-	<script src="traffic_world.lua" type="server" />
-	<script src="traffic_pursuit_exit_c.lua" type="client" />
-	<script src="traffic_impact.lua" type="shared" />
-	<script src="traffic_world_c.lua" type="client" />
-	<script src="traffic_stinger_c.lua" type="client" />
-	<script src="traffic_debug.lua" type="server" />
-	<script src="npc_debug_range.lua" type="shared" />
-	<script src="npc_debug_s.lua" type="server" />
-	<script src="npc_debug_c.lua" type="client" />
-	<script src="traffic_debug_c.lua" type="client" />
-	<script src="ped_ai_profiles.lua" type="shared" />
-	<script src="ped_ai_rules.lua" type="server" />
-	<script src="ped_weapons.lua" type="server" />
-	<script src="ped_voice/catalog.lua" type="server" />
-	<script src="ped_voice.lua" type="server" />
-	<script src="ped_voice_c.lua" type="client" />
+	<script src="traffic_visibility.lua" type="shared" cache="false" />
+	<script src="traffic_visibility_s.lua" type="server" cache="false" />
+	<script src="traffic_visibility_c.lua" type="client" cache="false" />
+	<script src="traffic_population.lua" type="server" cache="false" />
+	<script src="traffic_road_population.lua" type="server" cache="false" />
+	<script src="traffic_graph.lua" type="server" cache="false" />
+	<script src="traffic_stinger.lua" type="shared" cache="false" />
+	<file src="stinger/plc_stinger.dff" cache="false" />
+	<file src="stinger/plc_stinger.txd" cache="false" />
+	<script src="ped_models/models.lua" type="shared" cache="false" />
+	<script src="ped_models/groups.lua" type="shared" cache="false" />
+	<script src="ped_models/jaw_c.lua" type="client" cache="false" />
+	<script src="ped_animation_banks_c.lua" type="client" cache="false" />
+	<script src="street_models_c.lua" type="client" cache="false" />
+	<file src="police_models.img" cache="false" />
+	<file src="ped_models/police.img" cache="false" />
+	<file src="ped_models/street.img" cache="false" />
+	<file src="ped_models/street.ifp" cache="false" />
+	<script src="traffic_model_bindings.lua" type="server" cache="false" />
+	<script src="traffic_aircraft.lua" type="server" cache="false" />
+	<script src="traffic_aircraft_c.lua" type="client" cache="false" />
+	<script src="traffic_lights.lua" type="server" cache="false" />
+	<script src="traffic_actors.lua" type="server" cache="false" />
+	<script src="traffic_world.lua" type="server" cache="false" />
+	<script src="traffic_pursuit_exit_c.lua" type="client" cache="false" />
+	<script src="traffic_impact.lua" type="shared" cache="false" />
+	<script src="traffic_world_c.lua" type="client" cache="false" />
+	<script src="traffic_stinger_c.lua" type="client" cache="false" />
+	<script src="traffic_debug.lua" type="server" cache="false" />
+	<script src="npc_debug_range.lua" type="shared" cache="false" />
+	<script src="npc_debug_s.lua" type="server" cache="false" />
+	<script src="npc_debug_c.lua" type="client" cache="false" />
+	<script src="traffic_debug_c.lua" type="client" cache="false" />
+	<script src="ped_ai_profiles.lua" type="shared" cache="false" />
+	<script src="ped_ai_rules.lua" type="server" cache="false" />
+	<script src="ped_weapons.lua" type="server" cache="false" />
+	<script src="ped_voice/catalog.lua" type="server" cache="false" />
+	<script src="ped_voice.lua" type="server" cache="false" />
+	<script src="ped_voice_c.lua" type="client" cache="false" />
 	<file src="ped_voice/*.wav" />
-	<script src="ped_objectives.lua" type="server" />
-	<script src="ped_combat_navigation.lua" type="server" />
-	<script src="ped_ai_tasks.lua" type="server" />
-	<script src="ped_carjack.lua" type="server" />
-	<script src="ped_ai.lua" type="server" />
-	<script src="ped_special.lua" type="server" />
-	<script src="ped_special_c.lua" type="client" />
-	<script src="ped_ai_c.lua" type="client" />
-	<script src="ped_evasion.lua" type="shared" />
-	<script src="ped_evasion_s.lua" type="server" />
-	<script src="ped_evasion_c.lua" type="client" />
-	<script src="ped_activity_sites.lua" type="server" />
-	<script src="ped_activity.lua" type="server" />
-	<script src="ped_activity_c.lua" type="client" />
-	<file src="ped_activity/activities.ifp" />
-	<script src="ped_ambient_wait.lua" type="server" />
-	<script src="ped_mugging.lua" type="server" />
-	<script src="ped_theft.lua" type="server" />
-	<script src="ped_social.lua" type="server" />
-	<script src="ped_social_c.lua" type="client" />
-	<script src="traffic_ground_police.lua" type="server" />
-	<script src="ped_services.lua" type="server" />
-	<script src="ped_car_service.lua" type="server" />
-	<script src="ped_car_service_c.lua" type="client" />
+	<script src="ped_objectives.lua" type="server" cache="false" />
+	<script src="ped_combat_navigation.lua" type="server" cache="false" />
+	<script src="ped_ai_tasks.lua" type="server" cache="false" />
+	<script src="ped_carjack.lua" type="server" cache="false" />
+	<script src="ped_ai.lua" type="server" cache="false" />
+	<script src="ped_special.lua" type="server" cache="false" />
+	<script src="ped_special_c.lua" type="client" cache="false" />
+	<script src="ped_ai_c.lua" type="client" cache="false" />
+	<script src="ped_evasion.lua" type="shared" cache="false" />
+	<script src="ped_evasion_s.lua" type="server" cache="false" />
+	<script src="ped_evasion_c.lua" type="client" cache="false" />
+	<script src="ped_activity_sites.lua" type="server" cache="false" />
+	<script src="ped_activity.lua" type="server" cache="false" />
+	<script src="ped_activity_c.lua" type="client" cache="false" />
+	<file src="ped_activity/activities.ifp" cache="false" />
+	<script src="ped_ambient_wait.lua" type="server" cache="false" />
+	<script src="ped_mugging.lua" type="server" cache="false" />
+	<script src="ped_theft.lua" type="server" cache="false" />
+	<script src="ped_social.lua" type="server" cache="false" />
+	<script src="ped_social_c.lua" type="client" cache="false" />
+	<script src="traffic_ground_police.lua" type="server" cache="false" />
+	<script src="ped_services.lua" type="server" cache="false" />
+	<script src="ped_car_service.lua" type="server" cache="false" />
+	<script src="ped_car_service_c.lua" type="client" cache="false" />
 	<file src="sfx_service_suspension.wav" />
-	<script src="traffic_ambient.lua" type="server" />
-	<script src="traffic_passengers.lua" type="server" />
-	<script src="mission_barracks_s.lua" type="server" />
+	<script src="traffic_ambient.lua" type="server" cache="false" />
+	<script src="traffic_passengers.lua" type="server" cache="false" />
+	<script src="mission_barracks_s.lua" type="server" cache="false" />
 	<export function="mountPhilBarracksRiders" type="server" />
 	<export function="unmountPhilBarracksRiders" type="server" />
-	<script src="traffic_passengers_c.lua" type="client" />
-	<script src="traffic_collision_handling.lua" type="server" />
-	<script src="traffic_crash_decisions.lua" type="server" />
-	<script src="traffic_vehicle_collision.lua" type="server" />
-	<script src="traffic_vehicle_pursuit.lua" type="server" />
-	<script src="ped_road_injury.lua" type="server" />
-	<script src="traffic_road.lua" type="server" />
-	<script src="ped_script_control.lua" type="server" />
-	<script src="mission_race_s.lua" type="server" />
-	<script src="traffic_runtime.lua" type="server" />
-	<script src="custody_restarts.lua" type="server" />
-	<script src="custody.lua" type="server" />
-	<script src="custody_camera_c.lua" type="client" />
-	<script src="custody_c.lua" type="client" />
-	<script src="wanted.lua" type="server" />
-	<script src="police_flight.lua" type="shared" />
-	<script src="police_control_c.lua" type="client" />
-	<script src="police_response_s.lua" type="server" />
-	<script src="police.lua" type="server" />
+	<script src="traffic_passengers_c.lua" type="client" cache="false" />
+	<script src="traffic_collision_handling.lua" type="server" cache="false" />
+	<script src="traffic_crash_decisions.lua" type="server" cache="false" />
+	<script src="traffic_vehicle_collision.lua" type="server" cache="false" />
+	<script src="traffic_vehicle_pursuit.lua" type="server" cache="false" />
+	<script src="ped_road_injury.lua" type="server" cache="false" />
+	<script src="traffic_road.lua" type="server" cache="false" />
+	<script src="ped_script_control.lua" type="server" cache="false" />
+	<script src="mission_race_s.lua" type="server" cache="false" />
+	<script src="traffic_runtime.lua" type="server" cache="false" />
+	<script src="custody_restarts.lua" type="server" cache="false" />
+	<script src="custody.lua" type="server" cache="false" />
+	<script src="custody_camera_c.lua" type="client" cache="false" />
+	<script src="custody_c.lua" type="client" cache="false" />
+	<script src="wanted.lua" type="server" cache="false" />
+	<script src="police_flight.lua" type="shared" cache="false" />
+	<script src="police_control_c.lua" type="client" cache="false" />
+	<script src="police_response_s.lua" type="server" cache="false" />
+	<script src="police.lua" type="server" cache="false" />
 
 	<export function="isTrafficPlayerInCustody" type="server" http="false" />
 	<export function="setTrafficPlayerFreeBail" type="server" />
@@ -158,14 +158,14 @@
 		<setting name="*tracePolice" value="false" />
 	</settings>
     <export function="createInteriorPed" type="client" />
-    <script src="interiors/pedestrians.lua" type="client" />
-    <script src="interiors/native_shop_staff.lua" type="client" />
-    <script src="interiors/shop_staff_c.lua" type="client" />
-    <script src="interiors/shopkeepers_c.lua" type="client" />
-    <script src="interiors/club.lua" type="shared" />
-    <script src="interiors/club_c.lua" type="client" />
-    <script src="interiors/club_s.lua" type="server" />
-    <file src="interiors/animations/riot.ifp" />
-    <file src="interiors/animations/strip.ifp" />
+    <script src="interiors/pedestrians.lua" type="client" cache="false" />
+    <script src="interiors/native_shop_staff.lua" type="client" cache="false" />
+    <script src="interiors/shop_staff_c.lua" type="client" cache="false" />
+    <script src="interiors/shopkeepers_c.lua" type="client" cache="false" />
+    <script src="interiors/club.lua" type="shared" cache="false" />
+    <script src="interiors/club_c.lua" type="client" cache="false" />
+    <script src="interiors/club_s.lua" type="server" cache="false" />
+    <file src="interiors/animations/riot.ifp" cache="false" />
+    <file src="interiors/animations/strip.ifp" cache="false" />
 </meta>
 

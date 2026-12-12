@@ -1,17 +1,17 @@
 <meta>
     <include resource="eagleLoader" />
     <include resource="wanted" />
-    <script src="pickups/bribes.lua" type="server" />
+    <script src="pickups/bribes.lua" type="server" cache="false" />
     <info name="VCS world placements" type="script" />
     <include resource="vcs_model" />
     <include resource="vcs_vehicle" />
-    <script src="car_park/spawns.lua" type="server" />
-    <script src="car_park/server.lua" type="server" />
-    <script src="car_park/client.lua" type="client" />
-    <script src="pickups/weapons.lua" type="server" />
-    <file src="pickups/models.img" />
-    <script src="pickups/models_c.lua" type="client" />
-    <script src="pickups/vitals.lua" type="server" />
-    <script src="pickups/server.lua" type="server" />
-    <script src="collectables/balloons.lua" type="server" />
+    <script src="car_park/spawns.lua" type="server" cache="false" />
+    <script src="car_park/server.lua" type="server" cache="false" />
+    <script src="car_park/client.lua" type="client" cache="false" />
+    <script src="pickups/weapons.lua" type="server" cache="false" />
+    <file src="pickups/models.img" cache="false" />
+    <script src="pickups/models_c.lua" type="client" cache="false" />
+    <script src="pickups/vitals.lua" type="server" cache="false" />
+    <script src="pickups/server.lua" type="server" cache="false" />
+    <script src="collectables/balloons.lua" type="server" cache="false" />
 </meta>

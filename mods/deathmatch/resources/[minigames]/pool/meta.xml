@@ -15,29 +15,29 @@
     <file src="audio/chalk.wav" />
     <file src="audio/cushion.wav" />
     <file src="audio/strike.wav" />
-    <file src="pool.ifp" />
+    <file src="pool.ifp" cache="false" />
     <script src="animation.lua" type="client" cache="false" />
-    <script src="rules.lua" type="server" />
-    <script src="jukebox.lua" type="server" />
-    <script src="server.lua" type="server" />
+    <script src="rules.lua" type="server" cache="false" />
+    <script src="jukebox.lua" type="server" cache="false" />
+    <script src="server.lua" type="server" cache="false" />
     <script src="client.lua" type="client" cache="false" />
-    <file src="models/k_poolq.dff" />
-    <file src="models/pool_blsx.txd" />
-    <file src="models/k_pool.txd" />
-    <file src="models/k_poolballcue.dff" />
-    <file src="models/k_poolball8.dff" />
-    <file src="models/k_poolballspt01.dff" />
-    <file src="models/k_poolballspt02.dff" />
-    <file src="models/k_poolballspt03.dff" />
-    <file src="models/k_poolballspt04.dff" />
-    <file src="models/k_poolballspt05.dff" />
-    <file src="models/k_poolballspt06.dff" />
-    <file src="models/k_poolballspt07.dff" />
-    <file src="models/k_poolballstp01.dff" />
-    <file src="models/k_poolballstp02.dff" />
-    <file src="models/k_poolballstp03.dff" />
-    <file src="models/k_poolballstp04.dff" />
-    <file src="models/k_poolballstp05.dff" />
-    <file src="models/k_poolballstp06.dff" />
-    <file src="models/k_poolballstp07.dff" />
+    <file src="models/k_poolq.dff" cache="false" />
+    <file src="models/pool_blsx.txd" cache="false" />
+    <file src="models/k_pool.txd" cache="false" />
+    <file src="models/k_poolballcue.dff" cache="false" />
+    <file src="models/k_poolball8.dff" cache="false" />
+    <file src="models/k_poolballspt01.dff" cache="false" />
+    <file src="models/k_poolballspt02.dff" cache="false" />
+    <file src="models/k_poolballspt03.dff" cache="false" />
+    <file src="models/k_poolballspt04.dff" cache="false" />
+    <file src="models/k_poolballspt05.dff" cache="false" />
+    <file src="models/k_poolballspt06.dff" cache="false" />
+    <file src="models/k_poolballspt07.dff" cache="false" />
+    <file src="models/k_poolballstp01.dff" cache="false" />
+    <file src="models/k_poolballstp02.dff" cache="false" />
+    <file src="models/k_poolballstp03.dff" cache="false" />
+    <file src="models/k_poolballstp04.dff" cache="false" />
+    <file src="models/k_poolballstp05.dff" cache="false" />
+    <file src="models/k_poolballstp06.dff" cache="false" />
+    <file src="models/k_poolballstp07.dff" cache="false" />
 </meta>

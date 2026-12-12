@@ -1,4 +1,5 @@
 local zonesByScope = {}
+local mutedByPlaylist = {}
 local mapResource
 local activeZone, activeScope, trackIndex, entry
 local sound, soundPath, soundVolume
@@ -52,7 +53,7 @@ local function loadZones(mapStopping)
                 if path and fileExists(path) then tracks[#tracks + 1] = path end
             end
             if id and gain and gain >= 0 and gain <= 127 and #tracks > 0 then
-                playlists[id] = { gain = gain, tracks = tracks }
+                playlists[id] = { id = id, gain = gain, tracks = tracks }
             end
         end
     end
@@ -194,7 +195,8 @@ local function refresh()
         return
     end
 
-    local path, gain = zone.playlist.tracks[trackIndex], zone.playlist.gain
+    local playlist = zone.playlist
+    local path, gain = playlist.tracks[trackIndex], playlist.gain
     local cameraX, cameraY, cameraZ = getCameraMatrix()
     local ambient = not zone.radius and not zone.speaker
     if zone.water then gain = gain * mixWater(zone,cameraX,cameraY,cameraZ) end
@@ -203,7 +205,8 @@ local function refresh()
         if distance < zone.radius then
             gain = gain * (1 - distance / zone.radius)
         elseif zone.fallback then
-            path, gain = zone.fallback.tracks[1], zone.fallback.gain
+            playlist = zone.fallback
+            path, gain = playlist.tracks[1], playlist.gain
             ambient = true
         else
             gain = 0
@@ -214,7 +217,7 @@ local function refresh()
         gain = gain * math.max(0, math.min(1, (90 - cameraZ) / 70))
     end
 
-    local volume = math.floor(gain) / 127
+    local volume = mutedByPlaylist[playlist.id] and 0 or math.floor(gain) / 127
     if path ~= soundPath or not isElement(sound) then
         stopSound()
         soundPath = path
@@ -244,6 +247,16 @@ local function refresh()
     end
 end
 
+-- Muting changes the mix only. The playlist continues advancing under the film.
+function setPlaylistMuted(id, muted)
+    if type(id)~="string" or type(muted)~="boolean" or not sourceResource then return false end
+    local owners=mutedByPlaylist[id] or {}
+    owners[sourceResource]=muted or nil
+    mutedByPlaylist[id]=next(owners) and owners or nil
+    refresh()
+    return true
+end
+
 addEventHandler("onClientSoundStopped", root, function(reason)
     if source ~= sound or reason ~= "finished" or not activeZone then return end
     local tracks = activeZone.playlist.tracks
@@ -263,6 +276,10 @@ addEventHandler("onClientResourceStart", root, function(resource)
     end
 end)
 addEventHandler("onClientResourceStop", root, function(resource)
+    for id,owners in pairs(mutedByPlaylist) do
+        owners[resource]=nil
+        if not next(owners) then mutedByPlaylist[id]=nil end
+    end
     if resource == getThisResource() then
         stopWater()
         stopSound()

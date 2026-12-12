@@ -377,11 +377,12 @@ end
 -- slot so its replacement DFF receives that native behaviour. This is useful
 -- for traffic lights and similarly hard-coded objects. Only one loaded logical
 -- definition may own a native slot at a time.
-local function requestDefinitionModelID(resourceName, data)
+local function requestDefinitionModelID(resourceName, data, rejectedAt)
     local nativeValue = definitionNativeModel(data)
     if nativeValue == nil then
-        local timed = tonumber(data.timeIn) and tonumber(data.timeOut)
-        return requestModelID(data.id, resourceName, timed and "timed-object" or "object")
+        -- Placement visibility owns the hours. r27005 retains native timed-model
+        -- state past model destruction and accesses it again on the next join.
+        return requestModelID(data.id, resourceName, "object", rejectedAt)
     end
 
     local modelID = resolveSAModelID(nativeValue)
@@ -616,7 +617,7 @@ local function applySAModelOverride(resourceName, data)
     return modelID
 end
 
-local function applyMapDefinition(resourceName, data)
+local function applyMapDefinition(resourceName, data, rejectedAt)
     if not (resourceName and data and data.id) then return false end
     if data.definitionType == "override" then
         return applySAModelOverride(resourceName, data)
@@ -624,7 +625,7 @@ local function applyMapDefinition(resourceName, data)
 
     ensureResourceTables(resourceName)
 
-    local modelID, isNew, isEngineAllocated = requestDefinitionModelID(resourceName, data)
+    local modelID, isNew, isEngineAllocated = requestDefinitionModelID(resourceName, data, rejectedAt)
     if not tonumber(modelID) then
         outputDebugString2(string.format("Error: Failed to request model ID for object with ID: %s", tostring(data.id)))
         return false
@@ -756,6 +757,7 @@ function loadMapDefinitions(resourceName, mapDefinitions, last, onDefinitionsRea
     end
 
     local failedDefinitions = 0
+    local rejectedAt = {}
     -- Allocate the timed models (including LODs) before ordinary scenery
     -- consumes the custom ID budget and starts using stock fallback slots.
     local orderedDefinitions = {}
@@ -774,7 +776,9 @@ function loadMapDefinitions(resourceName, mapDefinitions, last, onDefinitionsRea
             return
         end
 
-        if not applyMapDefinition(resourceName, data) then
+        if not applyMapDefinition(resourceName, data, rejectedAt) then
+            -- Rolling back an unsuccessful definition can release an in-range ID.
+            rejectedAt = {}
             failedDefinitions = failedDefinitions + 1
         end
     end, function()

@@ -2,10 +2,10 @@
     <info author="MTA contributors (github.com/multitheftauto/mtasa-resources)" version="1.0" name="IP2C" description="IP to Country Compact utility" type="script" />
     <min_mta_version client="1.5.9-9.20957.0" server="1.5.9-9.20957.0"/>
 
-    <script src="server.lua" type="server"/>
+    <script src="server.lua" type="server" cache="false"/>
     <export function="getPlayerCountry" type="server"/>
 
-    <script src="shared.lua" type="shared"/>
+    <script src="shared.lua" type="shared" cache="false"/>
     <export function="getCountryName" type="shared"/>
 
     <aclrequest>

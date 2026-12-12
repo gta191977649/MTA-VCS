@@ -1,15 +1,15 @@
 <meta>
     <include resource="frontend" />
     <include resource="ip2c" />
-    <script src="board_model.lua" type="client" />
+    <script src="board_model.lua" type="client" cache="false" />
 	<min_mta_version server="1.5.8-9.20957"/>
 	<info author="Awwu" type="script" name="Scoreboard" description="DirectX scoreboard resource" showInResourceBrowser="true" version="2.7.2"/>
 
-	<script src="dxscoreboard_shared.lua" type="shared" />
-	<script src="dxscoreboard_exports.lua" type="server" />
-	<script src="dxscoreboard_http.lua" type="server" />
-	<script src="dxscoreboard_client.lua" type="client" />
-	<script src="dxscoreboard_countries.lua" type="server" />
+	<script src="dxscoreboard_shared.lua" type="shared" cache="false" />
+	<script src="dxscoreboard_exports.lua" type="server" cache="false" />
+	<script src="dxscoreboard_http.lua" type="server" cache="false" />
+	<script src="dxscoreboard_client.lua" type="client" cache="false" />
+	<script src="dxscoreboard_countries.lua" type="server" cache="false" />
 
 	<!-- HTTP functions, original files by jbeta -->
 	<export function="getScoreboardColumns" type="server" http="true" />

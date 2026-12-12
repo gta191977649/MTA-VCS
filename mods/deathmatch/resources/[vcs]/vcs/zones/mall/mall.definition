@@ -25,8 +25,8 @@
     <definition dff="vcs_model_7914" txd="knackers_27895" lodDistance="299.00" flags="disable_backface_culling,draw_last" col="vcs_model_7914" id="vcs_model_7914" sourceModelId="7914" sourceModelName="vcs_model_7914" drawDistanceUnits="world" sourceTxd="knackers" />
     <definition dff="vcs_model_7915" txd="knackers_27895" lodDistance="299.00" flags="disable_backface_culling,draw_last" col="vcs_model_7915" id="vcs_model_7915" sourceModelId="7915" sourceModelName="vcs_model_7915" drawDistanceUnits="world" sourceTxd="knackers" />
     <definition dff="vt_cut24" txd="knackers_ab197" lodDistance="299.00" flags="disable_backface_culling,draw_last" col="vt_cut24" id="mallmeshsw" sourceModelId="7934" sourceModelName="mallmeshsw" drawDistanceUnits="world" sourceTxd="knackers" />
-    <definition dff="jm_mallneon01" txd="knackers_ab197" lodDistance="299.00" flags="additive,disable_backface_culling,draw_last" id="jm_mallneon01" sourceModelId="7899" sourceModelName="jm_mallneon01" drawDistanceUnits="world" sourceTxd="knackers" col="jm_mallneon01" />
-    <definition dff="jm_mallneon02" txd="knackers_ab197" lodDistance="299.00" flags="additive,disable_backface_culling,draw_last" id="jm_mallneon02" sourceModelId="7900" sourceModelName="jm_mallneon02" drawDistanceUnits="world" sourceTxd="knackers" col="jm_mallneon02" />
+    <definition dff="vt_mallglow01" txd="knackers_ab197" lodDistance="299.00" flags="additive,disable_backface_culling,draw_last" id="jm_mallneon01" sourceModelId="7899" sourceModelName="jm_mallneon01" drawDistanceUnits="world" sourceTxd="knackers" col="jm_mallneon01" />
+    <definition dff="vt_mallglow02" txd="knackers_ab197" lodDistance="299.00" flags="additive,disable_backface_culling,draw_last" id="jm_mallneon02" sourceModelId="7900" sourceModelName="jm_mallneon02" drawDistanceUnits="world" sourceTxd="knackers" col="jm_mallneon02" />
     <definition dff="jm_mallneon063" txd="knackers_ab197" lodDistance="299.00" flags="additive,disable_backface_culling,draw_last" id="jm_mallneon063" sourceModelId="7903" sourceModelName="jm_mallneon063" drawDistanceUnits="world" sourceTxd="knackers" col="jm_mallneon063" />
     <definition dff="mallmeshc" txd="knackers_ab197" lodDistance="299.00" flags="disable_backface_culling,draw_last" col="mallmeshc" id="mallmeshc" sourceModelId="7883" sourceModelName="mallmeshc" drawDistanceUnits="world" sourceTxd="knackers" />
     <definition dff="mallmeshd" txd="knackers_ab197" lodDistance="299.00" flags="disable_backface_culling,draw_last" col="mallmeshd" id="mallmeshd" sourceModelId="7884" sourceModelName="mallmeshd" drawDistanceUnits="world" sourceTxd="knackers" />
@@ -200,8 +200,8 @@
     <definition id="bc_room1" dff="bc_room1" txd="mallclub" lodDistance="110" drawDistanceUnits="world" col="bc_room1" />
     <definition id="bc_room2" dff="bc_room2" txd="mallclub" lodDistance="110" drawDistanceUnits="world" col="bc_room2" />
     <definition id="bc_room3" dff="bc_room3" txd="mallclub" lodDistance="110" drawDistanceUnits="world" col="bc_room3" />
-    <definition id="bc_room4" dff="bc_room4" txd="mallclub" lodDistance="110" drawDistanceUnits="world" disable_collisions="true" />
-    <definition id="bc_cues0" dff="bc_cues0" txd="mallclub" lodDistance="110" drawDistanceUnits="world" disable_collisions="true" />
+    <definition id="bc_room4" dff="bc_room4" txd="mallclub" lodDistance="110" drawDistanceUnits="world" col="bc_room4" disable_collisions="true" />
+    <definition id="bc_cues0" dff="bc_cues0" txd="mallclub" lodDistance="110" drawDistanceUnits="world" col="bc_cues0" disable_collisions="true" />
     <definition id="bc_table1" dff="bc_table1" txd="mallclub" lodDistance="110" drawDistanceUnits="world" col="bc_table1" />
     <definition id="bc_table2" dff="bc_table2" txd="mallclub" lodDistance="110" drawDistanceUnits="world" col="bc_table2" />
     <definition id="bc_table3" dff="bc_table3" txd="mallclub" lodDistance="110" drawDistanceUnits="world" col="bc_table3" />
@@ -212,25 +212,37 @@
     <definition id="bc_wc0" dff="bc_wc0" txd="mallclub" lodDistance="110" drawDistanceUnits="world" col="bc_wc0" />
     <definition id="vt_leaf1502_1013" dff="vt_leaf1502_1013" txd="vt_doors" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_leaf1502_1013" />
     <definition id="vt_leaf1502_1024" dff="vt_leaf1502_1024" txd="vt_doors" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_leaf1502_1024" />
-    <definition id="vt_leaf1523_1660" dff="vt_leaf1523_1660" txd="vt_doors" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling,draw_last" col="vt_leaf1523_1660" />
+    <definition id="vt_leaf1523_1660" dff="vt_leaf1523_1660" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling,draw_last" col="vt_leaf1523_1660" />
     <definition id="vt_leaf1494_1420" dff="vt_leaf1494_1420" txd="vt_doors" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_leaf1494_1420" />
     <definition id="vt_leaf1491_1590" dff="vt_leaf1491_1590" txd="vt_doors" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_leaf1491_1590" />
-    <definition id="vt_jamb342" dff="vt_jamb342" txd="vt_doors" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_jamb342" />
-    <definition id="vt_jamb210" dff="vt_jamb210" txd="vt_doors" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_jamb210" />
+    <definition id="vt_jamb342" dff="vt_jamb342" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_jamb342" />
+    <definition id="vt_jamb210" dff="vt_jamb210" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_jamb210" />
     <definition id="vt_jamb110" dff="vt_jamb110" txd="vt_doors" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_jamb110" />
-    <definition id="vt_jamb151" dff="vt_jamb151" txd="vt_doors" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_jamb151" />
+    <definition id="vt_jamb151" dff="vt_jamb151" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_jamb151" />
     <definition id="vt_jamb166" dff="vt_jamb166" txd="vt_doors" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_jamb166" />
     <definition id="vt_jamb358" dff="vt_jamb358" txd="vt_doors" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_jamb358" />
-    <definition id="vt_jamb201" dff="vt_jamb201" txd="vt_doors" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_jamb201" />
+    <definition id="vt_jamb201" dff="vt_jamb201" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_jamb201" />
+    <definition id="vt_returns" dff="vt_returns" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_returns" />
+    <definition id="vt_neon" dff="vt_neon" txd="knackers_ab197" lodDistance="110" drawDistanceUnits="world" flags="additive,disable_backface_culling,draw_last" col="vt_neon" disable_collisions="true" />
+    <definition id="vt_programglow" dff="vt_programglow" txd="knackers_ab197" lodDistance="110" drawDistanceUnits="world" flags="additive,disable_backface_culling,draw_last" col="vt_programglow" disable_collisions="true" />
+    <definition id="vt_program" dff="vt_program" txd="vt_program" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_program" disable_collisions="true" />
     <definition id="vt_front" dff="vt_front" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_front" />
     <definition id="vt_glass" dff="vt_glass" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling,draw_last" col="vt_glass" />
-    <definition id="vt_marquee" dff="vt_marquee" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" disable_collisions="true" />
+    <definition id="vt_marquee" dff="vt_marquee" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_marquee" disable_collisions="true" />
     <definition id="vt_shell" dff="vt_shell" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_shell" />
+    <definition id="vt_house_1" dff="vt_house_1" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_house_1" disable_collisions="true" />
+    <definition id="vt_house_2" dff="vt_house_2" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_house_2" disable_collisions="true" />
+    <definition id="vt_house_3" dff="vt_house_3" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_house_3" disable_collisions="true" />
+    <definition id="vt_house_4" dff="vt_house_4" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_house_4" disable_collisions="true" />
+    <definition id="vt_house_5" dff="vt_house_5" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_house_5" disable_collisions="true" />
+    <definition id="vt_house_6" dff="vt_house_6" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_house_6" disable_collisions="true" />
+    <definition id="vt_house_7" dff="vt_house_7" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_house_7" disable_collisions="true" />
+    <definition id="vt_lobby_1" dff="vt_lobby_1" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_lobby_1" disable_collisions="true" />
     <definition id="vt_house" dff="vt_house" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_house" />
     <definition id="vt_stair" dff="vt_stair" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_stair" />
-    <definition id="vt_screen" dff="vt_screen" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" disable_collisions="true" />
-    <definition id="vt_exit" dff="vt_exit" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" disable_collisions="true" />
-    <definition id="vt_exit_upper" dff="vt_exit_upper" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" disable_collisions="true" />
+    <definition id="vt_screen" dff="vt_screen" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_screen" disable_collisions="true" />
+    <definition id="vt_exit" dff="vt_exit" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_exit" disable_collisions="true" />
+    <definition id="vt_exit_upper" dff="vt_exit_upper" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_exit_upper" disable_collisions="true" />
     <definition id="vt_stall_seats" dff="vt_stall_seats" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_stall_seats" />
     <definition id="vt_bal_seats" dff="vt_bal_seats" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_bal_seats" />
     <definition id="vt_lobby" dff="vt_lobby" txd="vt_theater" lodDistance="110" drawDistanceUnits="world" flags="disable_backface_culling" col="vt_lobby" />

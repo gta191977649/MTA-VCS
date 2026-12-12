@@ -1,8 +1,10 @@
 <meta>
+    <include resource="datetime" />
+    <min_mta_version client="1.3.0-9.04431" />
     <file src="res/sampgui.png" />
-    <script src="dialog_skin_c.lua" type="client" />
-    <script src="player_dialog_c.lua" type="client" />
-    <script src="scoreboard_c.lua" type="client" />
+    <script src="dialog_skin_c.lua" type="client" cache="false" />
+    <script src="player_dialog_c.lua" type="client" cache="false" />
+    <script src="scoreboard_c.lua" type="client" cache="false" />
     <export function="setPlayerDialog" type="client" />
     <export function="isPlayerDialogVisible" type="client" />
     <export function="setScoreboardContent" type="client" />
@@ -11,6 +13,12 @@
     <include resource="dgs"/>
     <include resource="font"/>
     <script src="font.lua" type="client" cache="false"/>
+    <script src="cinema_c.lua" type="client" cache="false" />
+    <export function="drawCinemaWaitingScreen" type="client" />
+    <export function="setCinemaClock" type="client" />
+    <script src="miata_marquee_c.lua" type="client" cache="false" />
+    <script src="theater_schedule_c.lua" type="client" cache="false" />
+    <export function="setTheaterScheduleDisplay" type="client" />
     <script src="world_markers_c.lua" type="client" cache="false"/>
     <script src="world_cable_c.lua" type="client" cache="false"/>
     <export function="setRescueWinchVisible" type="client" />
@@ -26,26 +34,26 @@
     <export function="setCinematicPresentation" type="client" />
     <export function="getCinematicPresentation" type="client" />
     <script src="player_hud_c.lua" type="client" cache="false"/>
-    <script src="textbox.lua" type="server"/>
+    <script src="textbox.lua" type="server" cache="false"/>
     <script src="textbox_c.lua" type="client" cache="false"/>
     <script src="user_display_c.lua" type="client" cache="false"/>
     <script src="bottomrightlabel.lua" type="client" cache="false"/>
     <script src="gametext_c.lua" type="client" cache="false"/>
     <script src="lefttext_c.lua" type="client" cache="false"/>
-    <script src="lefttext_s.lua" type="server"/>
-    <script src="gametext.lua" type="server"/>
-    <script src="subtitle_s.lua" type="server"/>
+    <script src="lefttext_s.lua" type="server" cache="false"/>
+    <script src="gametext.lua" type="server" cache="false"/>
+    <script src="subtitle_s.lua" type="server" cache="false"/>
     <script src="subtitle_c.lua" type="client" cache="false"/>
     <script src="bar_c.lua" type="client" cache="false"/>
-    <script src="bar_s.lua" type="server"/>
+    <script src="bar_s.lua" type="server" cache="false"/>
     <script src="skill_bar_c.lua" type="client" cache="false"/>
     
 
     <file src="res/vice_city_map.png" />
     <file src="res/race/*.png" />
-    <file src="res/race/*.dff" />
-    <file src="res/race/route.txd" />
-    <script src="freeroam_c.lua" type="client" />
+    <file src="res/race/*.dff" cache="false" />
+    <file src="res/race/route.txd" cache="false" />
+    <script src="freeroam_c.lua" type="client" cache="false" />
     <export function="createViceCityMapImage" type="client" />
     <export function="viceCityMapToWorld" type="client" />
     <export function="worldToViceCityMap" type="client" />
@@ -157,4 +165,5 @@
     <export function="setMenuSelectedItem" type="client" />
     <export function="setMenuItemEnabled" type="client" />
     <export function="getVisibleMenu" type="client" />
+    <export function="drawPhoneClock" type="client" />
 </meta>

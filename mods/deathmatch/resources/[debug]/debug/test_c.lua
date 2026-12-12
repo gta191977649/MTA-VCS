@@ -48,7 +48,8 @@ addCommandHandler("setwea",function(cmd,id)
     end
 end)
 addCommandHandler("sett",function(cmd,id) 
-    setTime(id, 0 )
+    exports.datetime:setClockOverride(tonumber(id) ~= nil)
+    if tonumber(id) then setTime(id, 0) end
 end)
 addCommandHandler("sid",function(cmd,id) 
     setElementModel(localPlayer,id)

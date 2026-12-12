@@ -1,6 +1,6 @@
 <meta>
     <include resource="dgs"/>
-    <script src="font.lua" type="client"/>
+    <script src="font.lua" type="client" cache="false"/>
     <export function="getDxFont" type="client"/>
     <export function="getHudFont" type="client"/>
     <file src="NotoSansSC-Regular.ttf"/>

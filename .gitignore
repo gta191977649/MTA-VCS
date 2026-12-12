@@ -17,6 +17,7 @@ mods/deathmatch/resources/\[vcs\]/radio/audio/radio.bin
 mods/deathmatch/resources/\[module\]/account/auto-login.key
 /docs
 /tools
+/.codex-attachments
 /dumps/
 /mods/deathmatch/server-id.keys
 *.log

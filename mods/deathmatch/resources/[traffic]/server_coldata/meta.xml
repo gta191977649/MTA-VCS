@@ -1,8 +1,8 @@
 <meta>
 	<info author="CrystalMV" version="1.0" name="Server collision data" description="Simple collision checking for elements on the server side" type="script"/>
-	<script src="collisions.lua" />
-	<script src="bbox.lua" />
-	<script src="nearby.lua" />
+	<script src="collisions.lua" cache="false" />
+	<script src="bbox.lua" cache="false" />
+	<script src="nearby.lua" cache="false" />
 
 	<export function="generateColData"            type="server" http="false" />
 	<export function="clearColData"               type="server" http="false" />

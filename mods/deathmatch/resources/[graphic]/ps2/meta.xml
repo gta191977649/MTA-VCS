@@ -52,9 +52,9 @@
 	<file src="txd/xvehicleenv128.png" type="client" cache="false"/>
     <file src="txd/smallnoise3d.dds" type="client" cache="false"/>
 	<file src="txd/coronaheadlightline_vc.dds" type="client"/>
-    <file src="rotor/model/rotor_gen_main.dff" type="client"/>
-    <file src="rotor/model/rotor_gen_side.dff" type="client"/>
-    <file src="rotor/model/rotor.txd" type="client"/>
+    <file src="rotor/model/rotor_gen_main.dff" type="client" cache="false"/>
+    <file src="rotor/model/rotor_gen_side.dff" type="client" cache="false"/>
+    <file src="rotor/model/rotor.txd" type="client" cache="false"/>
     <file src="rotor/model/black64aa.dds" type="client"/>
 
     <export function="enablePs2Effect" type="client" />

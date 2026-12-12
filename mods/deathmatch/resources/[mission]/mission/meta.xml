@@ -7,79 +7,79 @@
     <include resource="npc_hlc" />
     <include resource="server_coldata" />
     <include resource="wanted" />
-    <script src="main.lua" type="server" />
+    <script src="main.lua" type="server" cache="false" />
     <export function="beginPoolActivity" type="server" />
     <export function="endPoolActivity" type="server" />
     <export function="isPlayerOnMission" type="server" />
-    <file src="assets/service_animations.ifp" />
-    <script src="service_poses.lua" type="server" />
+    <file src="assets/service_animations.ifp" cache="false" />
+    <script src="service_poses.lua" type="server" cache="false" />
     <script src="service_poses_c.lua" type="client" cache="false" />
-    <script src="sling.lua" type="server" />
-    <script src="profile.lua" type="server" />
+    <script src="sling.lua" type="server" cache="false" />
+    <script src="profile.lua" type="server" cache="false" />
     <export function="restorePlayerArmour" type="server" />
     <script src="main_c.lua" type="client" cache="false" />
     <script src="golf_data.lua" type="shared" cache="false" />
-    <script src="golf.lua" type="server" />
+    <script src="golf.lua" type="server" cache="false" />
     <script src="golf_c.lua" type="client" cache="false" />
-    <file src="assets/golf.ifp" />
-    <file src="assets/bouy.dff" />
-    <file src="assets/bouy.txd" />
-    <file src="assets/ndc_golfball.dff" />
-    <file src="assets/ndc_golfball.txd" />
-    <file src="assets/golfclub.dff" />
-    <file src="assets/golfclub.txd" />
+    <file src="assets/golf.ifp" cache="false" />
+    <file src="assets/bouy.dff" cache="false" />
+    <file src="assets/bouy.txd" cache="false" />
+    <file src="assets/ndc_golfball.dff" cache="false" />
+    <file src="assets/ndc_golfball.txd" cache="false" />
+    <file src="assets/golfclub.dff" cache="false" />
+    <file src="assets/golfclub.txd" cache="false" />
     <file src="assets/golf_swing.wav" />
     <file src="assets/golf_strike.wav" />
     <file src="assets/golf_water.wav" />
     <file src="assets/golf_buoy.wav" />
-    <script src="taxi_data.lua" type="server" />
-    <script src="taxi.lua" type="server" />
+    <script src="taxi_data.lua" type="server" cache="false" />
+    <script src="taxi.lua" type="server" cache="false" />
     <script src="taxi_c.lua" type="client" cache="false" />
-    <script src="vigilante_data.lua" type="server" />
+    <script src="vigilante_data.lua" type="server" cache="false" />
     <script src="vigilante_c.lua" type="client" cache="false" />
-    <script src="vigilante.lua" type="server" />
-    <script src="rescue_data.lua" type="server" />
-    <script src="rescue.lua" type="server" />
-    <file src="assets/ndc_helirescuerig.txd" />
-    <file src="assets/ndc_helirescuerig.dff" />
+    <script src="vigilante.lua" type="server" cache="false" />
+    <script src="rescue_data.lua" type="server" cache="false" />
+    <script src="rescue.lua" type="server" cache="false" />
+    <file src="assets/ndc_helirescuerig.txd" cache="false" />
+    <file src="assets/ndc_helirescuerig.dff" cache="false" />
     <script src="sling_c.lua" type="client" cache="false" />
     <script src="rescue_c.lua" type="client" cache="false" />
-    <script src="firefighting_data.lua" type="server" />
-    <script src="firefighting.lua" type="server" />
+    <script src="firefighting_data.lua" type="server" cache="false" />
+    <script src="firefighting.lua" type="server" cache="false" />
     <script src="firefighting_c.lua" type="client" cache="false" />
-    <file src="assets/ndc_helibucket.dff" />
+    <file src="assets/ndc_helibucket.dff" cache="false" />
     <file src="assets/bucket_spray.png" />
-    <file src="assets/ndc_helibucket.txd" />
-    <script src="beach_data.lua" type="server" />
-    <script src="beach.lua" type="server" />
+    <file src="assets/ndc_helibucket.txd" cache="false" />
+    <script src="beach_data.lua" type="server" cache="false" />
+    <script src="beach.lua" type="server" cache="false" />
     <script src="beach_c.lua" type="client" cache="false" />
-    <script src="vicesights_data.lua" type="server" />
-    <script src="vicesights.lua" type="server" />
+    <script src="vicesights_data.lua" type="server" cache="false" />
+    <script src="vicesights.lua" type="server" cache="false" />
     <script src="vicesights_c.lua" type="client" cache="false" />
-    <file src="assets/dr_lifesaver.dff" />
-    <file src="assets/dr_lifesaver.txd" />
+    <file src="assets/dr_lifesaver.dff" cache="false" />
+    <file src="assets/dr_lifesaver.txd" cache="false" />
     <script src="race_collision_c.lua" type="client" cache="false" />
-    <script src="course_gates.lua" type="server" />
-    <script src="louise_data.lua" type="server" />
-    <script src="motorsport_data.lua" type="server" />
-    <script src="turismo_recovery.lua" type="server" />
-    <script src="motorsport.lua" type="server" />
+    <script src="course_gates.lua" type="server" cache="false" />
+    <script src="louise_data.lua" type="server" cache="false" />
+    <script src="motorsport_data.lua" type="server" cache="false" />
+    <script src="turismo_recovery.lua" type="server" cache="false" />
+    <script src="motorsport.lua" type="server" cache="false" />
     <script src="motorsport_c.lua" type="client" cache="false" />
-    <script src="trials_data.lua" type="server" />
-    <script src="trials.lua" type="server" />
+    <script src="trials_data.lua" type="server" cache="false" />
+    <script src="trials.lua" type="server" cache="false" />
     <script src="trials_c.lua" type="client" cache="false" />
-    <file src="assets/ndc_boatrampnarrow.dff" />
-    <file src="assets/ndc_boatrampnarrow.txd" />
-    <file src="assets/ndc_boatrampnarrow.col" />
-    <file src="assets/ndc_boatrampwide.dff" />
-    <file src="assets/ndc_boatrampwide.txd" />
-    <file src="assets/ndc_boatrampwide.col" />
-    <file src="assets/ndc_boatramphump.dff" />
-    <file src="assets/ndc_boatramphump.txd" />
-    <file src="assets/ndc_boatramphump.col" />
-    <script src="aerial_data.lua" type="server" />
-    <script src="aerial.lua" type="server" />
-    <file src="assets/ndc_bikerampnarrow.dff" />
-    <file src="assets/ndc_bikerampnarrow.col" />
-    <file src="assets/ndc_bikerampnarrow.txd" />
+    <file src="assets/ndc_boatrampnarrow.dff" cache="false" />
+    <file src="assets/ndc_boatrampnarrow.txd" cache="false" />
+    <file src="assets/ndc_boatrampnarrow.col" cache="false" />
+    <file src="assets/ndc_boatrampwide.dff" cache="false" />
+    <file src="assets/ndc_boatrampwide.txd" cache="false" />
+    <file src="assets/ndc_boatrampwide.col" cache="false" />
+    <file src="assets/ndc_boatramphump.dff" cache="false" />
+    <file src="assets/ndc_boatramphump.txd" cache="false" />
+    <file src="assets/ndc_boatramphump.col" cache="false" />
+    <script src="aerial_data.lua" type="server" cache="false" />
+    <script src="aerial.lua" type="server" cache="false" />
+    <file src="assets/ndc_bikerampnarrow.dff" cache="false" />
+    <file src="assets/ndc_bikerampnarrow.col" cache="false" />
+    <file src="assets/ndc_bikerampnarrow.txd" cache="false" />
 </meta>

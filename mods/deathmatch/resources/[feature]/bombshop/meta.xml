@@ -4,7 +4,7 @@
     <include resource="wanted"/>
     <include resource="frontend"/>
     <include resource="mradar"/>
-    <script src="server.lua" type="server"/>
+    <script src="server.lua" type="server" cache="false"/>
     <script src="client.lua" type="client" cache="false"/>
     <export function="bombGarageService" type="server"/>
 </meta>

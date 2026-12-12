@@ -1,5 +1,6 @@
 -- Start dependencies first and stop them in reverse order.
 vcsResources = {
+    { "datetime" },
     { "dgs" },
     { "custom_coronas" },
     { "interior" },
@@ -36,6 +37,7 @@ vcsResources = {
     { "npc_hlc" },
     { "vcs_model", ifInstalled = true },
     { "npchlc_traffic" },
+    { "cinema" },
     { "phone" },
     { "mission" },
     { "pool" },

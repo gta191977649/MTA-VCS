@@ -8,7 +8,7 @@
     <include resource="frontend"/>
     <include resource="mradar"/>
     <script src="shops.lua" type="shared" cache="false"/>
-    <script src="server.lua" type="server"/>
+    <script src="server.lua" type="server" cache="false"/>
     <script src="client.lua" type="client" cache="false"/>
     <script src="spray_fx.lua" type="client" cache="false"/>
     <file src="effects/spray.wav"/>

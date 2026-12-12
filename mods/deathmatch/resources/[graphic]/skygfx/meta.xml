@@ -1,4 +1,5 @@
 <meta>
+    <include resource="datetime" />
     <min_mta_version client="1.3.0-9.04431" />
     <include resource="custom_coronas"/>
     <include resource="interior"/>
@@ -22,6 +23,13 @@
     <script src="pipeline/postfx.lua" type="client" cache="false"/>
     <script src="pipeline/worldPipe.lua" type="client" cache="false"/>
     <script src="pipeline/vcsSun.lua" type="client" cache="false"/>
+    <file src="shader/theaterSchedule.fx" />
+    <file src="shader/miataMarquee.fx" />
+    <file src="shader/marqueeLetters.fx" />
+    <script src="pipeline/cinema.lua" type="client" cache="false" />
+    <export function="createCinemaScreenMaterial" type="client" />
+    <script src="pipeline/theaterSchedule.lua" type="client" cache="false" />
+    <export function="createTheaterScheduleMaterial" type="client" />
     <script src="pipeline/vcsMarker.lua" type="client" cache="false"/>
     <script src="pipeline/vcsVehicle.lua" type="client" cache="false"/>
     <script src="pipeline/vcsVehicleTrails.lua" type="client" cache="false"/>
@@ -117,9 +125,9 @@
 	<file src="shader/blurV.fx" type="client" />
 	<file src="shader/brightPass.fx" type="client" />
 	<!-- mise fix -->
-	<file src="fx/rotor/model/rotor_gen_main.dff" type="client"/>
-    <file src="fx/rotor/model/rotor_gen_side.dff" type="client"/>
-    <file src="fx/rotor/model/rotor.txd" type="client"/>
+	<file src="fx/rotor/model/rotor_gen_main.dff" type="client" cache="false"/>
+    <file src="fx/rotor/model/rotor_gen_side.dff" type="client" cache="false"/>
+    <file src="fx/rotor/model/rotor.txd" type="client" cache="false"/>
     <file src="fx/rotor/model/black64aa.dds" type="client"/>
 	<file src="fx/rotor/rotor.fx" cache="false"/>
 	<file src="models/texdb.txt" cache="false"/>

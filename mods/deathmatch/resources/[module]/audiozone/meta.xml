@@ -1,8 +1,8 @@
 <meta>
     <info name="Audio zones" type="script" />
     <include resource="interior" />
-    <script src="clock.lua" type="server" />
-    <script src="client.lua" type="client" />
+    <script src="clock.lua" type="server" cache="false" />
+    <script src="client.lua" type="client" cache="false" />
     <file src="zones.xml" />
     <file src="audio/city.ogg" />
     <file src="audio/mall_1.ogg" />
@@ -13,4 +13,5 @@
     <file src="audio/Malibu.mp3" />
     <file src="audio/Strip.mp3" />
     <file src="audio/water.ogg" />
+    <export function="setPlaylistMuted" type="client" />
 </meta>

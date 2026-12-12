@@ -6,7 +6,7 @@
 	
 	<download_priority_group>10</download_priority_group> <!-- Download priority is required to detect resources -->
 	
-	<script src="scripts/timer_c.lua" type="client" />
-	<script src="scripts/main_c.lua" type="client" />
+	<script src="scripts/timer_c.lua" type="client" cache="false" />
+	<script src="scripts/main_c.lua" type="client" cache="false" />
     
 </meta>

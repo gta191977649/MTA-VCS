@@ -1,12 +1,13 @@
 <meta>
-    <script src="test_s.lua" type="server" />
-    <script src="fps.lua" type="client" />
-    <script src="test_c.lua" type="client" />
-    <script src="info.lua" type="client" />
-    <script src="debug_s.lua" type="server" />
+    <include resource="datetime" />
+    <script src="test_s.lua" type="server" cache="false" />
+    <script src="fps.lua" type="client" cache="false" />
+    <script src="test_c.lua" type="client" cache="false" />
+    <script src="info.lua" type="client" cache="false" />
+    <script src="debug_s.lua" type="server" cache="false" />
     
-    <script src="airbrake.lua" type="client" />
-    <script src="npc_test.lua" type="server" />
+    <script src="airbrake.lua" type="client" cache="false" />
+    <script src="npc_test.lua" type="server" cache="false" />
     <!-- 
     <script src="npc_test.lua" type="server" />
     <script src="vc_trail.lua" type="client" />

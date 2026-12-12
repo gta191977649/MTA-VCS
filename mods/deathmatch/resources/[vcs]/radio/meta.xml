@@ -1,13 +1,14 @@
 <meta>
-    <script src="stations.lua" type="shared" />
+    <include resource="datetime" />
+    <script src="stations.lua" type="shared" cache="false" />
     <export function="isRadioStation" type="server" />
     <export function="getRadioStations" type="client" />
     <export function="tuneRadioReceiver" type="client" />
     <export function="tunePortableRadio" type="client" />
     <export function="getRadioReceiverStatus" type="client" />
     <export function="stopRadioReceiver" type="client" />
-	<script src="radio_pack.lua" type="client"/>
-	<script src="radio.lua" type="client"/>
+	<script src="radio_pack.lua" type="client" cache="false"/>
+	<script src="radio.lua" type="client" cache="false"/>
 	<file src="audio/radio.bin"/>
 
 	<include resource="frontend"/>

@@ -1,5 +1,5 @@
 <meta>
-    <script src="fx.lua" type="client"/>
+    <script src="fx.lua" type="client" cache="false"/>
     <file src="texreplace.fx" type="client"/>
     <file src="coronaAspect.fx" type="client"/>
     <!-- FX -->

@@ -1,56 +1,56 @@
 <meta>
 	<info type="script" name="dgs" description="thisdp's directx graphic user interface system" author="DGS Community" version="3.524" />
 	<file src="html/media.html" />
-	<file src="styleManager/styleMapper.lua"/>
-	<script src="lua.lua" type="server" />
-	<script src="server.lua" type="server" />
-	<script src="utility.lua" type="client" />
-	<script src="manager.lua" type="client" />
-	<script src="styleManager/styleManager.lua" type="client" />
-	<script src="functions.lua" type="client" />
-	<script src="Core/3dinterface.lua" type="client" />
-	<script src="Core/3dline.lua" type="client" />
-	<script src="Core/3dtext.lua" type="client" />
-	<script src="Core/3dimage.lua" type="client" />
-	<script src="Core/browser.lua" type="client" />
-	<script src="Core/button.lua" type="client" />
-	<script src="Core/checkbox.lua" type="client" />
-	<script src="Core/combobox.lua" type="client" />
-	<script src="Core/customRenderer.lua" type="client" />
-	<script src="Core/edit.lua" type="client" />
-	<script src="Core/effectview.lua" type="client" />
-	<script src="Core/detectarea.lua" type="client" />
-	<script src="Core/gridlist.lua" type="client" />
-	<script src="Core/image.lua" type="client" />
-	<script src="Core/label.lua" type="client" />
-	<script src="Core/layout.lua" type="client" />
-	<script src="Core/line.lua" type="client" />
-	<script src="Core/memo.lua" type="client" />
-	<script src="Core/menu.lua" type="client" />
-	<script src="Core/progressbar.lua" type="client" />
-	<script src="Core/radiobutton.lua" type="client" />
-	<script src="Core/tabpanel.lua" type="client" />
-	<script src="Core/scrollbar.lua" type="client" />
-	<script src="Core/scrollpane.lua" type="client" />
-	<script src="Core/scalepane.lua" type="client" />
-	<script src="Core/selector.lua" type="client" />
-	<script src="Core/switchbutton.lua" type="client" />
-	<script src="Core/window.lua" type="client" />
-	<script src="Core/customCursor.lua" type="client" />
+	<file src="styleManager/styleMapper.lua" cache="false"/>
+	<script src="lua.lua" type="server" cache="false" />
+	<script src="server.lua" type="server" cache="false" />
+	<script src="utility.lua" type="client" cache="false" />
+	<script src="manager.lua" type="client" cache="false" />
+	<script src="styleManager/styleManager.lua" type="client" cache="false" />
+	<script src="functions.lua" type="client" cache="false" />
+	<script src="Core/3dinterface.lua" type="client" cache="false" />
+	<script src="Core/3dline.lua" type="client" cache="false" />
+	<script src="Core/3dtext.lua" type="client" cache="false" />
+	<script src="Core/3dimage.lua" type="client" cache="false" />
+	<script src="Core/browser.lua" type="client" cache="false" />
+	<script src="Core/button.lua" type="client" cache="false" />
+	<script src="Core/checkbox.lua" type="client" cache="false" />
+	<script src="Core/combobox.lua" type="client" cache="false" />
+	<script src="Core/customRenderer.lua" type="client" cache="false" />
+	<script src="Core/edit.lua" type="client" cache="false" />
+	<script src="Core/effectview.lua" type="client" cache="false" />
+	<script src="Core/detectarea.lua" type="client" cache="false" />
+	<script src="Core/gridlist.lua" type="client" cache="false" />
+	<script src="Core/image.lua" type="client" cache="false" />
+	<script src="Core/label.lua" type="client" cache="false" />
+	<script src="Core/layout.lua" type="client" cache="false" />
+	<script src="Core/line.lua" type="client" cache="false" />
+	<script src="Core/memo.lua" type="client" cache="false" />
+	<script src="Core/menu.lua" type="client" cache="false" />
+	<script src="Core/progressbar.lua" type="client" cache="false" />
+	<script src="Core/radiobutton.lua" type="client" cache="false" />
+	<script src="Core/tabpanel.lua" type="client" cache="false" />
+	<script src="Core/scrollbar.lua" type="client" cache="false" />
+	<script src="Core/scrollpane.lua" type="client" cache="false" />
+	<script src="Core/scalepane.lua" type="client" cache="false" />
+	<script src="Core/selector.lua" type="client" cache="false" />
+	<script src="Core/switchbutton.lua" type="client" cache="false" />
+	<script src="Core/window.lua" type="client" cache="false" />
+	<script src="Core/customCursor.lua" type="client" cache="false" />
 	
-	<script src="client.lua" type="client" />
-	<script src="dgsExportedFunction.lua" type="client" />
-	<script src="animation.lua" type="client" />
+	<script src="client.lua" type="client" cache="false" />
+	<script src="dgsExportedFunction.lua" type="client" cache="false" />
+	<script src="animation.lua" type="client" cache="false" />
 	
-	<script src="plugin/media.lua" type="client" />
+	<script src="plugin/media.lua" type="client" cache="false" />
 
-	<script src="plugin/objPrevSupport.lua" type="client" />
+	<script src="plugin/objPrevSupport.lua" type="client" cache="false" />
 
-	<script src="plugin/cmd.lua" type="client" />
+	<script src="plugin/cmd.lua" type="client" cache="false" />
 
-	<script src="plugin/gif.lua" type="client" />
+	<script src="plugin/gif.lua" type="client" cache="false" />
 
-	<script src="plugin/ColorPicker/colorPicker.lua" type="client" />
+	<script src="plugin/ColorPicker/colorPicker.lua" type="client" cache="false" />
 	<file src="plugin/ColorPicker/HSVRingSel.fx" type="client" />
 	<file src="plugin/ColorPicker/HSVRing.fx" type="client" />
 	<file src="plugin/ColorPicker/HSLSquare.fx" type="client" />
@@ -62,54 +62,54 @@
 	<file src="plugin/ColorPicker/RGBComponent.fx" type="client" />
 	<file src="plugin/ColorPicker/ALPComponent.fx" type="client" />
 
-	<script src="plugin/effect3D.lua" type="client" />
+	<script src="plugin/effect3D.lua" type="client" cache="false" />
 
 	<file src="plugin/BasicShape/roundedRectangle.fx" />
-	<script src="plugin/BasicShape/roundedRectangle.lua" type="client" />
+	<script src="plugin/BasicShape/roundedRectangle.lua" type="client" cache="false" />
 	<file src="plugin/BasicShape/circle.fx" />
-	<script src="plugin/BasicShape/circle.lua" type="client" />
+	<script src="plugin/BasicShape/circle.lua" type="client" cache="false" />
 	<file src="plugin/BasicShape/quadrilateral.fx" />
-	<script src="plugin/BasicShape/quadrilateral.lua" type="client" />
+	<script src="plugin/BasicShape/quadrilateral.lua" type="client" cache="false" />
 
-	<script src="plugin/QRCode.lua" type="client" />
+	<script src="plugin/QRCode.lua" type="client" cache="false" />
 	
-	<script src="plugin/dynamicShader.lua" type="client" />
+	<script src="plugin/dynamicShader.lua" type="client" cache="false" />
 
-	<script src="plugin/remoteImage.lua" type="client" />
+	<script src="plugin/remoteImage.lua" type="client" cache="false" />
 
-	<script src="plugin/canvas.lua" type="client" />
+	<script src="plugin/canvas.lua" type="client" cache="false" />
 	
-	<script src="plugin/Gradient/gradient.lua" type="client" />
+	<script src="plugin/Gradient/gradient.lua" type="client" cache="false" />
 	<file src="plugin/Gradient/gradient.fx" type="client" />
 
-	<script src="plugin/NineSlice/nineSlice.lua" type="client" />
+	<script src="plugin/NineSlice/nineSlice.lua" type="client" cache="false" />
 	<file src="plugin/NineSlice/nineSlice.fx" type="client" />
 
-	<script src="plugin/BlurBox/blurBox.lua" type="client" />
+	<script src="plugin/BlurBox/blurBox.lua" type="client" cache="false" />
 	<file src="plugin/BlurBox/blurBox.fx" type="client" />
 	
-	<script src="plugin/screenSource.lua" type="client" />
+	<script src="plugin/screenSource.lua" type="client" cache="false" />
 
-	<script src="plugin/svg.lua" type="client" />
+	<script src="plugin/svg.lua" type="client" cache="false" />
 	
-	<script src="plugin/chart.lua" type="client" />
+	<script src="plugin/chart.lua" type="client" cache="false" />
 	
-	<script src="plugin/tooltip.lua" type="client" />
+	<script src="plugin/tooltip.lua" type="client" cache="false" />
 
-	<script src="plugin/pasteHandler/pasteHandler.lua" type="client"/>
+	<script src="plugin/pasteHandler/pasteHandler.lua" type="client" cache="false"/>
 	<file src="plugin/pasteHandler/pasteHandler.html" />
 
-	<script src="plugin/mask/mask.lua" type="client" />
+	<script src="plugin/mask/mask.lua" type="client" cache="false" />
 	<file src="plugin/mask/maskTexture.fx" type="client" />
 	<file src="plugin/mask/mask-Circle.fx" type="client" />
 	<file src="plugin/mask/mask-BackGroundFilter.fx" type="client" />
 	<file src="plugin/mask/mask-ColorInverter.fx" type="client" />
 
-	<script src="update.lua" type="server" />
-	<script src="G2DManager_s.lua" type="server" />
-	<script src="test.lua" type="client" />
+	<script src="update.lua" type="server" cache="false" />
+	<script src="G2DManager_s.lua" type="server" cache="false" />
+	<script src="test.lua" type="client" cache="false" />
 
-	<file src="classlib.lua" type="client" />
+	<file src="classlib.lua" type="client" cache="false" />
 
 	<!--(Default Style)-->
 	<file src="styleManager/Default/Images/combobox/arrow.fx" />

@@ -166,3 +166,5 @@ props
 interiors
 garage
 standing_vice_point
+
+miata

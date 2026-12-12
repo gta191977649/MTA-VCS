@@ -3,12 +3,12 @@
     <include resource="vcs"/>
     <include resource="marker"/>
     <include resource="eagleLoader"/>
-    <script src="server.lua" type="server"/>
+    <script src="server.lua" type="server" cache="false"/>
     <file src="passage_routes.xml" download="false"/>
-    <script src="lib.lua" type="client"/>
-    <script src="anim.lua" type="client"/>
-    <script src="ps2_portals.lua" type="client"/>
-    <script src="shop_break_audio.lua" type="client"/>
+    <script src="lib.lua" type="client" cache="false"/>
+    <script src="anim.lua" type="client" cache="false"/>
+    <script src="ps2_portals.lua" type="client" cache="false"/>
+    <script src="shop_break_audio.lua" type="client" cache="false"/>
     <file src="audio/glass_shard_1.wav" />
     <file src="audio/glass_shard_2.wav" />
     <file src="audio/glass_shard_3.wav" />

@@ -78,7 +78,8 @@ def check_downtown(rows, models, pairs):
 
     # One PS2 atomic carries both antennae under tower 56's two columns of
     # red lights. Check its original frame and uninterrupted near/far coverage.
-    masts = [row for _, row in rows if models[row.attrib["id"]].get("sourceModelId") == "3003"]
+    mast_ids = {key for key, model in models.items() if model.get("sourceModelId") == "3003"}
+    masts = [row for _, row in rows if row.get("id") in mast_ids]
     if len(masts) != 1:
         raise ValueError("Expected one twin-antenna placement on Downtown tower 56")
     mast = masts[0]
@@ -92,8 +93,8 @@ def check_downtown(rows, models, pairs):
 
     mall_gantry = False
     for path, row in rows:
-        model = models[row.attrib["id"]]
-        if model.get("sourceModelId") not in {"6468", "7940"}:
+        model = models.get(row.attrib["id"])
+        if model is None or model.get("sourceModelId") not in {"6468", "7940"}:
             continue
         pos = tuple(float(row.attrib["pos" + a]) for a in "XYZ")
         if row.get("dimension") == "0" and dist(pos, (-585.747, 1047.271, 190.754)) < 1:
@@ -106,6 +107,7 @@ def check_downtown(rows, models, pairs):
 
 def read_placements(root, fix):
     targets, children, models = {}, {}, {}
+    model_zones = {}
     rows, zones = [], {}
     for zone in (root / "eagleZones.txt").read_text().splitlines():
         zone = zone.strip()
@@ -114,6 +116,7 @@ def read_placements(root, fix):
         path = root / "zones" / zone / zone
         for model in ET.parse(path.with_suffix(".definition")).getroot():
             models[model.attrib["id"]] = model
+            model_zones[model.attrib["id"]] = model.get("zone", zone)
         map_path = path.with_suffix(".map")
         zones[map_path] = ET.parse(map_path)
         for row in zones[map_path].getroot():
@@ -166,7 +169,8 @@ def read_placements(root, fix):
                     or (hd.get("timeIn") is None and not window_detail) or lod.get("timeIn") is None
                     or any(abs(float(high.get("pos" + a)) - float(low.get("pos" + a))) > 0.01 for a in "XYZ")):
                 raise ValueError(f"Incompatible LOD time windows for {key}")
-        pairs.append((high, low, hd.attrib["col"] + ".col", lod.attrib["dff"] + ".dff"))
+        col = root / "zones" / model_zones[high.attrib["id"]] / "col" / (hd.attrib["col"] + ".col")
+        pairs.append((high, low, col, lod.attrib["dff"] + ".dff"))
     check_downtown(rows, models, pairs)
     return pairs, zones, edited
 
@@ -211,10 +215,22 @@ def check(root, fix=False):
         if original[start:start+4] != b"COL3":
             raise ValueError(f"Invalid COL3 file at {start}")
         offsets[name.rstrip(b"\0").decode().lower()] = start + 32
-    result = bytearray(original)
+    originals = {path: original}
+    buffers = {path: bytearray(original)}
+    dirty_files = set()
     changed = set()
     for hd, lod, col, mesh in pairs:
-        offset = offsets[col]
+        if col.name in offsets:
+            file_path, offset = path, offsets[col.name]
+        else:
+            file_path, offset = col, 32
+            if col not in buffers:
+                data = col.read_bytes()
+                if data[:4] != b"COL3":
+                    raise ValueError(f"Invalid COL3 file at {col}")
+                originals[col] = data
+                buffers[col] = bytearray(data)
+        result = buffers[file_path]
         bounds = list(HEADER.unpack_from(result, offset))
         # Keep the existing center: other instances, original physical shapes
         # and 2DFX remain covered when growing a shared model's bounds.
@@ -233,20 +249,21 @@ def check(root, fix=False):
         header = HEADER.pack(*bounds)
         if header != result[offset:offset+HEADER.size]:
             result[offset:offset+HEADER.size] = header
-            changed.add(col)
+            changed.add((file_path, col.name))
+            dirty_files.add(file_path)
 
-    if changed and fix:
-        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as file:
+    if changed and not fix:
+        raise ValueError(f"{len(changed)} HD colliders do not cover their native LOD: {sorted(name for _, name in changed)[:12]}")
+    for file_path in dirty_files:
+        with tempfile.NamedTemporaryFile(dir=file_path.parent, delete=False) as file:
             temp = Path(file.name)
-            file.write(result)
+            file.write(buffers[file_path])
         try:
-            if path.read_bytes() != original:
-                raise RuntimeError(f"{path} changed during conversion")
-            temp.replace(path)
+            if file_path.read_bytes() != originals[file_path]:
+                raise RuntimeError(f"{file_path} changed during conversion")
+            temp.replace(file_path)
         finally:
             temp.unlink(missing_ok=True)
-    if changed and not fix:
-        raise ValueError(f"{len(changed)} HD colliders do not cover their native LOD: {sorted(changed)[:12]}")
     if fix:
         save_placements(root, zones, edited, len(pairs))
     print(f"Checked {len(pairs)} LOD pairs across the map; updated {len(changed)} COL3 headers.")

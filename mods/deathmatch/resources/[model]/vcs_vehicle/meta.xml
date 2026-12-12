@@ -1,29 +1,29 @@
 <meta>
     <info name="VCS special vehicles" type="script" />
     <min_mta_version client="1.6.0-9.22676" server="1.6.0-9.22815" />
-    <script src="controllers/vehicle.lua" type="shared" />
-    <script src="controllers/police_siren_c.lua" type="client" />
-    <script src="controllers/bfinjection_c.lua" type="client" />
-    <script src="controllers/rhino_c.lua" type="client" />
-    <script src="controllers/boat.lua" type="shared" />
-    <script src="controllers/jetski_control.lua" type="shared" />
-    <script src="controllers/jetski_fall.lua" type="shared" />
-    <script src="controllers/jetski_fall_s.lua" type="server" />
-    <script src="controllers/jetski_fall_c.lua" type="client" />
-    <script src="controllers/plane.lua" type="shared" />
-    <script src="controllers/jetski_control_s.lua" type="server" />
-    <script src="controllers/jetski_control_c.lua" type="client" />
-    <script src="audio/SoundAttenuationTable.lua" type="client" />
-    <script src="controllers/engine_audio_c.lua" type="client" />
-    <script src="controllers/jetski_engine_c.lua" type="client" />
-    <script src="data/paint.lua" type="server" />
-    <script src="vehicle_s.lua" type="server" />
-    <script src="controllers/jetski_rider_c.lua" type="client" />
-    <script src="controllers/plane_s.lua" type="server" />
-    <script src="controllers/plane_c.lua" type="client" />
-    <script src="boarding.lua" type="shared" />
-    <script src="boarding_s.lua" type="server" />
-    <script src="boarding_c.lua" type="client" />
+    <script src="controllers/vehicle.lua" type="shared" cache="false" />
+    <script src="controllers/police_siren_c.lua" type="client" cache="false" />
+    <script src="controllers/bfinjection_c.lua" type="client" cache="false" />
+    <script src="controllers/rhino_c.lua" type="client" cache="false" />
+    <script src="controllers/boat.lua" type="shared" cache="false" />
+    <script src="controllers/jetski_control.lua" type="shared" cache="false" />
+    <script src="controllers/jetski_fall.lua" type="shared" cache="false" />
+    <script src="controllers/jetski_fall_s.lua" type="server" cache="false" />
+    <script src="controllers/jetski_fall_c.lua" type="client" cache="false" />
+    <script src="controllers/plane.lua" type="shared" cache="false" />
+    <script src="controllers/jetski_control_s.lua" type="server" cache="false" />
+    <script src="controllers/jetski_control_c.lua" type="client" cache="false" />
+    <script src="audio/SoundAttenuationTable.lua" type="client" cache="false" />
+    <script src="controllers/engine_audio_c.lua" type="client" cache="false" />
+    <script src="controllers/jetski_engine_c.lua" type="client" cache="false" />
+    <script src="data/paint.lua" type="server" cache="false" />
+    <script src="vehicle_s.lua" type="server" cache="false" />
+    <script src="controllers/jetski_rider_c.lua" type="client" cache="false" />
+    <script src="controllers/plane_s.lua" type="server" cache="false" />
+    <script src="controllers/plane_c.lua" type="client" cache="false" />
+    <script src="boarding.lua" type="shared" cache="false" />
+    <script src="boarding_s.lua" type="server" cache="false" />
+    <script src="boarding_c.lua" type="client" cache="false" />
     <file src="data/jetski_rider.json" />
     <file src="data/handling.dat" download="false" />
     <file src="audio/jetski_engine.wav" />

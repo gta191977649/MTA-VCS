@@ -65,8 +65,11 @@ def main():
     for zone in (WORLD / "eagleZones.txt").read_text().split():
         definitions = WORLD / "zones" / zone / (zone + ".definition")
         for model in ET.parse(definitions).getroot():
-            mesh, col = model.attrib["dff"].lower() + ".dff", model.attrib["col"].lower() + ".col"
-            if mesh not in lights or (mesh, col) in checked:
+            mesh = model.attrib.get("dff", model.attrib["id"]).lower() + ".dff"
+            if mesh not in lights:
+                continue
+            col = model.attrib["col"].lower() + ".col"
+            if (mesh, col) in checked:
                 continue
             low_x, low_y, low_z, hi_x, hi_y, hi_z, x, y, z, radius = colliders[col]
             for point, reach in lights[mesh]:

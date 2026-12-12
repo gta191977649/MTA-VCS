@@ -1,14 +1,17 @@
 -- CWeather::Init, SLUS_215.90 003E3638.
 local old, target, forced, index = 4, 4, nil, 0
 local hurricaneEnabled = true
-local saved, clock, minuteStart, minuteLength
+local saved, lastHour, lastSnapshot
 local phase, rain, revision = 0, 0, 0
-local anchorTick, anchorPhase
 
+
+local listeners={}
 local function snapshot(player)
     revision = revision + 1
-    triggerClientEvent(player or root, "weather:state", resourceRoot,
-        revision, old, target, phase, minuteLength * 60, rain)
+    local function send(p)
+        triggerClientEvent(p,"weather:state",resourceRoot,revision,old,target,phase,3600000,rain)
+    end
+    if player then send(player) else for p in pairs(listeners) do send(p) end end
 end
 
 local function rainLevel(now)
@@ -19,39 +22,28 @@ local function rainLevel(now)
     return 0.25 + pulse * 0.25
 end
 
+local function sequence(hour)
+    local id=WeatherTypes[hour % #WeatherTypes + 1]
+    return id==5 and not hurricaneEnabled and 2 or id
+end
+
 local function update()
-    local now = getTickCount()
-    local hour, minute = getTime()
-    local current = hour * 60 + minute
-    local length = math.max(1, getMinuteDuration())
-    local changed = clock ~= current
-    local discontinuity = clock == nil or (changed and current ~= (clock + 1) % 1440)
+    local now=exports.datetime:getTimestamp()
+    local date=exports.datetime:getDateTime(now)
+    local seconds=date.minute*60+date.second+now%1
+    local hour=math.floor((now-seconds)/3600)
+    phase=seconds/3600
+    local changed=hour~=lastHour
     if changed then
-        minuteStart = now
-    elseif length ~= minuteLength then
-        minuteStart = now - math.min((now - minuteStart) / minuteLength, 1) * length
+        old=lastHour and hour==lastHour+1 and target or sequence(hour-1)
+        target=forced or sequence(hour)
+        index=hour % #WeatherTypes
+        lastHour=hour
     end
-    local nextPhase = (minute + math.max(0, math.min((now - minuteStart) / length, 0.999999))) / 60
-    -- Update compares fractions of an hour, including after SCM clock changes.
-    local rollover = nextPhase < phase
-    if rollover then
-        old = target
-        if forced then
-            target = forced
-        else
-            index = (index + 1) % #WeatherTypes
-            target = WeatherTypes[index + 1]
-            if target == 5 and not hurricaneEnabled then target = 2 end
-        end
-    end
-    local rateChanged = length ~= minuteLength
-    clock, phase, minuteLength = current, nextPhase, length
-    local previousRain = rain
-    rain = rainLevel(now)
-    -- Correct accumulated drift when the server clock and timer diverge.
-    if discontinuity or rollover or rateChanged or rain ~= previousRain or
-            math.abs(phase - (anchorPhase + (now - anchorTick) / (length * 60))) * 60 > 0.25 then
-        anchorTick, anchorPhase = now, phase
+    local previousRain=rain
+    rain=rainLevel(now*1000)
+    if changed or previousRain~=rain or not lastSnapshot or math.abs(now-lastSnapshot)>=30 then
+        lastSnapshot=now
         snapshot()
     end
 end
@@ -70,7 +62,7 @@ end
 function ForceWeatherNow(id)
     if not ForceWeather(id) then return false end
     old, target = id, id
-    rain = rainLevel(getTickCount())
+    rain = rainLevel(exports.datetime:getTimestamp()*1000)
     snapshot()
     return true
 end
@@ -90,15 +82,17 @@ end
 
 function StoreWeather()
     update()
-    saved = {old, target, phase, rain}
+    saved = {old, target, lastHour, forced}
     return true
 end
 
 function RestoreWeather()
     if not saved then return false end
     update()
-    old, target, phase, rain = unpack(saved)
-    anchorPhase, anchorTick = phase, getTickCount()
+    forced=saved[4]
+    if saved[3]==lastHour then old,target=saved[1],saved[2]
+    else old,target=sequence(lastHour-1),forced or sequence(lastHour) end
+    rain=rainLevel(exports.datetime:getTimestamp()*1000)
     snapshot()
     return true
 end
@@ -112,11 +106,14 @@ addEvent("weather:requestState", true)
 addEventHandler("weather:requestState", resourceRoot, function()
     if client and source == resourceRoot then
         update()
+        listeners[client]=true
         snapshot(client)
     end
 end, false)
 
+addEventHandler("onPlayerQuit",root,function() listeners[source]=nil end)
+
 addEventHandler("onResourceStart", resourceRoot, function()
     update()
-    setTimer(update, 50, 0)
+    setTimer(update, 500, 0)
 end)

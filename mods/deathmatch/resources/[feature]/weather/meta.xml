@@ -1,9 +1,10 @@
 <meta>
+    <include resource="datetime" />
     <info name="Weather" type="script" description="Vice City Stories world weather sequence"/>
     <include resource="skygfx"/>
-    <script src="sequence.lua" type="server"/>
-    <script src="server.lua" type="server"/>
-    <script src="client.lua" type="client"/>
+    <script src="sequence.lua" type="server" cache="false"/>
+    <script src="server.lua" type="server" cache="false"/>
+    <script src="client.lua" type="client" cache="false"/>
     <export function="ForceWeather" type="server"/>
     <export function="ForceWeatherNow" type="server"/>
     <export function="ReleaseWeather" type="server"/>

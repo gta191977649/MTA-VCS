@@ -4,7 +4,7 @@
     <include resource="server_coldata"/>
     <script src="layout.lua" type="shared" cache="false"/>
     <script src="motion.lua" type="shared" cache="false"/>
-    <script src="server.lua" type="server"/>
+    <script src="server.lua" type="server" cache="false"/>
     <script src="client.lua" type="client" cache="false"/>
     <export function="setCrusherMissionVehicle" type="server"/>
     <file src="audio/crushing.wav"/>
@@ -12,17 +12,17 @@
     <file src="audio/magnet.wav"/>
     <file src="audio/pickup.wav"/>
     <file src="audio/press.wav"/>
-    <file src="models/back_box.col"/>
-    <file src="models/back_box.dff"/>
-    <file src="models/crushercrush.col"/>
-    <file src="models/crushercrush.dff"/>
-    <file src="models/crushertop.col"/>
-    <file src="models/crushertop.dff"/>
-    <file src="models/doc_crane_cab.col"/>
-    <file src="models/doc_crane_cab.dff"/>
-    <file src="models/doc_crane_leggs.col"/>
-    <file src="models/doc_crane_leggs.dff"/>
-    <file src="models/harwood.txd"/>
-    <file src="models/magnet.col"/>
-    <file src="models/magnet.dff"/>
+    <file src="models/back_box.col" cache="false"/>
+    <file src="models/back_box.dff" cache="false"/>
+    <file src="models/crushercrush.col" cache="false"/>
+    <file src="models/crushercrush.dff" cache="false"/>
+    <file src="models/crushertop.col" cache="false"/>
+    <file src="models/crushertop.dff" cache="false"/>
+    <file src="models/doc_crane_cab.col" cache="false"/>
+    <file src="models/doc_crane_cab.dff" cache="false"/>
+    <file src="models/doc_crane_leggs.col" cache="false"/>
+    <file src="models/doc_crane_leggs.dff" cache="false"/>
+    <file src="models/harwood.txd" cache="false"/>
+    <file src="models/magnet.col" cache="false"/>
+    <file src="models/magnet.dff" cache="false"/>
 </meta>

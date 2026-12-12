@@ -81,6 +81,10 @@
         <acl name="autoACL_account"/>
         <object name="resource.account"/>
     </group>
+    <group name="autoGroup_cinema">
+        <acl name="autoACL_cinema"/>
+        <object name="resource.cinema"/>
+    </group>
     <acl name="RunCode">
         <right name="function.loadstring" access="true"/>
         <right name="general.adminpanel" access="false"/>
@@ -1010,5 +1014,8 @@
     <acl name="autoACL_account">
         <right name="function.addAccount" access="false" who="" pending="true" date=""/>
         <right name="function.setAccountPassword" access="false" who="" pending="true" date=""/>
+    </acl>
+    <acl name="autoACL_cinema">
+        <right name="function.fetchRemote" access="false" who="" pending="true" date=""/>
     </acl>
 </acl>

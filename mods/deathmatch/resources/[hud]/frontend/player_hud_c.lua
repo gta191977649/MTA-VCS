@@ -143,7 +143,9 @@ function CHud:drawPlayer(now)
     local function x(offset) return width - (offset + hudOffsetX) * sx end
     local health, armour = getElementHealth(localPlayer), getPedArmor(localPlayer)
     updateFlashes(now, health, armour, wanted)
+    local date = exports.datetime:getDateTime()
     local hour, minute = getTime()
+    if date then hour, minute = date.hour, date.minute end
     local cash = displayedCash(now)
     drawDigits(("%02d:%02d"):format(hour, minute), x(163.5), (26.5 + hudOffsetY) * sy, sx, sy, true)
     drawDigits((cash < 0 and "-$%07d" or "$%08d"):format(math.abs(cash)), x(163.5), (85.5 + hudOffsetY) * sy,
@@ -229,3 +231,11 @@ addEventHandler("onClientResourceStop", resourceRoot, function()
     end
     for name, previous in pairs(original) do setPlayerHudComponentVisible(name, previous) end
 end, false)
+
+function drawPhoneClock(left,top,right,bottom,color,font)
+    local date=exports.datetime:getDateTime()
+    if date then
+        dxDrawText(("%s %02d:%02d"):format(date.weekdayName,date.hour,date.minute),
+            left,top,right,bottom,color,font.scale,font.face,"right","center",true)
+    end
+end

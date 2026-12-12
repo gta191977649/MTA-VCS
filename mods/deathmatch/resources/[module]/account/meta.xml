@@ -3,8 +3,8 @@
     <min_mta_version server="1.6.0-9.22408" />
     <include resource="frontend" />
     <include resource="samp" />
-    <script src="server.lua" type="server" />
-    <script src="client.lua" type="client" />
+    <script src="server.lua" type="server" cache="false" />
+    <script src="client.lua" type="client" cache="false" />
     <export function="recordPhoneScore" type="server" />
     <export function="getPhoneScores" type="server" />
     <aclrequest>

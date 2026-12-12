@@ -5,11 +5,11 @@
 
     <!-- Config -->
     <config type="client" src="config.xml" />
-    <script type="client" src="config_loader.lua" />
+    <script type="client" src="config_loader.lua" cache="false" />
 
     <!-- Server Scripts -->
-    <script type="server" src="async.lua" />
-    <script type="server" src="server/server_helper.lua" />
+    <script type="server" src="async.lua" cache="false" />
+    <script type="server" src="server/server_helper.lua" cache="false" />
 
     <!-- Client Files -->
     <file type="client" src="client/files/sa_id_list.id" />
@@ -17,19 +17,19 @@
     <file type="client" src="client/fx/alpha_fix.fx" />
 
     <!-- Init Client -->
-    <script type="client" src="client/files/id_helper.lua" />
-    <script type="client" src="client/general_helper.lua" />
-    <script type="client" src="async.lua" />
+    <script type="client" src="client/files/id_helper.lua" cache="false" />
+    <script type="client" src="client/general_helper.lua" cache="false" />
+    <script type="client" src="async.lua" cache="false" />
 
     <!-- Client Scripts -->
-    <script type="client" src="client/debug_helper.lua" />
-    <script type="client" src="client/cache_helper.lua" />
-    <script type="client" src="client/asset_loader.lua" />
-    <script type="client" src="client/moving_things.lua" />
-    <script type="client" src="client/element_stream.lua" />
-    <script type="client" src="client/map_loader.lua" />
-    <script type="client" src="client/water_loader.lua" />
-    <script type="client" src="client/shader_loader.lua" />
+    <script type="client" src="client/debug_helper.lua" cache="false" />
+    <script type="client" src="client/cache_helper.lua" cache="false" />
+    <script type="client" src="client/asset_loader.lua" cache="false" />
+    <script type="client" src="client/moving_things.lua" cache="false" />
+    <script type="client" src="client/element_stream.lua" cache="false" />
+    <script type="client" src="client/map_loader.lua" cache="false" />
+    <script type="client" src="client/water_loader.lua" cache="false" />
+    <script type="client" src="client/shader_loader.lua" cache="false" />
 
     <!-- Client Exported Functions -->
     <export function="loadMapDefinitions" type="client" />

@@ -3,7 +3,6 @@ local black = tocolor(0, 0, 0)
 local ink = tocolor(0, 0, 0, 200)
 local white = tocolor(255, 255, 255, 220)
 local letters = {"", "ABC", "DEF", "GHI", "JKL", "MNO", "PQRS", "TUV", "WXYZ"}
-local days = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"}
 local notices = {}
 
 local fonts = {}
@@ -169,9 +168,8 @@ function drawPhone(page, rows, selected, station, radioState, previewStation)
         local bar = height * (0.01 + i * 0.012)
         dxDrawRectangle(sx + width * (0.02 + i * 0.03), sy + height * 0.085 - bar, width * 0.025, bar, white)
     end
-    local hour, minute = getTime()
-    label(("%s %02d:%02d"):format(days[getRealTime().weekday + 1], hour, minute),
-        sx + width * 0.18, sy, sx + width * 0.95, sy + height * 0.11, white, 0.85, "right")
+    exports.frontend:drawPhoneClock(sx + width * 0.18, sy, sx + width * 0.95,
+        sy + height * 0.11, white, phoneFont(16 * 0.85 * scale))
     local top = sy + height * 0.115
     local rowHeight = 23 * scale
     local contentTop, foot = round(sy+height*0.11), round(sy+height*0.88)
