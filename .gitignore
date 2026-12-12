@@ -36,3 +36,4 @@ mods/deathmatch/resources/\[module\]/account/auto-login.key
 /mods/deathmatch/logs/
 /.codex-attachments/
 /docs/qa/**/run.json
+/previews/
