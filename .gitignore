@@ -26,3 +26,4 @@ mods/deathmatch/registry.db
 /mods/deathmatch/logs/
 /.codex-attachments/
 /docs/qa/**/run.json
+/previews/
