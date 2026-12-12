@@ -2,7 +2,7 @@ CinemaHalls={}
 local published={}
 local listeners={}
 local nextUpdate=0
-local durationsReady=false
+local cycles={}
 
 function GetCinemaCountdown(show)
     return math.max(0,(show.start-exports.datetime:getTimestamp())*1000)
@@ -12,31 +12,62 @@ function GetCinemaClock()
     return date.hour*60+date.minute+date.second/60,60000
 end
 
-local function buildCalendar(hall,now)
-    if not hall.cycleLength then
-        hall.cycleLength=0
-        hall.slots={}
-        for i,film in ipairs(hall.config.program) do
-            local duration=CinemaProgram.intro.seconds+CinemaProgram.films[film].seconds
-            local slot=60*math.ceil((duration+CinemaProgram.intermissionSeconds)/60)
-            hall.slots[i]=slot
-            hall.cycleLength=hall.cycleLength+slot
+-- Build an immutable timetable from measured durations, independent of
+-- startup time or attendance. Each auditorium has its own ready minute.
+local function buildRotation(site)
+    local intro=CinemaProgram.intro.seconds
+    if not intro then return end
+    local order=site.hallOrder
+    local rooms,free={},{}
+    for i,id in ipairs(order) do
+        local pending={}
+        for _,film in ipairs(site.halls[id].program) do
+            local movie=CinemaProgram.films[film]
+            if not movie.seconds then return end
+            pending[#pending+1]={film=film,file=movie.file,duration=intro+movie.seconds}
         end
+        rooms[i]={pending=pending,ready=(i-1)*60,slots={}}
     end
+    local length=0
+    while true do
+        local chosen,index,at
+        for _,room in ipairs(rooms) do
+            for j,slot in ipairs(room.pending) do
+                local start=math.max(room.ready,free[slot.file] or 0)
+                -- Keep the exact configured order for a single auditorium.
+                -- Stable iteration breaks ties by room and playlist order.
+                if not at or start<at or (start==at and (room.ready<chosen.ready
+                    or (room.ready==chosen.ready and slot.duration>chosen.pending[index].duration))) then
+                    chosen,index,at=room,j,start
+                end
+                if #rooms==1 then break end
+            end
+        end
+        if not chosen then break end
+        local slot=table.remove(chosen.pending,index)
+        slot.offset=at
+        chosen.slots[#chosen.slots+1]=slot
+        local finish=at+slot.duration
+        free[slot.file]=60*math.ceil(finish/60)
+        chosen.ready=60*math.ceil((finish+CinemaProgram.intermissionSeconds)/60)
+        length=math.max(length,chosen.ready)
+    end
+    return length,rooms
+end
+
+local function buildCalendar(hall,now)
     local first=math.floor(now/hall.cycleLength)*hall.cycleLength
     if hall.first==first then return end
     hall.first=first
     local calendar,byStart={},{}
-    local stamp=first
     -- Keep the next full rotation on sale and reuse all existing reservations.
-    for cycle=1,2 do
-        for i,film in ipairs(hall.config.program) do
+    for cycle=0,1 do
+        for _,slot in ipairs(hall.slots) do
+            local stamp=first+cycle*hall.cycleLength+slot.offset
             local date=exports.datetime:getDateTime(stamp)
-            local show=hall.byStart[stamp] or {id=stamp,start=stamp,film=film,sold=0,seats={},
-                finish=stamp+CinemaProgram.intro.seconds+CinemaProgram.films[film].seconds,
-                time=("%02d:%02d"):format(date.hour,date.minute),weekday=date.weekdayName}
+            local show=hall.byStart[stamp] or {id=stamp,start=stamp,film=slot.film,sold=0,seats={},
+                finish=stamp+slot.duration,time=("%02d:%02d"):format(date.hour,date.minute),weekday=date.weekdayName}
             calendar[#calendar+1],byStart[stamp]=show,show
-            stamp=stamp+hall.slots[i]
         end
     end
     for start,show in pairs(hall.byStart) do
@@ -66,13 +97,22 @@ local function marquee(venue)
     local fn=Cinemas[venue].publishSchedule
     if not fn then return end
     local rows={}
-    if Cinemas[venue].hallOrder then
-        for _,id in ipairs(Cinemas[venue].hallOrder) do
+    local order=Cinemas[venue].hallOrder
+    if #order>1 then
+        local seen={}
+        -- Reserve all playing titles before filling any of the preview rows.
+        for _,id in ipairs(order) do
+            local show=CinemaHalls[venue][id].active
+            if show then seen[CinemaProgram.films[show.film].title]=true end
+        end
+        for _,id in ipairs(order) do
             local hall=CinemaHalls[venue][id]
             local show=hall.active or hall.queue[1]
             if not show then return end
             local title=CinemaProgram.films[show.film].title
-            rows[#rows+1]={title=(hall.active and "► " or "")..title,time=show.time,weekday=show.weekday}
+            local label=hall.active and "► "..title or seen[title] and "NEXT SHOW" or title
+            seen[title]=true
+            rows[#rows+1]={title=label,time=show.time,weekday=show.weekday}
         end
         fn(rows)
         return
@@ -86,12 +126,12 @@ local function marquee(venue)
     fn(rows)
 end
 function UpdateCinemaProgram()
-    if not durationsReady then return end
     local now=exports.datetime:getTimestamp()
     if now>=nextUpdate-.5 and now<nextUpdate then return end
     nextUpdate=now+.25
     local dirty=false
-    for venue,halls in pairs(CinemaHalls) do
+    for venue in pairs(cycles) do
+        local halls=CinemaHalls[venue]
         local changed=false
         for id,hall in pairs(halls) do
             buildCalendar(hall,now)
@@ -119,26 +159,38 @@ function UpdateCinemaProgram()
         for p in pairs(listeners) do triggerClientEvent(p,"cinema:program",resourceRoot,published) end
     end
 end
+local function prepareVenues()
+    for venue,site in pairs(Cinemas) do
+        if not cycles[venue] then
+            local length,rooms=buildRotation(site)
+            if length then
+                for i,id in ipairs(site.hallOrder) do
+                    local hall=CinemaHalls[venue][id]
+                    hall.slots,hall.cycleLength=rooms[i].slots,length
+                end
+                cycles[venue]=length
+                nextUpdate=0
+            end
+        end
+    end
+    UpdateCinemaProgram()
+end
+
 addEventHandler("onResourceStart",resourceRoot,function()
+    for venue in pairs(CinemaProgram.venues) do
+        assert(Cinemas[venue],"Missing cinema layout: "..venue)
+    end
     for venue,site in pairs(Cinemas) do
         CinemaHalls[venue],published[venue]={},{}
         for id,cfg in pairs(site.halls) do
-            cfg.program=cfg.program or CinemaProgram.rotation
-            assert(#cfg.program>0 and #cfg.seats>0,"Empty auditorium: "..id)
-            for _,film in ipairs(cfg.program) do
-                assert(CinemaProgram.films[film],"Unknown film in "..id..": "..tostring(film))
-            end
             CinemaHalls[venue][id]={config=cfg,queue={},byStart={}}
         end
     end
-    LoadCinemaDurations(function()
-        durationsReady=true
-        UpdateCinemaProgram()
-        setTimer(UpdateCinemaProgram,250,0)
-    end)
+    LoadCinemaDurations(prepareVenues)
+    setTimer(UpdateCinemaProgram,250,0)
 end)
 addEventHandler("onResourceStart",root,function(res)
-    if getResourceName(res)=="vcs" then for venue in pairs(CinemaHalls) do marquee(venue) end end
+    if getResourceName(res)=="vcs" then for venue in pairs(cycles) do marquee(venue) end end
 end)
 
 addEvent("cinema:requestProgram",true)

@@ -24,10 +24,12 @@
     <script src="pipeline/worldPipe.lua" type="client" cache="false"/>
     <script src="pipeline/vcsSun.lua" type="client" cache="false"/>
     <file src="shader/theaterSchedule.fx" />
+    <file src="shader/television.fx" />
     <file src="shader/miataMarquee.fx" />
     <file src="shader/marqueeLetters.fx" />
     <script src="pipeline/cinema.lua" type="client" cache="false" />
     <export function="createCinemaScreenMaterial" type="client" />
+    <export function="drawTelevisionScreen" type="client" />
     <script src="pipeline/theaterSchedule.lua" type="client" cache="false" />
     <export function="createTheaterScheduleMaterial" type="client" />
     <script src="pipeline/vcsMarker.lua" type="client" cache="false"/>

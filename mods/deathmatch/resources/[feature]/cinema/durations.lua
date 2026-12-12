@@ -65,14 +65,25 @@ function LoadCinemaDurations(ready)
     local shipped=readCache("durations.json")
     local cached=readCache("@durations.json")
     local changed=false
-    local sources={CinemaProgram.intro,unpack(CinemaProgram.catalog)}
-    local pending=#sources
-    local function probe(source)
-        local function retry()
-            outputDebugString("cinema: could not read WebM duration for "..source.file..", retrying in 30s",2)
-            setTimer(function() probe(source) end,30000,1)
+    -- One request per URL. A missing film must not stall unrelated venues.
+    local sources={}
+    local function include(source)
+        local file=source.file
+        if not sources[file] then sources[file]={} end
+        sources[file][source]=true
+    end
+    include(CinemaProgram.intro)
+    for _,site in pairs(Cinemas) do
+        for _,hall in pairs(site.halls) do
+            for _,id in ipairs(hall.program) do include(CinemaProgram.films[id]) end
         end
-        local url=CinemaProgram.baseURL..source.file
+    end
+    local function probe(file)
+        local function retry()
+            outputDebugString("cinema: could not read WebM duration for "..file..", retrying in 30s",2)
+            setTimer(function() probe(file) end,30000,1)
+        end
+        local url=CinemaProgram.baseURL..file
         local function measured(data,response)
             local seconds=response.success and ReadCinemaDuration(data)
             if seconds then
@@ -80,23 +91,20 @@ function LoadCinemaDurations(ready)
             else
                 seconds=tonumber(cached[url]) or tonumber(shipped[url])
                 if not seconds or seconds<=0 or seconds>=86400 then retry() return end
-                outputDebugString("cinema: using last measured duration for "..source.file,3)
+                outputDebugString("cinema: using last measured duration for "..file,3)
             end
-            source.seconds=seconds
-            pending=pending-1
-            if pending==0 then
-                if changed then
-                    local f=fileCreate("@durations.json")
-                    if f then fileWrite(f,toJSON(cached,true)) fileClose(f) end
-                end
-                ready()
+            for source in pairs(sources[file]) do source.seconds=seconds end
+            if changed then
+                local f=fileCreate("@durations.json")
+                if f then fileWrite(f,toJSON(cached,true)) fileClose(f) changed=false end
             end
+            ready()
         end
         local request=fetchRemote(url,{
-            queueName="cinema-metadata",connectionAttempts=2,connectTimeout=8000,
+            queueName="cinema-metadata-"..file,connectionAttempts=2,connectTimeout=8000,
             headers={Range="bytes=0-65535",["Accept-Encoding"]="identity",["User-Agent"]="MTA Cinema/1.0"}
         },measured)
         if not request then measured("",{success=false}) end
     end
-    for _,source in ipairs(sources) do probe(source) end
+    for file in pairs(sources) do probe(file) end
 end

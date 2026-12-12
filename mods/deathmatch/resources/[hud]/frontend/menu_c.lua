@@ -19,6 +19,7 @@ end
 function addMenuItem(menu, first, second)
     local entry=menus[menu]
     if not entry then return false end
+    entry.secondWidth=nil
     entry.rows[#entry.rows+1]={text(first),text(second)}
     return #entry.rows
 end
@@ -36,6 +37,7 @@ function setMenuItemEnabled(menu,row,enabled)
 end
 function setMenuColumnHeader(menu, column, value)
     if not menus[menu] or (column~=1 and column~=2) then return false end
+    menus[menu].secondWidth=nil
     menus[menu].columns[column]=text(value)
     return true
 end
@@ -46,6 +48,7 @@ function setMenuHeader(menu, header)
 end
 function clearMenu(menu)
     if not menus[menu] then return false end
+    menus[menu].secondWidth=nil
     menus[menu].rows={}
     if visible==menu then selected=1 end
     return true
@@ -116,30 +119,56 @@ addEventHandler("onClientRender",root,function()
     if not visible then return end
     if isPedDead(localPlayer) then cancelMenus("wasted") return end
     local entry=menus[visible]
-    local height=math.min(450,48+35*#entry.rows)
-    Hud.drawHelpPanel(100,250,433,height)
+    local screenWidth,screenHeight=guiGetScreenSize()
+    local scale=math.min(screenWidth/1440,screenHeight/1080)
+    local x,y=100*scale,250*scale
+    local count=math.min(10,#entry.rows)
+    local first=math.max(1,selected-9)
+    local headers=entry.columns
+    local hasHeaders=(headers[1] or "")~="" or (headers[2] or "")~=""
+    local hasTitle=entry.title~=""
+    local inset=hasTitle and 24 or 12
+    local rowTop=inset+(hasHeaders and 32 or 0)
+    Hud.drawHelpPanel(x,y,433*scale,(rowTop+count*38+12)*scale)
+
     local style=Hud.nameStyle
-    local face=CFont:face(style.face)
+    local face=hasTitle and CFont:face(style.face)
     if face then
         local top,bottom=CFont:inkBounds(entry.title,style.face)
-        local size=math.min(108,64*face.cellHeight/math.max(1,bottom-top))
-        local aspect=math.min(.75,389/math.max(1,CFont:width(entry.title,size,style.face)))
-        local y=238-(top+bottom)*.5*size/face.cellHeight
-        CFont:draw(entry.title,style.face,121.65,y,size,Hud.color(style.color,255),
-            Hud.color(getHudTheme().shadow,255),aspect)
+        local size=scale*math.min(96,56*face.cellHeight/math.max(1,bottom-top),
+            393/math.max(.01,CFont:width(entry.title,1,style.face)*.75))
+        local titleY=y-10*scale-(top+bottom)*.5*size/face.cellHeight
+        CFont:draw(entry.title,style.face,x+16*scale,titleY,size,Hud.color(style.color,255),
+            Hud.color(getHudTheme().shadow,255),.75)
     end
-    for column=1,2 do
-        CFont:draw(entry.columns[column] or "","gametext",112+(column-1)*216.5,268,25,tocolor(255,255,255))
-    end
-    local first=math.max(1,selected-9)
-    for index=first,math.min(#entry.rows,first+9) do
-        local color=entry.rows[index].enabled==false and tocolor(140,140,140) or (index==selected and tocolor(30,255,255) or tocolor(255,255,255))
-        for column=1,2 do
-            local value=entry.rows[index][column]
-            local width=column==1 and (entry.rows[index][2]~="" and 207 or 409) or 192
-            local aspect=math.min(1,width/math.max(1,CFont:width(value,36,"gametext")))
-            CFont:draw(value,"gametext",112+(column-1)*216.5,290+(index-first)*35,36,color,nil,aspect)
+
+    if not CFont:face("gametext") then return end
+    -- Keep both columns aligned as the selection scrolls.
+    if not entry.secondWidth then
+        local width=CFont:width(headers[2] or "",26,"gametext")
+        for _,row in ipairs(entry.rows) do
+            width=math.max(width,CFont:width(row[2],34,"gametext"))
         end
+        entry.secondWidth=math.min(190,width)
+    end
+    local function drawLine(values,offset,size,color)
+        local right=entry.secondWidth
+        for column=1,2 do
+            local value=values[column] or ""
+            if value~="" then
+                local width=CFont:width(value,size,"gametext")
+                local limit=column==2 and right or (right>0 and 385-right or 401)
+                local aspect=math.min(1,limit/math.max(1,width))
+                local left=column==1 and 16 or 417-width*aspect
+                CFont:draw(value,"gametext",x+left*scale,y+offset*scale,size*scale,color,nil,aspect)
+            end
+        end
+    end
+    if hasHeaders then drawLine(headers,inset,26,tocolor(255,255,255)) end
+    for index=first,first+count-1 do
+        local row=entry.rows[index]
+        local color=row.enabled==false and tocolor(140,140,140) or (index==selected and tocolor(30,255,255) or tocolor(255,255,255))
+        drawLine(row,rowTop+(index-first)*38,34,color)
     end
 end)
 addEventHandler("onClientPlayerWasted",localPlayer,function()

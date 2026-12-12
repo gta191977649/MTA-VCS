@@ -1,5 +1,8 @@
 -- Preserve MTA blip IDs for existing scripts and use VCS art for their equivalents.
 MRADAR_VCS_ICONS = {
+    radar_movie = "Cinema",
+    radar_pool = "Pool hall",
+    gun = "Gun",
     radar_balloon = "Red balloon",
     radar_usj = "Unique stunt jump",
     radar_rampage = "Rampage",
@@ -47,6 +50,9 @@ RADAR_SPRITE_TEXTURE_NAMES = {
     [RADAR_SPRITE.WAYPOINT] = "arrow",
     [RADAR_SPRITE.TSHIRT] = "radar_cshop",
     [RADAR_SPRITE.RUNWAY] = "radar_plane",
+    [RADAR_SPRITE.IMPOUND] = "mp_car",
+    [RADAR_SPRITE.EMMETGUN] = "gun",
+    [RADAR_SPRITE.FLAG] = "mp_checkpoint",
     [RADAR_SPRITE.SPRAY] = "spray",
 }
 
@@ -54,6 +60,22 @@ HUD_SPRITE_TEXTURE_NAMES = {
     [HUD_SPRITE.RADAR_DISC] = "radardisc",
     [HUD_SPRITE.RADAR_RING_PLANE] = "radar_plane",
 }
+
+-- Show the mall venues indoors and MIATA only at its street entrance.
+addEventHandler("onClientResourceStart", resourceRoot, function()
+    local function addVenue(icon, interior, x, y, z)
+        -- The two mall entrances are only 38 metres apart on the radar.
+        local size = interior == 20 and 1 or 2
+        local blip = createBlip(x, y, z, 0, size, 255, 255, 255, 255, 0, 350)
+        setElementInterior(blip, interior)
+        setElementData(blip, "mradar:vcsIcon", icon, false)
+        setElementData(blip, "mradar:shortRange", true, false)
+        setElementData(blip, "mradar:dimensionIndependent", true, false)
+    end
+    addVenue("radar_pool", 20, 436.695, 1005.47, -193.64)
+    addVenue("radar_movie", 20, 416.66, 1038, -199.85)
+    addVenue("radar_movie", 0, -1026.34, -346.40, 10.88)
+end, false)
 
 MRADAR_VCS_WEAPONS = {
     [WEAPON_ID.BRASSKNUCKLE] = "brassknuckle",

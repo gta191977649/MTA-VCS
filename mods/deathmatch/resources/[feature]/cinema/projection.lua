@@ -108,7 +108,6 @@ local function renderRoom(room,show,now,gain,inside)
 end
 local function update()
     local now=exports.datetime:getTimestamp()
-    if not now then return end
     local x,y,z=getElementPosition(localPlayer)
     local suppress={}
     local insideHall,insideShow
@@ -118,11 +117,15 @@ local function update()
             local outside=GetCinemaAuditoriumDistance(hall,x,y,z)
             local a=hall.acoustics
             local inScope=getElementDimension(localPlayer)==hall.dimension and getElementInterior(localPlayer)==hall.interior
-            if inScope and outside==0 then insideHall,insideShow=hall,show end
-            if show and inScope and outside<=a.fade+2 then
-                if outside==0 and a.ambientPlaylist and now>=show.start and now<show.finish then
+            if inScope and outside==0 then
+                insideHall,insideShow=hall,show
+                -- Follow the listener even before the first timetable arrives.
+                local playing=show and now and now>=show.start and now<show.finish
+                if a.ambientPlaylist and (a.muteBetweenShows or playing) then
                     suppress[a.ambientPlaylist]=true
                 end
+            end
+            if show and now and inScope and outside<=a.fade+2 then
                 local room=rooms[hall] or {hall=hall}
                 rooms[hall]=room
                 local gain=1
@@ -141,7 +144,7 @@ local function update()
             end
         end
     end
-    UpdateCinemaShowing(insideHall,insideShow,now)
+    if now then UpdateCinemaShowing(insideHall,insideShow,now) end
     for id in pairs(muted) do
         if not suppress[id] then exports.audiozone:setPlaylistMuted(id,false) end
     end

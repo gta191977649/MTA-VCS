@@ -4,6 +4,8 @@
     <include resource="frontend" />
     <include resource="vcs" />
     <include resource="skygfx" />
+    <export function="openVideoMemoirs" type="client" />
+    <export function="isVideoMemoirsActive" type="client" />
     <script src="television.lua" type="shared" cache="false" />
     <script src="server.lua" type="server" cache="false" />
     <script src="data/catalog.lua" type="client" cache="false" />

@@ -1,0 +1,23 @@
+<meta>
+    <min_mta_version client="1.6.0-9.22676" server="1.6.0-9.22676"/>
+    <info name="Television" type="script" description="Shared live television and seating"/>
+    <include resource="datetime"/>
+    <include resource="frontend"/>
+    <include resource="skygfx"/>
+    <include resource="house"/>
+    <include resource="cutscene"/>
+    <script src="channels.lua" type="shared" cache="false"/>
+    <script src="config.lua" type="shared" cache="false"/>
+    <script src="locations/clymenus.lua" type="shared" cache="false"/>
+    <script src="locations/ocean_view.lua" type="shared" cache="false"/>
+    <script src="locations/miata.lua" type="shared" cache="false"/>
+    <script src="server.lua" type="server"/>
+    <script src="audio.lua" type="client" cache="false"/>
+    <script src="projection.lua" type="client" cache="false"/>
+    <script src="camera.lua" type="client" cache="false"/>
+    <script src="client.lua" type="client" cache="false"/>
+    <file src="assets/audio/on.wav"/>
+    <file src="assets/audio/off.wav"/>
+    <file src="assets/audio/tune.wav"/>
+    <file src="assets/static/noise.jpg"/>
+</meta>

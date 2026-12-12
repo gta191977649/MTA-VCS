@@ -34,9 +34,10 @@
         <scope interior="0" dimension="0" />
         <water playlist="water" range="50" />
     </zone>
-    <!-- The dedicated mall scope covers every floor and entrance uniformly. -->
+    <!-- The mall and MIATA share the same indoor music on all floors. -->
     <zone playlist="shops">
         <portal prefix="MALL" />
+        <portal id="MIATA" />
     </zone>
     <zone playlist="shops" radius="200" fallback="city">
         <portal prefix="SHOPMON_" />

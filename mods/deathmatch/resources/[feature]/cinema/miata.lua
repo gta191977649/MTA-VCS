@@ -29,10 +29,10 @@ local function auditorium(h)
     for _,p in ipairs({point(door,h.rear+1,h.z+1),entry,
             point(door,crossing,crossZ),point(mid,crossing,crossZ)}) do route[#route+1]=p end
     local hall={
-        name="Screen "..h.number,interior=data.interior,dimension=0,seats={},program={},
+        interior=data.interior,dimension=0,seats={},
         screen={id="mt_screen"..h.number,texture="miata_screen"..h.number,center=point(mid,h.front+.675,h.z+(h.number==1 and 3.735 or 3.8)),
             width=h.width,height=h.width*9/16,normal={0,1,0}},
-        acoustics={fade=2.35,volumes={},doors={entry}},
+        acoustics={ambientPlaylist="shops",muteBetweenShows=true,fade=2.35,volumes={},doors={entry}},
         shots={{from=point(mid-2,last+.7,level+2.1),to=point(mid-1,last-.8,level+2.15)},
                {from=point(mid+3.3,first+4,h.z+1.7),to=point(mid+2.9,first+3.6,h.z+1.8)}},
         audience={minimum=h.number==1 and 6 or 3,maximum=h.number==1 and 9 or 5,reserve=6,
@@ -43,9 +43,6 @@ local function auditorium(h)
     }
     local a,b=point(h.x+.14,h.front+.14,h.z-.10),point(h.right-.14,h.rear-.10,h.z+h.height)
     hall.acoustics.volumes={{a[1],a[2],a[3],b[1],b[2],b[3]}}
-    for i=1,#CinemaProgram.rotation do
-        hall.program[i]=CinemaProgram.rotation[(i+h.number-2)%#CinemaProgram.rotation+1]
-    end
     for row=0,h.rows-1 do
         local cy=first+row*data.pitch
         local floor=h.z+.035+row*data.rise
@@ -66,12 +63,14 @@ local function auditorium(h)
     return hall
 end
 
-local site={name="MIATA Theater",price=10,interior=data.interior,dimension=0,halls={},hallOrder={"one","two","three"},
+local site={price=10,interior=data.interior,dimension=0,halls={},
     counter=point(42.7,30.23,1.0),clerk={model=211,position=point(42.70,27.57,1.02),heading=0},
     publishSchedule=function(rows)
         local map=getResourceFromName("vcs")
         if map and getResourceState(map)=="running" then return exports.vcs:setTheaterSchedule(rows,"miata") end
     end}
-for i,id in ipairs(site.hallOrder) do site.halls[id]=auditorium(data.halls[i]) end
-Cinemas.miata=site
-
+local roomIds={"one","two","three"}
+for _,layout in ipairs(data.halls) do
+    site.halls[roomIds[layout.number]]=auditorium(layout)
+end
+Cinemas.miata=CinemaProgram.BindVenue("miata",site)

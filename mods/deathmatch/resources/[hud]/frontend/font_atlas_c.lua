@@ -166,6 +166,15 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
     end
 end, false)
 
+local customRadarTextures = {radar_movie=true, radar_pool=true}
+function getRadarTexture(name)
+    if not customRadarTextures[name] then return getPs2HudTexture(name) end
+    if CFont.textures[name] == nil then
+        CFont.textures[name] = dxCreateTexture("res/"..name..".png", "argb", true, "clamp") or false
+    end
+    return CFont.textures[name]
+end
+
 -- SA property/save sprites for resources explicitly requesting SA presentation.
 local saHudNames={radar_propertyG=true,radar_propertyR=true,radar_saveGame=true,radar_impound=true}
 function getSaHudTexture(name)

@@ -16,7 +16,6 @@ local function rebuild()
         pickups[pickup]={id=id,action="buy"}
         local blip=createBlip(house.buy[1],house.buy[2],house.buy[3],owned[id] and 35 or 31,2,255,255,255,255,0,500)
         setElementData(blip,"mradar:dimensionIndependent",true,false)
-        setElementData(blip,"mradar:saIcon",owned[id] and "radar_saveGame" or "radar_propertyG",false)
         objects[#objects+1]=blip
         if owned[id] then
             local save=createPickup(house.save[1],house.save[2],house.save[3],3,1277,0)

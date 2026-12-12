@@ -1,6 +1,6 @@
 # Video Memoirs
 
-Buy The Clymenus Suite and walk up to the television in the apartment. Press **E** to open Video Memoirs. Left and Right cycle through the 48 films. Up and Down jump to the first film of the previous or next volume. Space plays the selection. F cancels loading, skips a playing film, or leaves the television from the selector. A finished film returns to its original selection.
+Buy The Clymenus Suite and walk up to the television in the apartment. Press **E** and select **Video Memoirs** from the television menu. Left and Right cycle through the 48 films. Up and Down jump to the first film of the previous or next volume. Space plays the selection. F cancels loading, skips a playing film, or leaves the television from the selector. A finished film returns to its original selection.
 
 The three volumes follow mission 12 in the US PS2 MAIN script and contain 13, 10 and 25 films. The apartment purchase unlocks all three volumes. Playback runs independently on each client while the server keeps the viewer in their apartment. The first viewing downloads the selected film's audio, motion and cast. MTA caches those files for subsequent screenings.
 

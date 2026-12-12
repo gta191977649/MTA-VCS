@@ -14,7 +14,6 @@ addEventHandler("onResourceStart",resourceRoot,function()
         setBlipIcon(blip,55)
         setBlipVisibleDistance(blip,350)
         setElementData(blip,"mradar:shortRange",true,"broadcast","deny")
-        setElementData(blip,"mradar:saIcon","radar_impound",true)
     end
 end,false)
 local function notify(player,text) exports.frontend:showTextBox(player,text,4500) end

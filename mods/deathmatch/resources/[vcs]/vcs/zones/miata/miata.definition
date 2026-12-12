@@ -26,6 +26,7 @@
     <definition id="mt_housef" dff="mt_housef" txd="miata" lodDistance="160" drawDistanceUnits="world" flags="disable_backface_culling" disable_collisions="true" col="mt_housef" />
     <definition id="mt_lamps" dff="mt_lamps" txd="miata" lodDistance="160" drawDistanceUnits="world" flags="disable_backface_culling" disable_collisions="true" col="mt_lamps" />
     <definition id="mt_leisure" dff="mt_leisure" txd="miata" lodDistance="160" drawDistanceUnits="world" flags="disable_backface_culling" col="mt_leisure" />
+    <definition id="mt_reveal" dff="mt_reveal" txd="miata" lodDistance="160" drawDistanceUnits="world" flags="disable_backface_culling" disable_collisions="true" col="mt_reveal" />
     <definition id="mt_roof" dff="mt_roof" txd="miata" lodDistance="160" drawDistanceUnits="world" flags="disable_backface_culling" col="mt_roof" />
     <definition id="mt_roof_1" dff="mt_roof_1" txd="miata" lodDistance="160" drawDistanceUnits="world" flags="disable_backface_culling" disable_collisions="true" col="mt_roof_1" />
     <definition id="mt_roof_2" dff="mt_roof_2" txd="miata" lodDistance="160" drawDistanceUnits="world" flags="disable_backface_culling" disable_collisions="true" col="mt_roof_2" />
@@ -60,4 +61,5 @@
     <definition id="mt_upper_1" dff="mt_upper_1" txd="miata" lodDistance="160" drawDistanceUnits="world" flags="disable_backface_culling" disable_collisions="true" col="mt_upper_1" />
     <definition id="mt_upper_2" dff="mt_upper_2" txd="miata" lodDistance="160" drawDistanceUnits="world" flags="disable_backface_culling" disable_collisions="true" col="mt_upper_2" />
     <definition id="mt_upper_3" dff="mt_upper_3" txd="miata" lodDistance="160" drawDistanceUnits="world" flags="disable_backface_culling" disable_collisions="true" col="mt_upper_3" />
+    <definition id="mt_windows" dff="mt_windows" txd="miata" lodDistance="160" drawDistanceUnits="world" flags="disable_backface_culling,draw_last" disable_collisions="true" col="mt_windows" />
 </zoneDefinitions>

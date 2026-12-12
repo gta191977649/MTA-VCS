@@ -1,10 +1,14 @@
--- Share existing exterior placements with an active safehouse view.
+-- Share existing exterior placements with an active interior view.
 -- Stable interior IDs retain collision, ENEX, radio and spawning ownership.
 local CEntryExit = {visibleObjects={}}
 local active, nextScan, buildingRevision = false, 0, nil
 -- PS2 swap pairs: 1517->6456, 979->6458 and 5501->7085.
 -- The Compound retains its original opaque blinds.
 local views = {
+    {alias="MIATA",shells={
+        lh_buildingg2=true,lodbuildingg2=true,
+        dr_cin_a=true,dr_cin_b=true,dr_cin_neon=true,
+    }},
     {alias="ARMYH",shells={apn_sh_ext=true,lod_sh_ext=true}},
     {alias="SFDOCK",shells={dks_sh_ext=true}},
     {alias="SAFE_BEACH",shells={nbw_sh_ext=true}},

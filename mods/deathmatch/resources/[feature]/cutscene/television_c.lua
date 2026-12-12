@@ -1,4 +1,4 @@
-local session, selected, prompt, pendingAt
+local session, selected, pendingAt
 local controls = {"fire","aim_weapon","enter_exit","action","jump","sprint","crouch","forwards",
     "backwards","left","right","next_weapon","previous_weapon"}
 local volumeStarts = {}
@@ -58,13 +58,16 @@ local function closeTelevision(notify)
     if notify then triggerServerEvent("cutscene:leave", resourceRoot, previous.token) end
 end
 
-local function requestTelevision()
+function openVideoMemoirs()
     if session or pendingAt or not canOpen() then return end
     pendingAt = getTickCount()
     triggerServerEvent("cutscene:request", resourceRoot)
+    return true
 end
-addCommandHandler("watchtv", requestTelevision, false)
-bindKey("e", "down", "watchtv")
+
+function isVideoMemoirsActive()
+    return session~=nil or pendingAt~=nil
+end
 
 addEvent("cutscene:opened", true)
 addEventHandler("cutscene:opened", resourceRoot, function(token)
@@ -72,7 +75,7 @@ addEventHandler("cutscene:opened", resourceRoot, function(token)
         triggerServerEvent("cutscene:leave", resourceRoot, token)
         return
     end
-    pendingAt, prompt = nil, false
+    pendingAt = nil
     session = {token=token, alpha=getElementAlpha(localPlayer), enabled={}, dimension=getElementDimension(localPlayer),
         cameraInterior=getCameraInterior(), cameraTarget=getCameraTarget(), cameraMatrix={getCameraMatrix()}}
     for _, control in ipairs(controls) do
@@ -173,11 +176,6 @@ setTimer(function()
         return
     end
     if pendingAt and getTickCount()-pendingAt > 2500 then pendingAt = nil end
-    local show = canOpen() and true or false
-    if show == prompt then return end
-    prompt = show
-    if show then exports.frontend:showTextBox("Press E to watch Video Memoirs.", 0)
-    else exports.frontend:showTextBox(false) end
 end, 250, 0)
 
 addEventHandler("onClientPlayerWasted", localPlayer, function() closeTelevision(true) end)

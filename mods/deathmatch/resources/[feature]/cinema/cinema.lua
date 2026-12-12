@@ -91,27 +91,58 @@ local function guideToSeat(t)
         end
     end
 end
+local page,menuRows,selection=1,{}
 local function hide()
+    page,menuRows,selection=1,{},nil
     booth,listings,confirming,pending=nil,nil,nil,false
     if isElement(menu) then exports.frontend:hideMenuForPlayer(menu) end
 end
 local function showList()
-    local ui=exports.frontend
+    local ui,site=exports.frontend,Cinemas[booth]
+    -- Reserve two of the ten visible rows for navigation only when needed.
+    local size=#listings>10 and 8 or 10
+    local pages=math.max(1,math.ceil(#listings/size))
+    local focus
+    if selection then
+        for i,item in ipairs(listings) do
+            if item.hall==selection.hall and item.id==selection.id then
+                page=math.ceil(i/size)
+                focus=i
+                break
+            end
+        end
+    end
+    page=math.min(page,pages)
+    local first=(page-1)*size+1
+    local multi=#site.hallOrder>1
     ui:hideMenuForPlayer(menu)
     ui:clearMenu(menu)
-    ui:setMenuHeader(menu,Cinemas[booth].name)
-    for i,item in ipairs(listings) do
-        local site=Cinemas[booth]
-        local prefix=site.hallOrder and site.halls[item.hall].name.."  -  " or ""
-        ui:addMenuItem(menu,prefix..CinemaProgram.films[item.film].title,
-            item.full and "Sold out" or (item.playing and "Now showing  " or "")..(item.weekday.." "..item.time).."  $"..Cinemas[booth].price)
-        ui:setMenuItemEnabled(menu,i,not item.full)
+    ui:setMenuHeader(menu,site.name)
+    local counter=pages>1 and ("   Page %d/%d"):format(page,pages) or ""
+    ui:setMenuColumnHeader(menu,1,"Film  $"..site.price..counter)
+    ui:setMenuColumnHeader(menu,2,multi and "Screen / Time" or "Showtime")
+    menuRows={}
+    for i=first,math.min(first+size-1,#listings) do
+        local item=listings[i]
+        local screen=multi and site.halls[item.hall].name.."  " or ""
+        local time=item.playing and "Now" or item.weekday:sub(1,3).." "..item.time
+        local row=ui:addMenuItem(menu,CinemaProgram.films[item.film].title,screen..(item.full and "Sold out" or time))
+        menuRows[row]=item
+        ui:setMenuItemEnabled(menu,row,not item.full)
     end
+    if #listings==0 then
+        ui:addMenuItem(menu,"No showings available")
+        ui:setMenuItemEnabled(menu,1,false)
+    end
+    if page>1 then menuRows[ui:addMenuItem(menu,"Previous page")]=page-1 end
+    if page<pages then menuRows[ui:addMenuItem(menu,"Next page")]=page+1 end
     ui:showMenuForPlayer(menu)
+    if focus then ui:setMenuSelectedItem(menu,focus-first+1) end
 end
 on("menu",function(venue,rows)
     if ticket then return end
     local old=booth
+    if old~=venue then page,selection=1,nil end
     booth,listings,pending=venue,rows,false
     if confirming and old==venue then
         for _,item in ipairs(rows) do
@@ -233,21 +264,31 @@ end
 addEventHandler("onClientKey",root,keys)
 addEventHandler("onClientResourceStart",resourceRoot,function()
     menu=exports.frontend:createMenu("Cinema")
+    addEventHandler("onPlayerMenuItemChange",menu,function(_,_,row)
+        if not confirming and type(menuRows[row])=="table" then selection=menuRows[row] end
+    end)
     addEventHandler("onPlayerSelectedMenuRow",menu,function(_,row)
         if not booth or pending then return end
         if confirming then
             if row==1 then pending=true request("buy",booth,confirming.hall,confirming.id)
             else confirming=nil showList() end
         else
-            local item=listings[row]
+            local item=menuRows[row]
+            if type(item)=="number" then
+                page,selection=item,nil
+                showList()
+                return
+            end
             if not item or item.full then return end
-            confirming=item
+            confirming,selection=item,item
             local ui=exports.frontend
             ui:hideMenuForPlayer(menu)
             ui:clearMenu(menu)
             ui:setMenuHeader(menu,CinemaProgram.films[item.film].title)
-            local hallLabel=Cinemas[booth].hallOrder and Cinemas[booth].halls[item.hall].name.."  " or ""
-            ui:addMenuItem(menu,"Buy ticket  "..hallLabel..(item.weekday.." "..item.time),"$"..Cinemas[booth].price)
+            local hallLabel=#Cinemas[booth].hallOrder>1 and Cinemas[booth].halls[item.hall].name.."  " or ""
+            ui:setMenuColumnHeader(menu,1,hallLabel..item.weekday.." "..item.time)
+            ui:setMenuColumnHeader(menu,2,"Price")
+            ui:addMenuItem(menu,"Buy ticket","$"..Cinemas[booth].price)
             ui:addMenuItem(menu,"Back")
             ui:showMenuForPlayer(menu)
         end

@@ -159,6 +159,9 @@
     <file src="res/radar_propertyR.png" />
     <file src="res/radar_saveGame.png" />
     <file src="res/radar_impound.png" />
+    <file src="res/radar_movie.png" />
+    <file src="res/radar_pool.png" />
+    <export function="getRadarTexture" type="client" />
     <export function="isMenuVisible" type="client" />
     <export function="cancelMenus" type="client" />
     <export function="destroyMenu" type="client" />

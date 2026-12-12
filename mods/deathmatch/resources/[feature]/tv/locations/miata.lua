@@ -1,0 +1,14 @@
+Television.Register("miata",{
+    interior=213,dimension=0,range=6.5,
+    interaction={-1062.82,-353.99,18.91},
+    screen={id="mt_leisure",texture="miata_tv_2",center={-1062.82,-354.76,18.994},
+        normal={0,1},width=1.001,height=.755},
+    places={
+        {position={-1065.65,-352.92,18.93},exit={-1065.02,-352.92,18.88},heading=255,side=-1},
+        {position={-1065.65,-353.92,18.93},exit={-1065.02,-353.92,18.88},heading=255,side=-1},
+        {position={-1060.63,-352.66,18.93},exit={-1061.25,-352.66,18.88},heading=108},
+        {position={-1060.63,-353.66,18.93},exit={-1061.25,-353.66,18.88},heading=108},
+        {position={-1064.40,-352.15,18.88},standing=true},
+        {position={-1061.60,-352.12,18.88},standing=true,side=-1}
+    }
+})

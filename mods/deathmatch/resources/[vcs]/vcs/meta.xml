@@ -1522,4 +1522,8 @@
     <file src="zones/miata/col/mt_upper_1.col" type="client" cache="false" />
     <file src="zones/miata/col/mt_upper_2.col" type="client" cache="false" />
     <file src="zones/miata/col/mt_upper_3.col" type="client" cache="false" />
+    <file src="zones/miata/col/mt_reveal.col" type="client" cache="false" />
+    <file src="zones/miata/col/mt_windows.col" type="client" cache="false" />
+    <file src="zones/miata/dff/mt_reveal.dff" type="client" cache="false" />
+    <file src="zones/miata/dff/mt_windows.dff" type="client" cache="false" />
 </meta>

@@ -5,14 +5,14 @@
     <building id="mt_detail_2" interior="1" dimension="4052" posX="-1048.00000" posY="-370.00000" posZ="16.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
     <building id="mt_detail_3" interior="1" dimension="4052" posX="-1044.00000" posY="-362.00000" posZ="16.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
     <building id="mt_detail_4" interior="1" dimension="4052" posX="-1047.00000" posY="-361.00000" posZ="19.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
-    <building id="mt_diner" interior="1" dimension="4052" posX="-1046.00000" posY="-360.00000" posZ="12.88000" rotX="0" rotY="0" rotZ="0" collisions="true" />
+    <building id="mt_diner" interior="1" dimension="4052" posX="-1047.00000" posY="-359.00000" posZ="14.88000" rotX="0" rotY="0" rotZ="0" collisions="true" />
     <building id="mt_fittings" interior="1" dimension="4052" posX="-1034.00000" posY="-369.00000" posZ="12.88000" rotX="0" rotY="0" rotZ="0" collisions="true" />
     <building id="mt_fittings_1" interior="1" dimension="4052" posX="-1031.00000" posY="-376.00000" posZ="12.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
     <building id="mt_fittings_2" interior="1" dimension="4052" posX="-1033.00000" posY="-369.00000" posZ="10.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
     <building id="mt_foyer" interior="1" dimension="4052" posX="-1050.00000" posY="-366.00000" posZ="9.88000" rotX="0" rotY="0" rotZ="0" collisions="true" />
     <building id="mt_foyer_1" interior="1" dimension="4052" posX="-1046.00000" posY="-366.00000" posZ="12.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
     <building id="mt_foyer_2" interior="1" dimension="4052" posX="-1047.00000" posY="-365.00000" posZ="12.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
-    <building id="mt_foyer_3" interior="1" dimension="4052" posX="-1049.00000" posY="-353.00000" posZ="16.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
+    <building id="mt_foyer_3" interior="1" dimension="4052" posX="-1050.00000" posY="-360.00000" posZ="16.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
     <building id="mt_foyer_4" interior="1" dimension="4052" posX="-1048.00000" posY="-361.00000" posZ="20.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
     <building id="mt_house1" interior="1" dimension="4052" posX="-1055.00000" posY="-371.00000" posZ="13.88000" rotX="0" rotY="0" rotZ="0" collisions="true" />
     <building id="mt_house1_1" interior="1" dimension="4052" posX="-1055.00000" posY="-371.00000" posZ="11.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
@@ -24,8 +24,9 @@
     <building id="mt_house3_1" interior="1" dimension="4052" posX="-1038.00000" posY="-372.00000" posZ="21.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
     <building id="mt_house3_2" interior="1" dimension="4052" posX="-1038.00000" posY="-370.00000" posZ="18.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
     <building id="mt_housef" interior="1" dimension="4052" posX="-1048.00000" posY="-372.00000" posZ="16.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
-    <building id="mt_lamps" interior="1" dimension="4052" posX="-1047.00000" posY="-362.00000" posZ="17.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
-    <building id="mt_leisure" interior="1" dimension="4052" posX="-1047.00000" posY="-360.00000" posZ="20.88000" rotX="0" rotY="0" rotZ="0" collisions="true" />
+    <building id="mt_lamps" interior="1" dimension="4052" posX="-1047.00000" posY="-364.00000" posZ="17.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
+    <building id="mt_leisure" interior="1" dimension="4052" posX="-1046.00000" posY="-360.00000" posZ="20.88000" rotX="0" rotY="0" rotZ="0" collisions="true" />
+    <building id="mt_reveal" interior="1" dimension="4052" posX="-1050.00000" posY="-347.00000" posZ="16.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
     <building id="mt_roof" interior="1" dimension="4052" posX="-1047.00000" posY="-358.00000" posZ="14.88000" rotX="0" rotY="0" rotZ="0" collisions="true" />
     <building id="mt_roof_1" interior="1" dimension="4052" posX="-1048.00000" posY="-354.00000" posZ="14.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
     <building id="mt_roof_2" interior="1" dimension="4052" posX="-1034.00000" posY="-364.00000" posZ="15.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
@@ -60,4 +61,5 @@
     <building id="mt_upper_1" interior="1" dimension="4052" posX="-1046.00000" posY="-365.00000" posZ="20.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
     <building id="mt_upper_2" interior="1" dimension="4052" posX="-1046.00000" posY="-365.00000" posZ="20.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
     <building id="mt_upper_3" interior="1" dimension="4052" posX="-1046.00000" posY="-365.00000" posZ="23.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
+    <building id="mt_windows" interior="1" dimension="4052" posX="-1049.00000" posY="-347.00000" posZ="16.88000" rotX="0" rotY="0" rotZ="0" collisions="false" />
 </map>

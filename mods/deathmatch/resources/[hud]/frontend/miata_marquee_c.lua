@@ -19,13 +19,25 @@ local function refresh()
         local top=126+95*(i-1)
         local title=utf8.upper(row.title)
         local status=title:sub(1,#"► ")=="► " and "►" or "NEXT"
+        if title=="NEXT SHOW" then status="" end
         local statusScale=math.min(size*.66,72/math.max(1,dxGetTextWidth(status,1,font)))
         if status=="►" then title=title:sub(#"► "+1) end
         local titleWidth=520
         local scale=math.min(size,size*titleWidth/math.max(1,dxGetTextWidth(title,size,font)))
         scale=math.max(size*.52,scale)
         if dxGetTextWidth(title,scale,font)>titleWidth then
-            title=fitDialogText(title,titleWidth-dxGetTextWidth("...",scale,font),{scale=scale,face=font}).."..."
+            -- Keep long film names inside their own row, clear of the start time.
+            local split,widest=nil,titleWidth
+            for pos in title:gmatch("() ") do
+                local width=math.max(dxGetTextWidth(title:sub(1,pos-1),scale,font),
+                    dxGetTextWidth(title:sub(pos+1),scale,font))
+                if width<widest then split,widest=pos,width end
+            end
+            if split then
+                title=title:sub(1,split-1).."\n"..title:sub(split+1)
+            else
+                title=fitDialogText(title,titleWidth-dxGetTextWidth("...",scale,font),{scale=scale,face=font}).."..."
+            end
         end
         dxDrawText(tostring(i),52,top,105,top+74,white,size,font,"center","center",true)
         dxDrawText(status,103,top,185,top+74,white,statusScale,font,"center","center",true)

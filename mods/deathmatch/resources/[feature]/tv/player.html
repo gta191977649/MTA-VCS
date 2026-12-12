@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Television</title>
+<style>*{margin:0}html,body,video{width:100%;height:100%;background:black;overflow:hidden}video{object-fit:contain}</style>
+<video playsinline preload="metadata"></video>
+<script>
+"use strict";
+const video=document.querySelector("video");
+const file=new URL(new URLSearchParams(location.search).get("src") || "",location.href);
+const audio=new AudioContext();
+const emitter=audio.createPanner();
+emitter.panningModel="HRTF";
+emitter.distanceModel="inverse";
+emitter.channelCount=1;
+emitter.channelCountMode="explicit";
+audio.createMediaElementSource(video).connect(emitter).connect(audio.destination);
+if(file.origin===location.origin && file.pathname.startsWith(new URL(".",location.href).pathname))
+    video.src=file.href;
+
+let anchor,received,starting=false;
+function receive(){
+    const fields=location.hash.slice(1).split(",").map(Number);
+    if(fields.length!==5 || !fields.every(Number.isFinite))return;
+    const [time,right,up,back,near]=fields;
+    anchor=time;
+    received=performance.now();
+    emitter.refDistance=Math.max(1,near);
+    emitter.maxDistance=emitter.refDistance*2.5;
+    emitter.setPosition(right,up,back);
+    sync();
+}
+function sync(){
+    if(anchor===undefined || video.readyState<1 || !Number.isFinite(video.duration))return;
+    const target=Math.min(anchor+(performance.now()-received)/1000,video.duration);
+    const drift=target-video.currentTime;
+    if(!video.seeking){
+        if(Math.abs(drift)>.32)video.currentTime=target;
+        else video.playbackRate=Math.max(.96,Math.min(1.04,1+drift*.2));
+    }
+    if(video.paused && target<video.duration && !starting){
+        starting=true;
+        if(audio.state==="suspended")audio.resume().catch(()=>{});
+        video.play().catch(()=>{}).finally(()=>{starting=false});
+    }
+}
+// A lost network connection resumes against the latest server clock sample.
+video.addEventListener("playing",()=>document.title="Playing");
+for(const event of ["waiting","ended","emptied","error"])
+    video.addEventListener(event,()=>document.title="Tuning");
+video.addEventListener("error",()=>setTimeout(()=>video.load(),5000));
+video.addEventListener("loadedmetadata",sync);
+window.addEventListener("hashchange",receive);
+receive();
+setInterval(sync,250);
+</script></html>

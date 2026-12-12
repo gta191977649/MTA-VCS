@@ -38,6 +38,7 @@ vcsResources = {
     { "vcs_model", ifInstalled = true },
     { "npchlc_traffic" },
     { "cinema" },
+    { "tv" },
     { "phone" },
     { "mission" },
     { "pool" },

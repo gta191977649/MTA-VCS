@@ -251,12 +251,9 @@ local function getVehicleRealType(vehicle)
 end
 
 local function getVcsBlipIcon(blip)
-    local sa=getElementData(blip,"mradar:saIcon")
-    if sa=="radar_propertyG" or sa=="radar_propertyR" or sa=="radar_saveGame" or sa=="radar_impound" then return "sa/"..sa end
     local name = getElementData(blip, "mradar:vcsIcon")
     if MRADAR_VCS_ICONS[name] then return name end
     local id = getBlipIcon(blip)
-    if id==RADAR_SPRITE.IMPOUND then return "sa/radar_impound" end
     return RADAR_SPRITE_TEXTURE_NAMES[id] and id or RADAR_SPRITE.NONE
 end
 
@@ -380,12 +377,9 @@ local function loadTexturesRadar()
 	end
 
 	for name in pairs(MRADAR_VCS_ICONS) do
-		drawData.radarSpriteTextures[name] = exports.frontend:getPs2HudTexture(name)
+		drawData.radarSpriteTextures[name] = exports.frontend:getRadarTexture(name)
 	end
 
-    for _,name in ipairs({"radar_propertyG","radar_propertyR","radar_saveGame","radar_impound"}) do
-        drawData.radarSpriteTextures["sa/"..name]=exports.frontend:getSaHudTexture(name)
-    end
 	for id, name in pairs(HUD_SPRITE_TEXTURE_NAMES) do
 		drawData.hudSpriteTextures[id] = exports.frontend:getPs2HudTexture(name)
 	end
@@ -1346,7 +1340,7 @@ local function collectBigMapLegendItems()
 	for _, icon in ipairs(icons) do
 		local texture = drawData.radarSpriteTextures[icon]
 		local name = MRADAR_VCS_ICONS[icon] or RADAR_SPRITE_TEXT[icon]
-        if icon=="sa/radar_propertyG" then name="Property for sale" elseif icon=="sa/radar_propertyR" then name="Owned property" elseif icon=="sa/radar_saveGame" then name="Safe house" elseif icon=="sa/radar_impound" then name="Vehicle dealership" end
+        if icon == RADAR_SPRITE.IMPOUND then name = "Vehicle dealership" end
 		if name and texture then
 			table.insert(items, { texture, name })
 		end

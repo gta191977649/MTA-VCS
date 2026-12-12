@@ -11,9 +11,8 @@ end
 local eastWalk={{423.4,1060.1,-199.85},{427.1,1067.9,-199.85},{429.5,1043.6,-199.85}}
 
 local house = {
-    name="Main auditorium", interior=20, dimension=0,
+    interior=20, dimension=0,
     projectionist={model=186, position=mall(-4.73,3.78,7.13), heading=180},
-    program=CinemaProgram.rotation,
     screen={id="vt_screen", texture="vice_theater_screen", center=mall(-.98,22.65,4.18), width=7.2, height=4.05, normal={0,1,0}},
     -- The WC projects into the rear stalls. The upstairs portal lies further north.
     acoustics={
@@ -76,8 +75,8 @@ row("G",3,8.97,6.274,1.12,.30)
 row("H",3,7.38,6.504,1.12,.65)
 
 Cinemas = {
-    vice = {
-        name="Vice Theater", price=10, interior=20, dimension=0,
+    vice = CinemaProgram.BindVenue("vice",{
+        price=10, interior=20, dimension=0,
         counter=mall(-2.46,3.10,1.02),
         clerk={model=211, position=mall(-2.46,5.23,1.02), heading=0},
         halls={main=house},
@@ -85,7 +84,7 @@ Cinemas = {
             local map=getResourceFromName("vcs")
             if map and getResourceState(map)=="running" then return exports.vcs:setTheaterSchedule(rows) end
         end
-    }
+    })
 }
 
 -- Older venue definitions have seats and a screen but no explicit room volumes.
